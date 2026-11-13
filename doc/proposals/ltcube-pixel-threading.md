@@ -1,7 +1,8 @@
 # Proposal: per-pixel threading for `gtltcube`
 
-Status: plan agreed 2026-11-06, not implemented. Nothing here has been
-benchmarked yet. The work order, tests and benchmarks are in
+Status: plan agreed 2026-11-06. Work order step 1 (harness and cost
+check) was done on 2026-11-13. No library code has changed yet. The work
+order, tests and benchmarks are in
 [Implementation plan](#implementation-plan).
 
 ## Summary
@@ -532,15 +533,31 @@ decision needs the unmodified baseline to compare against.
   - **Current public release:** Fermitools 2.5.3 (the `FT-2.5.3`
     environment on the development machine).
 - **Large input:**
-  `$CONDA_PREFIX/share/fermitools/data/Likelihood/outref/ft2_10years_reduced.fits`.
-  It is installed by the `fermitools-test-scripts-data` package, so
-  anyone can use it. Its SHA-256 is in that package's `MANIFEST.sha256`.
+  `$CONDA_PREFIX/share/fermitools/data/Likelihood/outref/ft2_weekly_w009-w552_p310.fits`.
+  - It is the LAT data server's spacecraft file for MET 239557417 to
+    568167908 (query `L261113175443FB448F7F37`, 2026-11-13), renamed.
+  - It has 9,205,651 30-second rows and all 31 columns.
+  - Week 512 has no data (the 2018 safe hold), which leaves a 17.6-day
+    gap.
+  - Its `SC_DATA` rows are byte-identical to the FSSC weekly files
+    `w009`–`w552_p310_v001` joined end to end. `merge_ft2.py` rebuilds
+    the file from those weekly files, and the manifest next to it lists
+    the query parameters and each weekly file's SHA-256.
+  - It exists only locally for now. It is listed in `outref-additions.md`
+    (see below) for upload with `fermitools-test-scripts-data`.
+  - We don't use `ft2_10years_reduced.fits` from the same package. It has
+    only 7 columns and no `RA_ZENITH`/`DEC_ZENITH`, which
+    `LikeExposure::load` reads for every row, so `gtltcube` fails on it.
+- **Single-week inputs:** the FSSC weekly files themselves
+  (`lat_spacecraft_weekly_wNNN_p310_v001.fits`). They are fixed
+  versions, so a cube made from one is tied to a file with a known
+  SHA-256.
 - **Small input:** `data/oneday_scData_0000.fits` in this package. It is
   simulated, has 2,882 rows and covers MET 0–86430.
 - **New data files** go in the same `outref` directory, where
   `fermitools-test-scripts-data` will eventually install them. This
-  covers the gold-standard cubes, their manifests and any pre-cut FT2
-  slice. Each one is listed in
+  covers the FT2 input, the gold-standard cubes and their manifests.
+  Each one is listed in
   [`../../src/test/likelihood_test_suite/outref-additions.md`](../../src/test/likelihood_test_suite/outref-additions.md).
   Until the files are uploaded to the package's web host and the
   package is rebuilt, they exist only locally.
@@ -552,8 +569,7 @@ decision needs the unmodified baseline to compare against.
   development is a separate change.
 - **Not used as a reference:** `ltcube_12years_zmax105.fits` in the same
   directory. Nobody knows the parameters it was made with. We make our
-  own cubes from `ft2_10years_reduced.fits`, with the parameters
-  recorded.
+  own cubes, with the parameters recorded.
 - **Platform:** only x86-64 Linux can be tested on the development
   machine (8-core i7-11800H under WSL2). See
   [Determinism](#determinism) for arm64.
@@ -573,25 +589,91 @@ Since `gtltcube` has no event file here, `tmin`/`tmax` come from the FT2
 file's own time range unless a time slice is given. Every run writes a
 manifest next to its output that records the full parameter list.
 
-**Check the cost before running the full matrix.** A rough look at the
-one-day file with the current build suggested about 0.5 ms per FT2 row
-at `binsz=1` without φ, and several milliseconds per row with φ or at
-0.5°. If `ft2_10years_reduced.fits` still has 30-second rows (about 10
-million), one serial run would take hours, and the φ and 0.5° cases much
-longer. So the first harness step records the file's row count and
-times a short slice of each configuration. From that we decide whether
-the gold standard covers the whole file or a fixed time slice. The slice
-boundaries would then be recorded in the manifest.
+Configurations are named `b{binsz}_p{phibins}_z{zmax}`, for example
+`b1_p0_z180`, which is exactly the `gtltcube` default.
+
+**Cost check results (2026-11-13).** These come from one run of each
+configuration on the unmodified master build, on the first day of the
+mission (2,441 accepted rows). They were measured on the development
+laptop. The full results are in
+`src/test/ltcube_bench/results/gs66-fafnir/cost_check.md`.
+
+| Config | `load()` ms/row | Peak RSS (1-day slice) | Full file, serial |
+|--------|----------------:|-----------------------:|------------------:|
+| b1_p0_z180    |  0.68 |   55 MB |  1.7 h |
+| b1_p0_z105    |  0.57 |   55 MB |  1.5 h |
+| b1_p10_z180   |  4.48 |  271 MB | 11.5 h |
+| b1_p10_z105   |  3.71 |  271 MB |  9.5 h |
+| b0.5_p0_z180  |  4.04 |  135 MB | 10.3 h |
+| b0.5_p0_z105  |  4.17 |  135 MB | 10.7 h |
+| b0.5_p10_z180 | 20.98 | 1035 MB | 53.7 h |
+| b0.5_p10_z105 | 18.37 | 1035 MB | 47.0 h |
+
+- **Everything outside `load()` takes about 0.6 s per run.** That covers
+  start-up, the FT2 read and the write, so `load()` is almost all of the
+  run time in every configuration.
+- **The filtered FT2 read takes about 0.4 s whatever the slice.** CFITSIO
+  scans the whole file, but that is still only about 1% of a test, so no
+  pre-cut FT2 file is needed.
+- **A full-file run holds about 1.5 GB for the filtered table.** CFITSIO
+  keeps an in-memory copy of every row that passes the filter, for the
+  whole run. All eight configurations at once would need about 15 GB
+  including the cubes, against about 13 GB available on the laptop, so
+  full-file runs go one at a time.
+- **The estimates come from 2008 data.** The rocking profile changed in
+  2009 and again after 2018, which may change the z105 costs. The
+  weekend serial run (work order step 2) checks the estimates against
+  real full-file times.
+
+**Inputs, by purpose.** The gold standard checks that the output hasn't
+changed; the speed-up benchmark measures how much faster the code is.
+They need different inputs:
+
+- **Gold standard:**
+  - all 8 configurations on one full mid-mission weekly file. About 16
+    minutes serially in total; the week is chosen in step 2 and recorded
+    in the manifests;
+  - the full file for `b1_p0_z180` and `b1_p0_z105`, which take 1.5–1.7
+    h each.
+- **Speed-up benchmark:** each configuration gets its own slice, sized so
+  that the serial run takes about 5 minutes. That keeps an 8-thread run
+  at 30–40 s or longer, which is long enough to keep timing noise and
+  turbo-to-sustained clock changes small, and to make the fixed costs
+  minor:
+
+  | Configs | Slice for about 5 min serial |
+  |---------|------------------------------|
+  | b1_p0 | about 6 months |
+  | b1_p10, b0.5_p0 | about 4–5 weeks |
+  | b0.5_p10 | about 1 week |
+
+  One week alone is too short for the fast configurations. A week of
+  b1_p0 takes about 10 s serially, so it would be 1.5–2 s at 8 threads.
+  The fixed 0.6 s would then cap the full-tool speed-up near 5.6×, and
+  run-to-run noise would be a large share of the time.
 
 ### Harness pieces (no library changes)
 
-These live in `src/test/ltcube_bench/`, except the driver.
+These live in `src/test/ltcube_bench/`, except the driver. Its
+`README.md` describes each one.
 
 1. **`run_ltcube_matrix.py`: full-tool runs.**
    - Runs `gtltcube` for each selected configuration in the active
-     environment.
+     environment. With `--runner bench`, it runs `bench_ltcube` instead.
    - Each run is repeated 3 times. It records the median and spread of
      wall time, and peak RSS from `os.wait4`'s rusage.
+   - Each tool runs under a small launcher process (`_launch.py`). On
+     Linux a forked child's peak RSS starts at the parent's resident
+     size, so forking directly from the harness, which has the FT2 file
+     mapped, reported 1.8 GB for every run.
+   - It gives each run its own empty user `PFILES` directory, so leftover
+     `~/pfiles` values don't leak in, and parallel runs don't share a
+     `.par` file.
+   - The results JSON is rewritten after every run, so a long set that
+     stops part way still keeps the runs that finished.
+   - **Still to add:** a time slice per configuration, for the speed-up
+     benchmark. Today one `--tmin`/`--tmax` applies to every
+     configuration in an invocation.
    - Results go to a JSON file that records:
      - the environment (`$CONDA_DEFAULT_ENV`, `$CONDA_PREFIX`) and the
        `CREATOR` keyword of the output;
@@ -623,6 +705,16 @@ These live in `src/test/ltcube_bench/`, except the driver.
      of differing bins and the maximum absolute and relative difference.
      That gives us what we need to decide whether a variation is
      acceptable.
+   - `--data-only` compares against `bench_ltcube` output, which has no
+     GTI extension. `--digest` prints the per-HDU `sha256:` hash and sum
+     that the test-suite entries use.
+4. **`cost_check.py`: the step 1 cost check.** It measures the per-row
+   `load()` cost of each configuration, the fixed costs, and whether the
+   FT2 read scales with the slice. From those it proposes slice lengths.
+5. **`merge_ft2.py`: rebuilds the large FT2 input from the FSSC weekly
+   files.** It copies the `SC_DATA` rows byte for byte, as `ftmerge`
+   does. Going through astropy's table layer corrupted the logical
+   `IN_SAA` column and dropped `TUNITn`.
 
 ### Tests
 
@@ -644,8 +736,8 @@ These live in `src/test/ltcube_bench/`, except the driver.
 - **`likelihood_test_suite` entries.**
   - Two new scripts: `scripts/test_ltcube.py` (`nthreads=1`) and
     `scripts/test_ltcube_threaded.py` (`nthreads=4`). Both run
-    `gtltcube` on the same time slice of `ft2_10years_reduced.fits`, at
-    the default `binsz=1`, `phibins=0`, `zmax=105`. Both use the same
+    `gtltcube` on the same time slice of the large FT2 input, at
+    `binsz=1`, `phibins=0`, `zmax=105`. Both use the same
     key, made from the gold standard. The threaded test uses a fixed 4
     threads rather than `nthreads=0`, so its nominal time doesn't depend
     on how many cores the machine has. Most development machines have at
@@ -658,19 +750,14 @@ These live in `src/test/ltcube_bench/`, except the driver.
     we size the slice from the cost check in harness step 1:
     - Pick the number of rows that makes the serial (`nthreads=1`) run
       about 60–90 s.
-    - The rough estimate of 0.5 ms per row at `binsz=1` without φ gives
-      about 120,000–180,000 rows. With 30-second rows that is roughly
-      6–8 weeks of data.
-    - If the fixed part is a few seconds, a 4-thread run that is 3×
-      faster is 20–30 s, so the speed-up is unmistakable.
-    - **Risk: the FT2 read may not shrink with the slice.** `gtltcube`
-      reads the FT2 file through a CFITSIO row filter, which may scan
-      the whole ten-year file whatever the slice. If the cost check
-      shows that this read alone takes a large share of the 1–2 minute
-      budget, the speed-up gets hidden behind it. The fix is a
-      pre-cut FT2 file containing only the slice, added to
-      `fermitools-test-scripts-data` next to the ten-year file, and
-      recorded in its `MANIFEST.sha256`.
+    - The cost check measured 0.57 ms per row for b1_p0_z105, which gives
+      105,000–157,000 rows. At 2,441 accepted rows a day, that is 43–65
+      days of data.
+    - The fixed part is about 0.6 s, so a 4-thread run that is 3× faster
+      takes 20–30 s, and the speed-up is unmistakable.
+    - The FT2 read doesn't shrink with the slice: CFITSIO scans the whole
+      file. But at about 0.4 s it is only about 1% of the run, so no
+      pre-cut FT2 file is needed.
   - **How the speed-up shows up.** The test output can't include
     timings, because it is compared against the key. The suite already
     reports each test's time against its nominal time, so the speed-up
@@ -707,13 +794,20 @@ can still slow the code down, and it is far easier to find at the step
 that caused it.
 
 - **Timing set.** All eight `binsz` × `phibins` × `zmax` configurations
-  run on one fixed time slice, through both `bench_ltcube` (FT2 read,
-  `load()`, write) and `run_ltcube_matrix.py` (full tool). The slice is
-  chosen in harness step 1 so that the whole set finishes in a
-  reasonable time, roughly under an hour serially. After Stage 1 the
-  set also runs at 1, 2, 4 and 8 threads.
-- **Full-file runs** happen only at the milestones: the baseline, after
-  Stage 1 and after Stage 2.
+  run through both `bench_ltcube` (FT2 read, `load()`, write) and
+  `run_ltcube_matrix.py` (full tool). Each configuration uses its
+  speed-up benchmark slice of about 5 minutes serially (see
+  [Configuration matrix](#configuration-matrix)).
+  - One serial pass of all eight takes about 40 minutes per runner per
+    repeat.
+  - After Stage 1, the set also runs at 1, 2, 4 and 8 threads. That is
+    about 75 minutes per repeat, or about 4 hours with 3 repeats: an
+    overnight run.
+  - For quick checks at steps that shouldn't change speed, run a
+    single repeat.
+- **Full-file runs** of `b1_p0_z180` and `b1_p0_z105` happen only at the
+  milestones: the baseline, after Stage 1 and after Stage 2. Each takes
+  about 1.5–1.7 h serially. They are the production-scale check.
 - **Every step:**
   - rerun the timing set and the likelihood test suite;
   - compare the output against the gold standard;
@@ -732,24 +826,36 @@ that caused it.
 
 ### Work order
 
-1. **Harness.** Write the three harness pieces and the cost check
-   described above. Nothing in the libraries changes. The cost check
-   measures three things on the unmodified build:
-   - the FT2 file's row count;
-   - the fixed costs (start-up and the filtered FT2 read for a short
-     slice of the ten-year file);
-   - the per-row `load()` cost for each configuration.
-
-   From these it picks the timing-set slice and the test-suite slice,
-   and says whether the test suite needs a pre-cut FT2 file.
+1. **Harness. Done 2026-11-13.** The harness pieces and the cost check
+   described above are written, and nothing in the libraries changed.
+   - The cost check replaced `ft2_10years_reduced.fits` with the data
+     server's ten-year FT2 file.
+   - It found that no pre-cut FT2 file is needed.
+   - Its results are in
+     [Configuration matrix](#configuration-matrix).
 2. **Gold standard and baseline.**
-   - On unmodified master in `fermidev`: run the matrix
-     (there is no `nthreads` yet) to get the gold-standard cubes and the
-     full-tool and `load()` timings.
-   - In `FT-2.5.3`: run the same matrix, full-tool only.
-   - Compare release against master. We expect them to be identical. If
-     they are not, record the differences. Master stays the reference
-     for the changed code.
+   - **Serial full-file run.** Run the six configurations other than
+     b0.5_p10 on the full file, one after another, with
+     `run_ltcube_matrix.py --repeats 1`. It takes about 45 h, over a
+     weekend.
+     - The first two runs, b1_p0_z180 and b1_p0_z105, are the full-file
+       gold standard.
+     - All six check the cost check's estimates against real full-file
+       times. If the four long runs match within a few percent, later
+       estimates from short slices can be trusted.
+     - Run the two b0.5_p10 configurations (47–54 h each) later, if they
+       are still needed.
+   - **Weekly gold standard.** Run all 8 configurations on one full
+     mid-mission weekly file, on unmodified master in `fermidev`. That
+     takes about 16 minutes.
+   - **Timing baseline.**
+     - Add per-configuration slices to `run_ltcube_matrix.py`.
+     - Then run the timing set (3 repeats, both runners) on unmodified
+       master, to get the full-tool and `load()` baselines.
+   - **Release check.** In `FT-2.5.3`, run the weekly gold standard
+     again, full-tool only. Compare release against master. We expect
+     them to be identical. If they are not, record the differences.
+     Master stays the reference for the changed code.
 3. **Step 0.** Change `LikeExposure::m_timeCuts` and `m_gtis` to stored
    copies. Compare against the gold standard: the result must be
    identical.
@@ -784,13 +890,19 @@ that caused it.
   misleading: WSL2 timings are noisy, and its 24 MB L3 holds both
   default cubes.
 - **arm64 bit-identity check.** It needs a Mac.
-- **Which gold-standard cubes to upload.** A full-file gold standard for
-  all eight configurations would be about 2 GB; the 0.5° φ cubes are
-  about 690 MB each. The test-suite keys are hashes in `key_data/` and
-  need no FITS file. If step 2 shows that 2.5.3 and master give
-  identical output, anyone can regenerate the gold standard by running
-  the harness in a 2.5.3 environment. So the upload might only need the
-  pre-cut FT2 slice, if one is needed, plus the small manifests. Decide
-  when the list is complete.
+- **Which files to upload.**
+  - The 1.5 GB ten-year FT2 file is needed by anyone running the
+    harness. It could also be fetched from the data server or rebuilt
+    from the weekly files.
+  - The gold-standard cubes are small for the weekly gold standard,
+    apart from the b0.5_p10 cubes at about 690 MB each. The two
+    full-file b1_p0 cubes are about 8 MB each.
+  - The test-suite keys are hashes in `key_data/` and need no FITS file.
+  - If step 2 shows that 2.5.3 and master give identical output, anyone
+    can regenerate the gold standard by running the harness in a 2.5.3
+    environment. Then the upload might only need the FT2 file and the
+    small manifests.
+
+  Decide when the list is complete.
 - **Thread defaults for other tools.** They stay at one thread for now.
   Review them once we've looked at how each is used.

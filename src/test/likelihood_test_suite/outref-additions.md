@@ -20,17 +20,19 @@ Add a row for each file as soon as it is created. "Status" is `planned`,
 
 | File | Status | Made by | Inputs and parameters | Size | SHA-256 | Used by |
 |------|--------|---------|-----------------------|------|---------|---------|
-| *(none yet)* | | | | | | |
+| `ft2_weekly_w009-w552_p310.fits` (+ `.manifest.json`) | local | LAT data server, 2026-11-13: query `L261113175443FB448F7F37`, spacecraft file only, MET 239557417–568167908. File renamed from `L261113175443FB448F7F37_SC00.fits`, contents unchanged. | 9,205,651 rows, MET 239557417.49–568167907.09, all 31 columns. Has a 17.6-day gap (week 512, the 2018 safe hold). The `SC_DATA` rows are byte-identical to `src/test/ltcube_bench/merge_ft2.py`'s merge of the FSSC weekly files `w009`–`w552_p310_v001`; the manifest has the query parameters and the weekly files' SHA-256s. | 1.51 GB | `a09c93016148d10342b08c47500409768d684e6ee42ce1726ca66a6c12e07fa9` | ltcube threading harness (replaces `ft2_10years_reduced.fits`, which has no zenith columns) |
 
 ## Expected additions
 
 From [ltcube pixel threading](../../../doc/proposals/ltcube-pixel-threading.md#implementation-plan):
 
-- **Gold-standard ltcubes** from the unmodified `gtltcube`, made from
-  `ft2_10years_reduced.fits`, one for each `binsz` × `phibins` × `zmax`
-  configuration. Each comes with a manifest giving the exact parameters,
-  the time slice, the tool version and the input's SHA-256. Which of
-  these get uploaded is still open; see "Still open" in the proposal.
-- **A pre-cut FT2 slice** of `ft2_10years_reduced.fits`, only if the
-  harness cost check shows that reading the whole ten-year file hides
-  the speed-up in the test-suite tests.
+- **Gold-standard ltcubes** from the unmodified `gtltcube`. Each comes
+  with a manifest giving the exact parameters, the time slice, the tool
+  version and the input's SHA-256. Which of these get uploaded is still
+  open; see "Still open" in the proposal.
+  - **Full file:** `b1_p0_z180` and `b1_p0_z105`, made from
+    `ft2_weekly_w009-w552_p310.fits`, in `outref/ltcube_fullfile/`.
+  - **One week:** all 8 configurations, made from one mid-mission FSSC
+    weekly FT2 file. The week hasn't been chosen yet.
+- No pre-cut FT2 slice is needed. The cost check found that the
+  whole-file read takes about 0.4 s.
