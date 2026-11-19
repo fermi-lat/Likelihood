@@ -552,6 +552,21 @@ decision needs the unmodified baseline to compare against.
   (`lat_spacecraft_weekly_wNNN_p310_v001.fits`). They are fixed
   versions, so a cube made from one is tied to a file with a known
   SHA-256.
+  - The weekly gold standard uses **week 286** (2013-11-21 to
+    2013-11-27, 17,026 rows), stored in the same `outref` directory with
+    a manifest.
+  - It was chosen from weeks 220–340 as the week nearest the mission
+    midpoint (week 280.5) that has only SAA-length gaps, a full row
+    count, at least 99.5% of rows in normal science mode with good data
+    quality, and standard ±50° rocking all week (no pointed
+    observations).
+  - Near the midpoint, weeks 272–274, 281–282 and 284 fail the rocking
+    test because they contain pointed observations, and from week 289
+    nearly every week through 2014 fails it (the modified survey
+    profile). The rest miss on data quality, row count or a gap longer
+    than an SAA passage. Only 222, 286, 287
+    and 311 pass every test. Week 287 ends at the December 2013 profile
+    change.
 - **Small input:** `data/oneday_scData_0000.fits` in this package. It is
   simulated, has 2,882 rows and covers MET 0–86430.
 - **New data files** go in the same `outref` directory, where
@@ -621,18 +636,45 @@ laptop. The full results are in
   including the cubes, against about 13 GB available on the laptop, so
   full-file runs go one at a time.
 - **The estimates come from 2008 data.** The rocking profile changed in
-  2009 and again after 2018, which may change the z105 costs. The
-  weekend serial run (work order step 2) checks the estimates against
-  real full-file times.
+  2009 and again after 2018, which might have changed the z105 costs.
+  The full-file run below shows that the estimates hold anyway.
+
+**Full-file serial run (2026-11-13 to 2026-11-18).** One run of each
+configuration except b0.5_p10 over the whole of
+`ft2_weekly_w009-w552_p310.fits`, with the unmodified master `gtltcube`
+in `fermidev`, one at a time on the development laptop. The results are
+in `src/test/ltcube_bench/results/gs66-fafnir/fullfile-serial.json`.
+
+| Config | Estimate | Actual | Difference | Peak RSS | Cube size |
+|--------|---------:|-------:|-----------:|---------:|----------:|
+| b1_p0_z180    |  1.74 h |  1.43 h | −18% | 1497 MB |  16.5 MB |
+| b1_p0_z105    |  1.45 h |  1.43 h |  −1% | 1497 MB |  16.5 MB |
+| b1_p10_z180   | 11.47 h | 11.57 h |  +1% | 1713 MB | 174 MB |
+| b1_p10_z105   |  9.48 h |  8.40 h | −11% | 1713 MB | 174 MB |
+| b0.5_p0_z180  | 10.33 h | 10.97 h |  +6% | 1577 MB |  66 MB |
+| b0.5_p0_z105  | 10.65 h | 10.14 h |  −5% | 1577 MB |  66 MB |
+
+- **Every run came in within −18% to +6% of its estimate.** That is
+  close enough to size the speed-up slices from the cost check. The six
+  runs took 43.9 h in total.
+- **Peak memory is the 1.5 GB filtered FT2 table plus the cubes.** The
+  φ-binned cubes add about 215 MB, the extra the cost check measured.
+- **Standby freezes WSL runs.** On a laptop with Modern Standby, Windows
+  goes into standby when the display turns off, even with sleep turned
+  off, and that freezes the WSL VM. The weekend run got about 2 h of CPU
+  in 63 h until a power request was held. The harness now holds one for
+  the length of every run (`--no-keep-awake` turns it off). The frozen
+  time doesn't count in the timings above: in WSL the monotonic clock
+  stops with the VM, and each run's wall time matches its CPU time.
 
 **Inputs, by purpose.** The gold standard checks that the output hasn't
 changed; the speed-up benchmark measures how much faster the code is.
 They need different inputs:
 
 - **Gold standard:**
-  - all 8 configurations on one full mid-mission weekly file. About 16
-    minutes serially in total; the week is chosen in step 2 and recorded
-    in the manifests;
+  - all 8 configurations on week 286 (see
+    [Environment and inputs](#environment-and-inputs)). About 16
+    minutes serially in total;
   - the full file for `b1_p0_z180` and `b1_p0_z105`, which take 1.5–1.7
     h each.
 - **Speed-up benchmark:** each configuration gets its own slice, sized so
@@ -679,7 +721,8 @@ These live in `src/test/ltcube_bench/`, except the driver. Its
        `CREATOR` keyword of the output;
      - the CPU model;
      - the input file and its SHA-256;
-     - the configuration and the timings.
+     - the configuration and the timings;
+     - whether the WSL keep-awake power request was held.
    - Timed runs go one at a time on an otherwise idle machine. A
      `--no-timing --jobs N` mode can produce gold-standard files in
      parallel when only the output matters.
@@ -834,19 +877,19 @@ that caused it.
    - Its results are in
      [Configuration matrix](#configuration-matrix).
 2. **Gold standard and baseline.**
-   - **Serial full-file run.** Run the six configurations other than
-     b0.5_p10 on the full file, one after another, with
-     `run_ltcube_matrix.py --repeats 1`. It takes about 45 h, over a
-     weekend.
+   - **Serial full-file run. Done 2026-11-18.** Run the six
+     configurations other than b0.5_p10 on the full file, one after
+     another, with `run_ltcube_matrix.py --repeats 1`. It took 43.9 h.
+     The results are in [Configuration matrix](#configuration-matrix).
      - The first two runs, b1_p0_z180 and b1_p0_z105, are the full-file
        gold standard.
      - All six check the cost check's estimates against real full-file
-       times. If the four long runs match within a few percent, later
-       estimates from short slices can be trusted.
+       times. They came in within −18% to +6%, so later estimates from
+       short slices can be trusted.
      - Run the two b0.5_p10 configurations (47–54 h each) later, if they
        are still needed.
-   - **Weekly gold standard.** Run all 8 configurations on one full
-     mid-mission weekly file, on unmodified master in `fermidev`. That
+   - **Weekly gold standard.** Run all 8 configurations on week 286
+     (chosen 2026-11-19), on unmodified master in `fermidev`. That
      takes about 16 minutes.
    - **Timing baseline.**
      - Add per-configuration slices to `run_ltcube_matrix.py`.
@@ -896,7 +939,7 @@ that caused it.
     from the weekly files.
   - The gold-standard cubes are small for the weekly gold standard,
     apart from the b0.5_p10 cubes at about 690 MB each. The two
-    full-file b1_p0 cubes are about 8 MB each.
+    full-file b1_p0 cubes are 16.5 MB each.
   - The test-suite keys are hashes in `key_data/` and need no FITS file.
   - If step 2 shows that 2.5.3 and master give identical output, anyone
     can regenerate the gold standard by running the harness in a 2.5.3
