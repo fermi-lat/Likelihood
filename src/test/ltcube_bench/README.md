@@ -19,8 +19,8 @@ FSSC weekly files. Don't use `ft2_10years_reduced.fits`: it has no
 | File | Purpose |
 |------|---------|
 | `cost_check.py` | Work order step 1. Measures the FT2 row count, the per-row `load()` cost of each configuration and the fixed costs. From these it proposes the timing-set and test-suite slices and says whether a pre-cut FT2 file is needed. |
-| `run_ltcube_matrix.py` | Runs `gtltcube` (or `bench_ltcube` with `--runner bench`) over the `binsz` × `phibins` × `zmax` matrix, 3 timed repeats each. Writes a cube, a manifest and logs for each configuration, and a results JSON. `--no-timing --jobs N` produces the gold-standard cubes in parallel. |
-| `compare_ltcubes.py` | Exact comparison of two cubes, with exit status 0 if they are identical and 1 if not. `--data-only` compares against `bench_ltcube` output. `--digest` prints the per-HDU `COSBINS` SHA-256 and sum. |
+| `run_ltcube_matrix.py` | Runs `gtltcube` (or `bench_ltcube` with `--runner bench`) over the `binsz` × `phibins` × `zmax` matrix, 3 timed repeats each. Writes a cube, a manifest and logs for each configuration, and a results JSON. `--no-timing --jobs N` produces the gold-standard cubes in parallel. `--slices speedup` gives each configuration its own fixed speed-up benchmark slice (about 5 minutes serial). |
+| `compare_ltcubes.py` | Exact comparison of two cubes, with exit status 0 if they are identical and 1 if not. `--data-only` compares against `bench_ltcube` output, which has no GTI and no `ZENMAX`/`ZENMIN`. `--digest` prints the per-HDU `COSBINS` SHA-256 and sum. |
 | `merge_ft2.py` | Rebuilds the default input from FSSC weekly FT2 files. It copies the `SC_DATA` rows byte for byte, as `ftmerge` does, and writes a manifest with each input's SHA-256. |
 | `ltcube_common.py` | Shared helpers. |
 | `_launch.py` | Runs each tool as a fresh small process, so its peak memory isn't inflated by the harness's own memory. |
