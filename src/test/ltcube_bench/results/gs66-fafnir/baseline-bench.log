@@ -1,0 +1,47 @@
+keep-awake: holding a Windows power request (screen stays on)
+Reading /home/tstephen/miniconda3/envs/fermidev/share/fermitools/data/Likelihood/outref/ft2_weekly_w009-w552_p310.fits ...
+8 run(s) x 3 repeat(s), runner bench, env fermidev, per-config slices from 406685155.6320159
+  b1_p0_z180     406685155.6320159 - 425693155.6320159 (220 d)
+  b1_p0_z105     406685155.6320159 - 425693155.6320159 (220 d)
+  b1_p10_z180    406685155.6320159 - 409017955.6320159 (27 d)
+  b1_p10_z105    406685155.6320159 - 409968355.6320159 (38 d)
+  b0.5_p0_z180   406685155.6320159 - 409190755.6320159 (29 d)
+  b0.5_p0_z105   406685155.6320159 - 409363555.6320159 (31 d)
+  b0.5_p10_z180  406685155.6320159 - 407203555.6320159 (6 d)
+  b0.5_p10_z105  406685155.6320159 - 407289955.6320159 (7 d)
+  b1_p0_z180     t=None repeat 0:    320.61 s     139.0 MB  load 319.94 s
+  b1_p0_z180     t=None repeat 1:    332.91 s     139.0 MB  load 332.14 s
+  b1_p0_z180     t=None repeat 2:    332.51 s     138.9 MB  load 331.77 s
+  b1_p0_z105     t=None repeat 0:    306.88 s     139.0 MB  load 306.28 s
+  b1_p0_z105     t=None repeat 1:    294.91 s     139.0 MB  load 294.30 s
+  b1_p0_z105     t=None repeat 2:    306.22 s     139.0 MB  load 305.54 s
+  b1_p10_z180    t=None repeat 0:    320.04 s     271.4 MB  load 318.76 s
+  b1_p10_z180    t=None repeat 1:    335.01 s     271.5 MB  load 333.79 s
+  b1_p10_z180    t=None repeat 2:    326.41 s     271.4 MB  load 325.11 s
+  b1_p10_z105    t=None repeat 0:    330.77 s     271.3 MB  load 329.62 s
+  b1_p10_z105    t=None repeat 1:    334.06 s     271.3 MB  load 332.86 s
+  b1_p10_z105    t=None repeat 2:    337.48 s     271.3 MB  load 336.32 s
+  b0.5_p0_z180   t=None repeat 0:    297.48 s     135.2 MB  load 296.53 s
+  b0.5_p0_z180   t=None repeat 1:    295.73 s     135.1 MB  load 294.75 s
+  b0.5_p0_z180   t=None repeat 2:    308.11 s     135.2 MB  load 307.18 s
+  b0.5_p0_z105   t=None repeat 0:    308.39 s     135.2 MB  load 307.41 s
+  b0.5_p0_z105   t=None repeat 1:    299.83 s     135.2 MB  load 298.92 s
+  b0.5_p0_z105   t=None repeat 2:    304.25 s     135.2 MB  load 303.40 s
+  b0.5_p10_z180  t=None repeat 0:    317.68 s    1035.3 MB  load 313.98 s
+  b0.5_p10_z180  t=None repeat 1:    319.67 s    1035.2 MB  load 316.61 s
+  b0.5_p10_z180  t=None repeat 2:    317.16 s    1035.1 MB  load 313.99 s
+  b0.5_p10_z105  t=None repeat 0:    307.48 s    1035.3 MB  load 303.93 s
+  b0.5_p10_z105  t=None repeat 1:    306.45 s    1035.3 MB  load 303.37 s
+  b0.5_p10_z105  t=None repeat 2:    308.05 s    1035.2 MB  load 304.93 s
+
+config          thr   median s   spread    RSS MB      read     load    write
+b1_p0_z180     None     332.51    12.30     139.0      0.62   331.77     0.09
+b1_p0_z105     None     306.22    11.97     139.0      0.48   305.54     0.09
+b1_p10_z180    None     326.41    14.97     271.5      0.50   325.11     0.60
+b1_p10_z105    None     334.06     6.72     271.3      0.43   332.86     0.55
+b0.5_p0_z180   None     297.48    12.38     135.2      0.48   296.53     0.33
+b0.5_p0_z105   None     304.25     8.56     135.2      0.46   303.40     0.32
+b0.5_p10_z180  None     317.68     2.51    1035.3      0.41   313.99     2.24
+b0.5_p10_z105  None     307.48     1.60    1035.3      0.42   303.93     2.20
+
+results: /home/tstephen/ST/current/ScienceTools/src/Likelihood/src/test/ltcube_bench/results/gs66-fafnir/baseline-bench.json

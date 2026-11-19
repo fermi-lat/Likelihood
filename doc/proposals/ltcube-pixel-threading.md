@@ -899,8 +899,40 @@ that caused it.
      - Add per-configuration slices to `run_ltcube_matrix.py`. Done
        2026-11-19 (`--slices speedup`).
      - Then run the timing set (3 repeats, both runners) on unmodified
-       master, to get the full-tool and `load()` baselines. Started
-       2026-11-19.
+       master, to get the full-tool and `load()` baselines. **Done
+       2026-11-19.** The results are in
+       `src/test/ltcube_bench/results/gs66-fafnir/baseline-bench.json`
+       and `baseline-tool.json`. Medians of 3, with spread as
+       (max − min) / median:
+
+       | Config | Slice | `load()` (bench) | Full tool | Spread, bench / tool | Peak RSS |
+       |--------|------:|-----------------:|----------:|---------------------:|---------:|
+       | b1_p0_z180    | 220 d | 331.8 s | 334.9 s | 3.7% / 2.7% |  141 MB |
+       | b1_p0_z105    | 220 d | 305.5 s | 299.9 s | 3.9% / 4.2% |  141 MB |
+       | b1_p10_z180   |  27 d | 325.1 s | 309.2 s | 4.6% / 1.6% |  274 MB |
+       | b1_p10_z105   |  38 d | 332.9 s | 325.2 s | 2.0% / 1.3% |  274 MB |
+       | b0.5_p0_z180  |  29 d | 296.5 s | 302.1 s | 4.2% / 1.6% |  138 MB |
+       | b0.5_p0_z105  |  31 d | 303.4 s | 308.0 s | 2.8% / 0.2% |  138 MB |
+       | b0.5_p10_z180 |   6 d | 314.0 s | 317.9 s | 0.8% / 0.6% | 1038 MB |
+       | b0.5_p10_z105 |   7 d | 303.9 s | 307.8 s | 0.5% / 0.4% | 1038 MB |
+
+       - Every run took 295–337 s, so the slices hit the 5-minute
+         target. `load()` is 99% of each run; the FT2 read is about
+         0.45 s and the write 0.1–2.2 s.
+       - The 3 repeats give bit-identical cubes, and bench and the full
+         tool give identical cubes for every configuration.
+       - The spread is up to 4.6% for the smaller cubes and under 1% for
+         b0.5_p10. CPU time equals wall time in every run and the load
+         average before each run was about 1, so the variation is in
+         the CPU's speed (turbo, thermal or host activity), not waiting.
+         On this laptop a step that shouldn't change speed can only be
+         shown unchanged to within about 5%.
+       - Compare bench with bench and tool with tool across steps.
+         The bench and tool sets ran two hours apart, and since the
+         reconfigure below, `bench_ltcube` uses the rebuilt build-tree
+         libraries while `gtltcube` uses the installed ones. In
+         b1_p10_z180, bench `load()` alone took longer than the whole
+         tool.
      - Before it started, a reconfigure of `RelWithDebInfo` rebuilt
        `bench_ltcube` and the build-tree libraries from unchanged
        sources. The rebuilt `bench_ltcube` reproduces the week-286 gold
