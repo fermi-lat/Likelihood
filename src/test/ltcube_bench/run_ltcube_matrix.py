@@ -24,6 +24,9 @@ Examples:
   run_ltcube_matrix.py --runner bench --tag baseline-bench --outdir ... \\
       --tmin ... --tmax ...
 
+  # speed-up benchmark: each configuration on its own ~5 min slice
+  run_ltcube_matrix.py --slices speedup --tag baseline-tool --outdir ...
+
   # gold standard, outputs only, 4 at a time
   run_ltcube_matrix.py --no-timing --jobs 4 --tag gold --outdir \\
       $CONDA_PREFIX/share/fermitools/data/Likelihood/outref/ltcube_gold
@@ -51,6 +54,14 @@ def parse_args(argv=None):
                         help="slice start, MET (default: first START in the FT2 file)")
     parser.add_argument("--tmax", type=float,
                         help="slice end, MET (default: last STOP in the FT2 file)")
+    parser.add_argument("--slices", choices=("speedup",),
+                        help="give each configuration its own time slice: "
+                             "'speedup' uses ltcube_common.SPEEDUP_SLICE_DAYS "
+                             "(about 5 min serial each) from --slice-start; "
+                             "not allowed with --tmin/--tmax")
+    parser.add_argument("--slice-start", type=float, default=lc.SPEEDUP_SLICE_START,
+                        help="MET where --slices slices start (default: start of "
+                             "weekly file w286)")
     parser.add_argument("--runner", choices=("gtltcube", "bench"), default="gtltcube")
     parser.add_argument("--bench-exe", help="path to bench_ltcube")
     parser.add_argument("--nthreads", type=int, nargs="+", default=None,
@@ -74,6 +85,9 @@ def parse_args(argv=None):
     args = parser.parse_args(argv)
     if args.jobs > 1 and not args.no_timing:
         parser.error("--jobs > 1 needs --no-timing: timed runs go one at a time")
+    if args.slices and (args.tmin is not None or args.tmax is not None):
+        parser.error("--slices gives each configuration its own slice; "
+                     "don't combine it with --tmin/--tmax")
     if args.no_timing:
         args.repeats = 1
     return args
@@ -85,7 +99,9 @@ def output_name(config, nthreads):
 
 
 def run_one(job, args, scfile, tmin, tmax, bench_exe, common_manifest):
-    config, nthreads = job
+    config, nthreads, slice_ = job
+    if slice_ is not None:
+        tmin, tmax = slice_
     outfile = args.outdir / output_name(config, nthreads)
     stem = outfile.with_suffix("")
     if args.runner == "gtltcube":
@@ -115,6 +131,7 @@ def run_one(job, args, scfile, tmin, tmax, bench_exe, common_manifest):
                  if rec.get("bench") else ""), flush=True)
 
     entry = {"config": config.to_dict(), "nthreads": nthreads,
+             "tmin": tmin, "tmax": tmax,
              "command": [str(c) for c in cmd], "outfile": str(outfile),
              "repeats": repeats}
     if not args.no_timing:
@@ -132,6 +149,7 @@ def run_one(job, args, scfile, tmin, tmax, bench_exe, common_manifest):
 
     manifest = dict(common_manifest)
     manifest.update({"config": config.to_dict(), "nthreads": nthreads,
+                     "tmin": tmin, "tmax": tmax,
                      "command": entry["command"], "outfile": str(outfile),
                      "digest": entry.get("digest")})
     if args.runner == "gtltcube":
@@ -177,9 +195,22 @@ def run(args, keep_awake_held):
 
     configs = lc.configs_from_args(args)
     threads = args.nthreads or [None]
-    jobs = [(c, t) for c in configs for t in threads]
+    slices = {}
+    if args.slices:
+        slices = {c.name: lc.speedup_slice(c, args.slice_start, ft2["tstop"])
+                  for c in configs}
+        common_manifest["slices"] = args.slices
+        common_manifest["slice_start"] = args.slice_start
+        common_manifest["tmin"] = common_manifest["tmax"] = None
+    jobs = [(c, t, slices.get(c.name)) for c in configs for t in threads]
     print(f"{len(jobs)} run(s) x {args.repeats} repeat(s), runner {args.runner}, "
-          f"env {env['conda_env']}, slice {tmin!r} - {tmax!r}", flush=True)
+          f"env {env['conda_env']}, " + (
+              f"per-config slices from {args.slice_start!r}" if slices
+              else f"slice {tmin!r} - {tmax!r}"), flush=True)
+    for c in configs:
+        if c.name in slices:
+            a, b = slices[c.name]
+            print(f"  {c.name:14s} {a!r} - {b!r} ({(b - a) / 86400:g} d)")
 
     results_path = args.results or (lc.results_dir() / f"{args.tag}.json")
     entries = []
@@ -213,7 +244,7 @@ def run(args, keep_awake_held):
                 print(f"  FAILED: {exc}", file=sys.stderr, flush=True)
             save(complete=False)
 
-    order = {(c.name, t): i for i, (c, t) in enumerate(jobs)}
+    order = {(c.name, t): i for i, (c, t, _) in enumerate(jobs)}
     entries.sort(key=lambda e: order[(e["config"]["name"], e["nthreads"])])
     save(complete=True)
 

@@ -713,9 +713,13 @@ These live in `src/test/ltcube_bench/`, except the driver. Its
      `.par` file.
    - The results JSON is rewritten after every run, so a long set that
      stops part way still keeps the runs that finished.
-   - **Still to add:** a time slice per configuration, for the speed-up
-     benchmark. Today one `--tmin`/`--tmax` applies to every
-     configuration in an invocation.
+   - `--slices speedup` gives each configuration its own speed-up
+     benchmark slice, from the start of week 286. The lengths are fixed
+     in `ltcube_common.SPEEDUP_SLICE_DAYS`, sized from the full-file
+     times (and the cost check for b0.5_p10) for about 5 minutes
+     serially: 220 days for b1_p0, 27 and 38 for b1_p10 (z180, z105),
+     29 and 31 for b0.5_p0, and 6 and 7 for b0.5_p10. Keep them fixed,
+     since changing them changes the baseline.
    - Results go to a JSON file that records:
      - the environment (`$CONDA_DEFAULT_ENV`, `$CONDA_PREFIX`) and the
        `CREATOR` keyword of the output;
@@ -892,9 +896,15 @@ that caused it.
      (chosen 2026-11-19), on unmodified master in `fermidev`. That
      takes about 16 minutes.
    - **Timing baseline.**
-     - Add per-configuration slices to `run_ltcube_matrix.py`.
+     - Add per-configuration slices to `run_ltcube_matrix.py`. Done
+       2026-11-19 (`--slices speedup`).
      - Then run the timing set (3 repeats, both runners) on unmodified
-       master, to get the full-tool and `load()` baselines.
+       master, to get the full-tool and `load()` baselines. Started
+       2026-11-19.
+     - Before it started, a reconfigure of `RelWithDebInfo` rebuilt
+       `bench_ltcube` and the build-tree libraries from unchanged
+       sources. The rebuilt `bench_ltcube` reproduces the week-286 gold
+       standard exactly (b1_p0_z105 and b1_p10_z105 checked).
    - **Release check. Done 2026-11-19.** In `FT-2.5.3`, run the weekly
      gold standard again, full-tool only. Compare release against
      master. We expect them to be identical. If they are not, record the

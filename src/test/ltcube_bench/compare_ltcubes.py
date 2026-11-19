@@ -9,7 +9,8 @@ Compares, and requires to be identical:
   - the GTI extension (unless --data-only).
 
 DATE, CREATOR, FILENAME, CHECKSUM and DATASUM are never compared. Use
---data-only to compare a bench_ltcube cube, which has no GTI extension.
+--data-only to compare a bench_ltcube cube, which has no GTI extension and
+no ZENMAX/ZENMIN keywords (gtltcube's application layer writes those).
 
 When COSBINS differ, reports for each HDU the number of differing bins and
 the maximum absolute and relative difference.
@@ -34,6 +35,9 @@ CUBE_HDUS = ("EXPOSURE", "WEIGHTED_EXPOSURE")
 CUBE_KEYWORDS = ("NSIDE", "NBRBINS", "COSMIN", "THETABIN", "PHIBINS",
                  "TSTART", "TSTOP", "ZENMAX", "ZENMIN")
 IGNORED_KEYWORDS = {"DATE", "CREATOR", "FILENAME", "CHECKSUM", "DATASUM"}
+# Written by gtltcube's ExposureCube, not by LikeExposure::writeFile, so
+# bench_ltcube cubes don't have them.
+APP_ONLY_KEYWORDS = ("ZENMAX", "ZENMIN")
 CHUNK_ROWS = 4096
 
 
@@ -144,8 +148,9 @@ def compare(path_a, path_b, data_only=False):
         for name in CUBE_HDUS:
             ha, hb = fa[name], fb[name]
             entry = {}
-            entry["keywords"] = _compare_keywords(ha.header, hb.header,
-                                                  CUBE_KEYWORDS)
+            keys = CUBE_KEYWORDS if not data_only else tuple(
+                k for k in CUBE_KEYWORDS if k not in APP_ONLY_KEYWORDS)
+            entry["keywords"] = _compare_keywords(ha.header, hb.header, keys)
             entry["COSBINS"] = _compare_float_arrays(_column(ha, "COSBINS"),
                                                      _column(hb, "COSBINS"))
             for col in ("RA", "DEC"):

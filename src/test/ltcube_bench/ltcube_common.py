@@ -217,6 +217,35 @@ def config_matrix(binsz=(1.0, 0.5), phibins=(0, 10), zmax=(180.0, 105.0),
     return configs
 
 
+# Speed-up benchmark slices: days of data per configuration, sized so the
+# serial run takes about 5 minutes on gs66-fafnir (i7-11800H). Derived
+# 2026-11-19 from the full-file serial times (results/gs66-fafnir/
+# fullfile-serial.json: 0.56, 0.56, 4.52, 3.29, 4.29, 3.97 ms/row) and,
+# for b0.5_p10, the cost check (20.98, 18.37 ms/row), at 2,432 rows/day.
+# Keep these fixed: changing them changes the baseline.
+SPEEDUP_SLICE_DAYS = {
+    "b1_p0_z180": 220, "b1_p0_z105": 220,
+    "b1_p10_z180": 27, "b1_p10_z105": 38,
+    "b0.5_p0_z180": 29, "b0.5_p0_z105": 31,
+    "b0.5_p10_z180": 6, "b0.5_p10_z105": 7,
+}
+# Start of FSSC weekly file w286 (the weekly gold-standard week).
+SPEEDUP_SLICE_START = 406685155.6320159
+
+
+def speedup_slice(config, start=SPEEDUP_SLICE_START, file_tstop=None):
+    """(tmin, tmax) of a configuration's speed-up benchmark slice."""
+    try:
+        days = SPEEDUP_SLICE_DAYS[config.name]
+    except KeyError:
+        raise SystemExit(f"no speed-up slice defined for {config.name}")
+    tmax = start + days * 86400.0
+    if file_tstop is not None and tmax > file_tstop:
+        raise SystemExit(f"{config.name}: slice ends at {tmax!r}, after the "
+                         f"FT2 file's last STOP {file_tstop!r}")
+    return start, tmax
+
+
 def add_matrix_args(parser):
     g = parser.add_argument_group("configuration matrix")
     g.add_argument("--binsz", type=float, nargs="+", default=[1.0, 0.5])
