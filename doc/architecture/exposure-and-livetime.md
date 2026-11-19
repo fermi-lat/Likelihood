@@ -245,11 +245,13 @@ challenges.
 - **Livetime correction uses the cube's mid-time.** For long data sets
   the efficiency factors vary with time, but only `(tstart+tstop)/2` is
   used.
-- **`LikeExposure` keeps references** to the `timeCuts` and `gtis`
-  vectors passed to its constructor. `gtltcube` passes locals of
-  `createDataCube`. They are used only in `load()`, which runs inside that
-  function, so this is safe today, but calling `load()` later would read
-  freed memory.
+- **`LikeExposure` used to keep references** to the `timeCuts` and
+  `gtis` vectors passed to its constructor, and `gtltcube` passes locals
+  of `createDataCube`. Calling `load()` after that function returned
+  would have read freed memory. Since 2026-11 (step 0 of
+  [the ltcube threading plan](../proposals/ltcube-pixel-threading.md))
+  it stores copies. `SolarSystemTools`' `LikeExposureSun` still has the
+  same reference members.
 - **`gtltcube` with no matching FT2 rows** warns ("All livetimes will be
   identically zero") and writes an all-zero cube with exit status 0.
 - **Exposure-map consistency checks are partial.** `checkTimeCuts`

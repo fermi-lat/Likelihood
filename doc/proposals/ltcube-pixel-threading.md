@@ -1,8 +1,9 @@
 # Proposal: per-pixel threading for `gtltcube`
 
 Status: plan agreed 2026-11-06. Work order step 1 (harness and cost
-check) was done on 2026-11-13. No library code has changed yet. The work
-order, tests and benchmarks are in
+check) was done on 2026-11-13, step 2 (baselines) on 2026-11-19, and
+step 0 (`LikeExposure` stores copies) on 2026-11-19. The work order,
+tests and benchmarks are in
 [Implementation plan](#implementation-plan).
 
 ## Summary
@@ -394,7 +395,8 @@ this is harmless only because nothing after `load()` reads them;
 `writeFile` uses the copied `m_tmin`/`m_tmax`. Any later change that
 reads them afterwards, or loads on another thread, would read freed
 memory. Changing both members to stored copies is step 0 of the plan.
-(Also listed in the Gotchas of
+`SolarSystemTools`' `LikeExposureSun` has the same reference members;
+it isn't part of this plan. (Also listed in the Gotchas of
 [../architecture/exposure-and-livetime.md](../architecture/exposure-and-livetime.md).)
 
 ### Exceptions
@@ -858,6 +860,8 @@ that caused it.
 - **Every step:**
   - rerun the timing set and the likelihood test suite;
   - compare the output against the gold standard;
+  - run `compare_runs.py` against the baseline, which checks peak
+    memory, time and output in one table;
   - compare the timings against the baseline, and append them to a
     results log kept next to the gold standard: one JSON file per step,
     plus a summary table.
@@ -870,6 +874,14 @@ that caused it.
     than baseline by more than that spread.
   - A slowdown outside the spread is investigated before the next step
     starts.
+  - **Peak memory must not grow unnoticed.** Every run records its peak
+    RSS, and `compare_runs.py` compares it with the baseline at every
+    step, for timed and `--no-timing` runs alike. Peak RSS repeats to
+    within 0.25 MB, so any increase over 1 MB is flagged and explained
+    before the next step. Threaded runs are compared with the serial
+    baseline, so the memory each extra thread costs shows up directly.
+    Stage 1 should cost almost nothing per thread; Stage 2's row blocks
+    will cost some, and the block-size sweep must report it.
 
 ### Work order
 
@@ -951,9 +963,23 @@ that caused it.
        writes `gtltcube HEAD`. The comparison ignores `CREATOR`, so this
        doesn't affect the result, but the version stamping is worth a
        look separately.
-3. **Step 0.** Change `LikeExposure::m_timeCuts` and `m_gtis` to stored
-   copies. Compare against the gold standard: the result must be
-   identical.
+3. **Step 0. Done 2026-11-19.** Change `LikeExposure::m_timeCuts` and
+   `m_gtis` to stored copies. Compare against the gold standard: the
+   result must be identical.
+   - `test_Likelihood`: OK, 45 tests.
+   - Week 286, all 8 configurations (`step0-w286`): identical to the
+     gold standard; peak RSS change −0.01 to +0.49 MB.
+   - Timing set, one repeat each (`step0-bench`, `step0-tool`): output
+     identical, peak RSS change at most ±0.21 MB. The full tool was
+     within the baseline spread everywhere (−1.7% to +1.1%).
+     `bench_ltcube` flagged b0.5_p10_z180 (+1.5%) and b0.5_p10_z105
+     (+1.9%), all of it in `load()`, while the same configurations
+     through `gtltcube` were at +0.4% and −0.4%.
+   - A 3-repeat rerun of those two (`step0-bench-recheck`) gave −0.0%
+     and −1.1%, so the flags were noise. A single repeat can't be
+     judged against a spread from three: when a one-repeat check
+     flags a slowdown, rerun that configuration with 3 repeats before
+     looking for a cause.
 4. **Test-suite entries.** Add `test_ltcube` with its key from the gold
    standard. The threaded variant is added in the next step, once
    `nthreads` exists.

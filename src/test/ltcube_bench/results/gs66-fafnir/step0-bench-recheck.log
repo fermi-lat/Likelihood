@@ -1,0 +1,17 @@
+keep-awake: holding a Windows power request (screen stays on)
+Reading /home/tstephen/miniconda3/envs/fermidev/share/fermitools/data/Likelihood/outref/ft2_weekly_w009-w552_p310.fits ...
+2 run(s) x 3 repeat(s), runner bench, env fermidev, per-config slices from 406685155.6320159
+  b0.5_p10_z180  406685155.6320159 - 407203555.6320159 (6 d)
+  b0.5_p10_z105  406685155.6320159 - 407289955.6320159 (7 d)
+  b0.5_p10_z180  t=None repeat 0:    321.55 s    1035.4 MB  load 318.01 s
+  b0.5_p10_z180  t=None repeat 1:    314.60 s    1035.4 MB  load 311.15 s
+  b0.5_p10_z180  t=None repeat 2:    317.54 s    1035.2 MB  load 314.49 s
+  b0.5_p10_z105  t=None repeat 0:    304.85 s    1035.3 MB  load 301.51 s
+  b0.5_p10_z105  t=None repeat 1:    304.24 s    1035.2 MB  load 300.79 s
+  b0.5_p10_z105  t=None repeat 2:    304.07 s    1035.1 MB  load 300.91 s
+
+config          thr   median s   spread    RSS MB      read     load    write
+b0.5_p10_z180  None     317.54     6.95    1035.4      0.41   314.49     2.12
+b0.5_p10_z105  None     304.24     0.79    1035.3      0.65   300.91     2.17
+
+results: /home/tstephen/ST/current/ScienceTools/src/Likelihood/src/test/ltcube_bench/results/gs66-fafnir/step0-bench-recheck.json

@@ -10,6 +10,7 @@
 #define Likelihood_LikeExposure_h
 
 #include <utility>
+#include <vector>
 
 #include "tip/tip_types.h"
 #include "map_tools/Exposure.h"
@@ -83,8 +84,11 @@ private:
 
    double m_costhetabin;
 
-   const std::vector< std::pair<double, double> > & m_timeCuts;
-   const std::vector< std::pair<double, double> > & m_gtis;
+   /// Copies, not references: the vectors passed to the constructor
+   /// may not outlive this object (gtltcube passes locals of
+   /// createDataCube, and writes the cube after it returns).
+   std::vector< std::pair<double, double> > m_timeCuts;
+   std::vector< std::pair<double, double> > m_gtis;
 
    /// Minimum time to be considered given GTIs (MET s)
    double m_tmin;

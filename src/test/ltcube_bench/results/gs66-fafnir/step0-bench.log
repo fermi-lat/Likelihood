@@ -1,0 +1,31 @@
+keep-awake: holding a Windows power request (screen stays on)
+Reading /home/tstephen/miniconda3/envs/fermidev/share/fermitools/data/Likelihood/outref/ft2_weekly_w009-w552_p310.fits ...
+8 run(s) x 1 repeat(s), runner bench, env fermidev, per-config slices from 406685155.6320159
+  b1_p0_z180     406685155.6320159 - 425693155.6320159 (220 d)
+  b1_p0_z105     406685155.6320159 - 425693155.6320159 (220 d)
+  b1_p10_z180    406685155.6320159 - 409017955.6320159 (27 d)
+  b1_p10_z105    406685155.6320159 - 409968355.6320159 (38 d)
+  b0.5_p0_z180   406685155.6320159 - 409190755.6320159 (29 d)
+  b0.5_p0_z105   406685155.6320159 - 409363555.6320159 (31 d)
+  b0.5_p10_z180  406685155.6320159 - 407203555.6320159 (6 d)
+  b0.5_p10_z105  406685155.6320159 - 407289955.6320159 (7 d)
+  b1_p0_z180     t=None repeat 0:    319.67 s     139.0 MB  load 319.06 s
+  b1_p0_z105     t=None repeat 0:    310.00 s     138.9 MB  load 308.71 s
+  b1_p10_z180    t=None repeat 0:    308.74 s     271.5 MB  load 307.39 s
+  b1_p10_z105    t=None repeat 0:    322.96 s     271.3 MB  load 321.36 s
+  b0.5_p0_z180   t=None repeat 0:    301.22 s     135.3 MB  load 300.22 s
+  b0.5_p0_z105   t=None repeat 0:    304.38 s     135.4 MB  load 303.43 s
+  b0.5_p10_z180  t=None repeat 0:    322.59 s    1035.1 MB  load 318.89 s
+  b0.5_p10_z105  t=None repeat 0:    313.31 s    1035.3 MB  load 310.04 s
+
+config          thr   median s   spread    RSS MB      read     load    write
+b1_p0_z180     None     319.67     0.00     139.0      0.49   319.06     0.08
+b1_p0_z105     None     310.00     0.00     138.9      1.16   308.71     0.08
+b1_p10_z180    None     308.74     0.00     271.5      0.60   307.39     0.58
+b1_p10_z105    None     322.96     0.00     271.3      0.87   321.36     0.54
+b0.5_p0_z180   None     301.22     0.00     135.3      0.57   300.22     0.33
+b0.5_p0_z105   None     304.38     0.00     135.4      0.45   303.43     0.33
+b0.5_p10_z180  None     322.59     0.00    1035.1      0.41   318.89     2.43
+b0.5_p10_z105  None     313.31     0.00    1035.3      0.43   310.04     2.36
+
+results: /home/tstephen/ST/current/ScienceTools/src/Likelihood/src/test/ltcube_bench/results/gs66-fafnir/step0-bench.json
