@@ -18,6 +18,8 @@ import subprocess
 import sys
 import tempfile
 import time
+import base64
+import contextlib
 from dataclasses import dataclass, asdict
 from pathlib import Path
 
@@ -323,3 +325,85 @@ def write_json(path, obj):
     tmp = path.with_suffix(path.suffix + ".tmp")
     tmp.write_text(json.dumps(obj, indent=2, sort_keys=False) + "\n")
     tmp.replace(path)
+
+
+# ---------------------------------------------------------------------------
+# Keeping a WSL host awake
+
+# Windows script that holds a power request until its stdin closes.
+# ES_CONTINUOUS | ES_SYSTEM_REQUIRED | ES_DISPLAY_REQUIRED: on laptops with
+# Modern Standby (S0 low-power idle) the display turning off after idle is
+# what starts standby, so ES_SYSTEM_REQUIRED alone isn't enough.
+_KEEP_AWAKE_PS1 = r"""
+Add-Type -Namespace W -Name P -MemberDefinition '[DllImport("kernel32.dll")] public static extern uint SetThreadExecutionState(uint f);'
+$r = [W.P]::SetThreadExecutionState([uint32]"0x80000003")
+if ($r -eq 0) { "FAILED"; exit 1 }
+"HELD"
+[void][Console]::In.ReadToEnd()
+"""
+
+
+def is_wsl():
+    try:
+        return "microsoft" in Path("/proc/version").read_text().lower()
+    except OSError:
+        return False
+
+
+@contextlib.contextmanager
+def keep_awake(enabled=True):
+    """Stop a WSL host from going into standby while the block runs.
+
+    Under WSL, a long run freezes whenever Windows goes into standby, even
+    with sleep turned off in the power settings (Modern Standby still
+    starts when the display turns off). This holds a Windows power request
+    through powershell.exe. The request ends when powershell's stdin
+    closes, which happens on exit from the block or if this process dies,
+    so it is never left behind. The screen stays on; closing the lid or
+    choosing Sleep still puts the machine to sleep.
+
+    Yields True if the request is held and False otherwise (not WSL,
+    disabled, or powershell.exe unavailable). Never raises.
+    """
+    proc = None
+    held = False
+    if enabled and is_wsl():
+        exe = shutil.which("powershell.exe") or \
+            "/mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe"
+        enc = base64.b64encode(_KEEP_AWAKE_PS1.encode("utf-16-le")).decode()
+        try:
+            proc = subprocess.Popen(
+                [exe, "-NoProfile", "-NonInteractive", "-EncodedCommand", enc],
+                stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                stderr=subprocess.DEVNULL, text=True, start_new_session=True)
+            # Wait for the script to report (or die) before going on.
+            for line in proc.stdout:
+                if line.strip() in ("HELD", "FAILED"):
+                    held = line.strip() == "HELD"
+                    break
+        except OSError as exc:
+            print(f"keep-awake: could not start powershell.exe: {exc}",
+                  file=sys.stderr)
+        if held:
+            print("keep-awake: holding a Windows power request "
+                  "(screen stays on)", flush=True)
+        else:
+            print("WARNING: keep-awake failed; Windows may put the machine "
+                  "into standby and freeze this run", file=sys.stderr,
+                  flush=True)
+    try:
+        yield held
+    finally:
+        if proc is not None:
+            try:
+                proc.stdin.close()
+                proc.wait(timeout=30)
+            except (OSError, subprocess.TimeoutExpired):
+                proc.kill()
+
+
+def add_keep_awake_arg(parser):
+    parser.add_argument("--no-keep-awake", action="store_true",
+                        help="under WSL, don't stop Windows from going into "
+                             "standby during the run (by default it is "
+                             "stopped; see ltcube_common.keep_awake)")

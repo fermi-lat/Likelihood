@@ -68,6 +68,7 @@ def parse_args(argv=None):
                              "bench_ltcube alone)")
     parser.add_argument("--results", type=Path)
     lc.add_matrix_args(parser)
+    lc.add_keep_awake_arg(parser)
     return parser.parse_args(argv)
 
 
@@ -107,6 +108,11 @@ def write_precut(scfile, out, tmin, tmax, margin=120.0):
 
 def main(argv=None):
     args = parse_args(argv)
+    with lc.keep_awake(not args.no_keep_awake) as held:
+        return run(args, held)
+
+
+def run(args, keep_awake_held):
     scfile = Path(args.scfile) if args.scfile else lc.default_ft2()
     if not scfile.is_file():
         raise SystemExit(f"FT2 file not found: {scfile}")
@@ -121,6 +127,7 @@ def main(argv=None):
     workdir.mkdir(parents=True, exist_ok=True)
 
     env = lc.environment_info()
+    env["keep_awake"] = keep_awake_held
     env["bench_ltcube"] = str(exe)
     print(f"env {env['conda_env']}  cpu {env['cpu']}  bench {exe}")
     print(f"Reading {scfile} ...", flush=True)

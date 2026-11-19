@@ -70,6 +70,7 @@ def parse_args(argv=None):
     parser.add_argument("--results", type=Path,
                         help="results JSON (default results/<host>/<tag>.json)")
     lc.add_matrix_args(parser)
+    lc.add_keep_awake_arg(parser)
     args = parser.parse_args(argv)
     if args.jobs > 1 and not args.no_timing:
         parser.error("--jobs > 1 needs --no-timing: timed runs go one at a time")
@@ -150,6 +151,11 @@ def read_creator(path):
 
 def main(argv=None):
     args = parse_args(argv)
+    with lc.keep_awake(not args.no_keep_awake) as held:
+        return run(args, held)
+
+
+def run(args, keep_awake_held):
     scfile = Path(args.scfile) if args.scfile else lc.default_ft2()
     if not scfile.is_file():
         raise SystemExit(f"FT2 file not found: {scfile}")
@@ -163,6 +169,7 @@ def main(argv=None):
     tmax = args.tmax if args.tmax is not None else ft2["tstop"]
 
     env = lc.environment_info()
+    env["keep_awake"] = keep_awake_held
     env["runner"] = args.runner
     env["tool"] = str(bench_exe) if bench_exe else env["gtltcube"]
     common_manifest = {"tag": args.tag, "environment": env, "input": ft2,

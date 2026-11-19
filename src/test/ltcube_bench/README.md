@@ -30,6 +30,17 @@ Timed runs go one at a time, on an otherwise idle machine. Each run uses
 its own empty user `PFILES` directory, so it starts from the system
 parameter defaults and doesn't touch `~/pfiles`.
 
+Under WSL, `run_ltcube_matrix.py` and `cost_check.py` stop Windows from
+going into standby while they run. A laptop with Modern Standby goes into
+standby when the display turns off after idle, even if sleep is turned
+off, and that freezes the WSL VM: one weekend run got about 2 hours of
+CPU in 63 hours. The scripts hold a Windows power request through
+`powershell.exe` (`ltcube_common.keep_awake`), which keeps the screen on.
+The request ends when the script exits or dies. Closing the lid or
+choosing Sleep still puts the machine to sleep. `--no-keep-awake` turns
+this off. The results JSON records whether the request was held
+(`environment.keep_awake`).
+
 ## Where things go
 
 - **Timing logs:** `results/<host>/`, which is committed. Each machine
