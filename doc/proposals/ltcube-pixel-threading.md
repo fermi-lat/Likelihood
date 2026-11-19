@@ -895,10 +895,20 @@ that caused it.
      - Add per-configuration slices to `run_ltcube_matrix.py`.
      - Then run the timing set (3 repeats, both runners) on unmodified
        master, to get the full-tool and `load()` baselines.
-   - **Release check.** In `FT-2.5.3`, run the weekly gold standard
-     again, full-tool only. Compare release against master. We expect
-     them to be identical. If they are not, record the differences.
-     Master stays the reference for the changed code.
+   - **Release check. Done 2026-11-19.** In `FT-2.5.3`, run the weekly
+     gold standard again, full-tool only. Compare release against
+     master. We expect them to be identical. If they are not, record the
+     differences. Master stays the reference for the changed code.
+     - All 8 week-286 cubes from 2.5.3 are identical to master's:
+       `compare_ltcubes.py` found no difference in `EXPOSURE`,
+       `WEIGHTED_EXPOSURE`, `CTHETABOUNDS` or `GTI`, and the `COSBINS`
+       digests match. The results are in
+       `src/test/ltcube_bench/results/gs66-fafnir/release-w286-ft253.json`.
+     - The `CREATOR` keywords look the wrong way round: the master
+       build writes `gtltcube Fermitools-2.4.0` and the 2.5.3 release
+       writes `gtltcube HEAD`. The comparison ignores `CREATOR`, so this
+       doesn't affect the result, but the version stamping is worth a
+       look separately.
 3. **Step 0.** Change `LikeExposure::m_timeCuts` and `m_gtis` to stored
    copies. Compare against the gold standard: the result must be
    identical.
@@ -941,10 +951,10 @@ that caused it.
     apart from the b0.5_p10 cubes at about 690 MB each. The two
     full-file b1_p0 cubes are 16.5 MB each.
   - The test-suite keys are hashes in `key_data/` and need no FITS file.
-  - If step 2 shows that 2.5.3 and master give identical output, anyone
-    can regenerate the gold standard by running the harness in a 2.5.3
-    environment. Then the upload might only need the FT2 file and the
-    small manifests.
+  - Step 2 showed that 2.5.3 and master give identical output on week
+    286, so anyone can regenerate the weekly gold standard by running
+    the harness in a 2.5.3 environment. The upload might then only need
+    the FT2 files and the small manifests.
 
   Decide when the list is complete.
 - **Thread defaults for other tools.** They stay at one thread for now.

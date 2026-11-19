@@ -1,0 +1,503 @@
+{
+  "tag": "release-w286-ft253",
+  "environment": {
+    "host": "gs66-fafnir",
+    "cpu": "11th Gen Intel(R) Core(TM) i7-11800H @ 2.30GHz",
+    "ncpu": 8,
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "conda_env": "FT-2.5.3",
+    "conda_prefix": "/home/tstephen/miniconda3/envs/FT-2.5.3",
+    "gtltcube": "/home/tstephen/miniconda3/envs/FT-2.5.3/bin/gtltcube",
+    "omp_num_threads": null,
+    "git_head": "2baea92878635b1b2420dd084a3e6e1b58f94b72",
+    "date": "2026-11-19T09:28:41-0700",
+    "keep_awake": true,
+    "runner": "gtltcube",
+    "tool": "/home/tstephen/miniconda3/envs/FT-2.5.3/bin/gtltcube"
+  },
+  "input": {
+    "path": "/home/tstephen/miniconda3/envs/fermidev/share/fermitools/data/Likelihood/outref/lat_spacecraft_weekly_w286_p310_v001.fits",
+    "size_bytes": 2810880,
+    "nrows": 17026,
+    "tstart": 406685155.6320159,
+    "tstop": 407288508.0853061,
+    "row_seconds_median": 30.0,
+    "row_seconds_min": 0.4853702783584595,
+    "row_seconds_max": 30.0,
+    "rows_with_zero_livetime": 0,
+    "span_days": 6.983245987155371,
+    "sha256": "6d70522a958e0863d8f2ee186aa95208fb764a047fc855c75d3631d198cdec30"
+  },
+  "tmin": 406685155.6320159,
+  "tmax": 407288508.0853061,
+  "repeats": 1,
+  "timed": false,
+  "complete": true,
+  "runs": [
+    {
+      "config": {
+        "binsz": 1.0,
+        "phibins": 0,
+        "zmax": 180.0,
+        "zmin": 0.0,
+        "dcostheta": 0.025,
+        "name": "b1_p0_z180"
+      },
+      "nthreads": null,
+      "command": [
+        "gtltcube",
+        "scfile=/home/tstephen/miniconda3/envs/fermidev/share/fermitools/data/Likelihood/outref/lat_spacecraft_weekly_w286_p310_v001.fits",
+        "outfile=/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/ltcube_w286_ft253/ltcube_b1_p0_z180.fits",
+        "tmin=406685155.6320159",
+        "tmax=407288508.0853061",
+        "binsz=1",
+        "dcostheta=0.025",
+        "phibins=0",
+        "zmin=0",
+        "zmax=180",
+        "chatter=1",
+        "clobber=yes",
+        "mode=h"
+      ],
+      "outfile": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/ltcube_w286_ft253/ltcube_b1_p0_z180.fits",
+      "repeats": [
+        {
+          "returncode": 0,
+          "wall_s": 18.69606917200008,
+          "user_s": 18.569985,
+          "sys_s": 0.084045,
+          "maxrss_mb": 48.9765625,
+          "loadavg_1m_before": 0.2509765625,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/ltcube_w286_ft253/ltcube_b1_p0_z180.r0.log"
+        }
+      ],
+      "digest": {
+        "EXPOSURE": {
+          "sha256": "e4b9a2e57390c4559764ca369ba1c0c574032ad3b3b417cffce74079f7bda1b8",
+          "sum": 11369623304.613253,
+          "shape": [
+            49152,
+            40
+          ]
+        },
+        "WEIGHTED_EXPOSURE": {
+          "sha256": "2203e398472ae9f5a26236f6b4791e3d0d69322ee1c429d1718b0440caf4f284",
+          "sum": 10342908420.890535,
+          "shape": [
+            49152,
+            40
+          ]
+        }
+      },
+      "repeats_identical": true,
+      "creator": "gtltcube HEAD"
+    },
+    {
+      "config": {
+        "binsz": 1.0,
+        "phibins": 0,
+        "zmax": 105.0,
+        "zmin": 0.0,
+        "dcostheta": 0.025,
+        "name": "b1_p0_z105"
+      },
+      "nthreads": null,
+      "command": [
+        "gtltcube",
+        "scfile=/home/tstephen/miniconda3/envs/fermidev/share/fermitools/data/Likelihood/outref/lat_spacecraft_weekly_w286_p310_v001.fits",
+        "outfile=/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/ltcube_w286_ft253/ltcube_b1_p0_z105.fits",
+        "tmin=406685155.6320159",
+        "tmax=407288508.0853061",
+        "binsz=1",
+        "dcostheta=0.025",
+        "phibins=0",
+        "zmin=0",
+        "zmax=105",
+        "chatter=1",
+        "clobber=yes",
+        "mode=h"
+      ],
+      "outfile": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/ltcube_w286_ft253/ltcube_b1_p0_z105.fits",
+      "repeats": [
+        {
+          "returncode": 0,
+          "wall_s": 17.91733792800005,
+          "user_s": 17.755864,
+          "sys_s": 0.09999899999999999,
+          "maxrss_mb": 49.1875,
+          "loadavg_1m_before": 0.2509765625,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/ltcube_w286_ft253/ltcube_b1_p0_z105.r0.log"
+        }
+      ],
+      "digest": {
+        "EXPOSURE": {
+          "sha256": "3ebb2628f4cd1a576a11ec01abc712ee8752b457a8a8f98cabddb69c7ad5c4fe",
+          "sum": 9661671317.694569,
+          "shape": [
+            49152,
+            40
+          ]
+        },
+        "WEIGHTED_EXPOSURE": {
+          "sha256": "431a1d298035a75f7ba30f0de1f41731b410430bef45a05ec160e847343988eb",
+          "sum": 8788461669.644417,
+          "shape": [
+            49152,
+            40
+          ]
+        }
+      },
+      "repeats_identical": true,
+      "creator": "gtltcube HEAD"
+    },
+    {
+      "config": {
+        "binsz": 1.0,
+        "phibins": 10,
+        "zmax": 180.0,
+        "zmin": 0.0,
+        "dcostheta": 0.025,
+        "name": "b1_p10_z180"
+      },
+      "nthreads": null,
+      "command": [
+        "gtltcube",
+        "scfile=/home/tstephen/miniconda3/envs/fermidev/share/fermitools/data/Likelihood/outref/lat_spacecraft_weekly_w286_p310_v001.fits",
+        "outfile=/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/ltcube_w286_ft253/ltcube_b1_p10_z180.fits",
+        "tmin=406685155.6320159",
+        "tmax=407288508.0853061",
+        "binsz=1",
+        "dcostheta=0.025",
+        "phibins=10",
+        "zmin=0",
+        "zmax=180",
+        "chatter=1",
+        "clobber=yes",
+        "mode=h"
+      ],
+      "outfile": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/ltcube_w286_ft253/ltcube_b1_p10_z180.fits",
+      "repeats": [
+        {
+          "returncode": 0,
+          "wall_s": 132.79669456300007,
+          "user_s": 132.10826,
+          "sys_s": 0.625155,
+          "maxrss_mb": 274.1328125,
+          "loadavg_1m_before": 0.2509765625,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/ltcube_w286_ft253/ltcube_b1_p10_z180.r0.log"
+        }
+      ],
+      "digest": {
+        "EXPOSURE": {
+          "sha256": "dd93419fccaefbc7f7f77af24c727302ae2852c366da7e2b59c4565d31f45317",
+          "sum": 22739246796.916996,
+          "shape": [
+            49152,
+            440
+          ]
+        },
+        "WEIGHTED_EXPOSURE": {
+          "sha256": "b6bede4cebeefa92162ee8267691acd555e403c0e2d0f6975dfde686fd5b2de8",
+          "sum": 20685816961.060516,
+          "shape": [
+            49152,
+            440
+          ]
+        }
+      },
+      "repeats_identical": true,
+      "creator": "gtltcube HEAD"
+    },
+    {
+      "config": {
+        "binsz": 1.0,
+        "phibins": 10,
+        "zmax": 105.0,
+        "zmin": 0.0,
+        "dcostheta": 0.025,
+        "name": "b1_p10_z105"
+      },
+      "nthreads": null,
+      "command": [
+        "gtltcube",
+        "scfile=/home/tstephen/miniconda3/envs/fermidev/share/fermitools/data/Likelihood/outref/lat_spacecraft_weekly_w286_p310_v001.fits",
+        "outfile=/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/ltcube_w286_ft253/ltcube_b1_p10_z105.fits",
+        "tmin=406685155.6320159",
+        "tmax=407288508.0853061",
+        "binsz=1",
+        "dcostheta=0.025",
+        "phibins=10",
+        "zmin=0",
+        "zmax=105",
+        "chatter=1",
+        "clobber=yes",
+        "mode=h"
+      ],
+      "outfile": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/ltcube_w286_ft253/ltcube_b1_p10_z105.fits",
+      "repeats": [
+        {
+          "returncode": 0,
+          "wall_s": 128.58824084800017,
+          "user_s": 127.846773,
+          "sys_s": 0.685365,
+          "maxrss_mb": 274.34765625,
+          "loadavg_1m_before": 0.2509765625,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/ltcube_w286_ft253/ltcube_b1_p10_z105.r0.log"
+        }
+      ],
+      "digest": {
+        "EXPOSURE": {
+          "sha256": "fdc5600b8f35dcbc0bf2c977588b7db261cb4c9f6290922fc517e871c8236a6a",
+          "sum": 19323342565.181107,
+          "shape": [
+            49152,
+            440
+          ]
+        },
+        "WEIGHTED_EXPOSURE": {
+          "sha256": "c4a2679f0f7d2f896fd10ff1f70732a4d001efd9767f41ef0e9723e379eab36d",
+          "sum": 17576923252.460903,
+          "shape": [
+            49152,
+            440
+          ]
+        }
+      },
+      "repeats_identical": true,
+      "creator": "gtltcube HEAD"
+    },
+    {
+      "config": {
+        "binsz": 0.5,
+        "phibins": 0,
+        "zmax": 180.0,
+        "zmin": 0.0,
+        "dcostheta": 0.025,
+        "name": "b0.5_p0_z180"
+      },
+      "nthreads": null,
+      "command": [
+        "gtltcube",
+        "scfile=/home/tstephen/miniconda3/envs/fermidev/share/fermitools/data/Likelihood/outref/lat_spacecraft_weekly_w286_p310_v001.fits",
+        "outfile=/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/ltcube_w286_ft253/ltcube_b0.5_p0_z180.fits",
+        "tmin=406685155.6320159",
+        "tmax=407288508.0853061",
+        "binsz=0.5",
+        "dcostheta=0.025",
+        "phibins=0",
+        "zmin=0",
+        "zmax=180",
+        "chatter=1",
+        "clobber=yes",
+        "mode=h"
+      ],
+      "outfile": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/ltcube_w286_ft253/ltcube_b0.5_p0_z180.fits",
+      "repeats": [
+        {
+          "returncode": 0,
+          "wall_s": 101.8658717520002,
+          "user_s": 101.587377,
+          "sys_s": 0.256422,
+          "maxrss_mb": 138.11328125,
+          "loadavg_1m_before": 1.08203125,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/ltcube_w286_ft253/ltcube_b0.5_p0_z180.r0.log"
+        }
+      ],
+      "digest": {
+        "EXPOSURE": {
+          "sha256": "a8a8271230f2207a8526a456b6013ea5e35491bbae29711dffd896e906ff0a3e",
+          "sum": 45478493213.914665,
+          "shape": [
+            196608,
+            40
+          ]
+        },
+        "WEIGHTED_EXPOSURE": {
+          "sha256": "9b1f633754e35d7bf0f54bb8feee3c6837ded388eda35a6b80979ceffbedd70f",
+          "sum": 41371633685.811226,
+          "shape": [
+            196608,
+            40
+          ]
+        }
+      },
+      "repeats_identical": true,
+      "creator": "gtltcube HEAD"
+    },
+    {
+      "config": {
+        "binsz": 0.5,
+        "phibins": 0,
+        "zmax": 105.0,
+        "zmin": 0.0,
+        "dcostheta": 0.025,
+        "name": "b0.5_p0_z105"
+      },
+      "nthreads": null,
+      "command": [
+        "gtltcube",
+        "scfile=/home/tstephen/miniconda3/envs/fermidev/share/fermitools/data/Likelihood/outref/lat_spacecraft_weekly_w286_p310_v001.fits",
+        "outfile=/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/ltcube_w286_ft253/ltcube_b0.5_p0_z105.fits",
+        "tmin=406685155.6320159",
+        "tmax=407288508.0853061",
+        "binsz=0.5",
+        "dcostheta=0.025",
+        "phibins=0",
+        "zmin=0",
+        "zmax=105",
+        "chatter=1",
+        "clobber=yes",
+        "mode=h"
+      ],
+      "outfile": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/ltcube_w286_ft253/ltcube_b0.5_p0_z105.fits",
+      "repeats": [
+        {
+          "returncode": 0,
+          "wall_s": 100.75324881699999,
+          "user_s": 100.496606,
+          "sys_s": 0.23317,
+          "maxrss_mb": 138.15625,
+          "loadavg_1m_before": 1.08203125,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/ltcube_w286_ft253/ltcube_b0.5_p0_z105.r0.log"
+        }
+      ],
+      "digest": {
+        "EXPOSURE": {
+          "sha256": "0e6e635917d58ec313d15fab670e15ffd7fed6418dedb83db31791ff0f283dc6",
+          "sum": 38646467110.796974,
+          "shape": [
+            196608,
+            40
+          ]
+        },
+        "WEIGHTED_EXPOSURE": {
+          "sha256": "db00cb9a0c380e5118f7555ed8d166a228e256b7566eacbebfbf3983fbedc8b2",
+          "sum": 35153648750.832886,
+          "shape": [
+            196608,
+            40
+          ]
+        }
+      },
+      "repeats_identical": true,
+      "creator": "gtltcube HEAD"
+    },
+    {
+      "config": {
+        "binsz": 0.5,
+        "phibins": 10,
+        "zmax": 180.0,
+        "zmin": 0.0,
+        "dcostheta": 0.025,
+        "name": "b0.5_p10_z180"
+      },
+      "nthreads": null,
+      "command": [
+        "gtltcube",
+        "scfile=/home/tstephen/miniconda3/envs/fermidev/share/fermitools/data/Likelihood/outref/lat_spacecraft_weekly_w286_p310_v001.fits",
+        "outfile=/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/ltcube_w286_ft253/ltcube_b0.5_p10_z180.fits",
+        "tmin=406685155.6320159",
+        "tmax=407288508.0853061",
+        "binsz=0.5",
+        "dcostheta=0.025",
+        "phibins=10",
+        "zmin=0",
+        "zmax=180",
+        "chatter=1",
+        "clobber=yes",
+        "mode=h"
+      ],
+      "outfile": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/ltcube_w286_ft253/ltcube_b0.5_p10_z180.fits",
+      "repeats": [
+        {
+          "returncode": 0,
+          "wall_s": 375.7361157680002,
+          "user_s": 373.572027,
+          "sys_s": 2.107797,
+          "maxrss_mb": 1038.16796875,
+          "loadavg_1m_before": 3.51318359375,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/ltcube_w286_ft253/ltcube_b0.5_p10_z180.r0.log"
+        }
+      ],
+      "digest": {
+        "EXPOSURE": {
+          "sha256": "22b3edf34dbc740712c50d16b6f5692d35a75fac19a411d16fdaedd39e5eb96b",
+          "sum": 90956987182.53317,
+          "shape": [
+            196608,
+            440
+          ]
+        },
+        "WEIGHTED_EXPOSURE": {
+          "sha256": "ea90ec85ece456dd1f0dc2772f7ceba40071ab83e4fed78417c65e14fbe499be",
+          "sum": 82743267847.54137,
+          "shape": [
+            196608,
+            440
+          ]
+        }
+      },
+      "repeats_identical": true,
+      "creator": "gtltcube HEAD"
+    },
+    {
+      "config": {
+        "binsz": 0.5,
+        "phibins": 10,
+        "zmax": 105.0,
+        "zmin": 0.0,
+        "dcostheta": 0.025,
+        "name": "b0.5_p10_z105"
+      },
+      "nthreads": null,
+      "command": [
+        "gtltcube",
+        "scfile=/home/tstephen/miniconda3/envs/fermidev/share/fermitools/data/Likelihood/outref/lat_spacecraft_weekly_w286_p310_v001.fits",
+        "outfile=/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/ltcube_w286_ft253/ltcube_b0.5_p10_z105.fits",
+        "tmin=406685155.6320159",
+        "tmax=407288508.0853061",
+        "binsz=0.5",
+        "dcostheta=0.025",
+        "phibins=10",
+        "zmin=0",
+        "zmax=105",
+        "chatter=1",
+        "clobber=yes",
+        "mode=h"
+      ],
+      "outfile": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/ltcube_w286_ft253/ltcube_b0.5_p10_z105.fits",
+      "repeats": [
+        {
+          "returncode": 0,
+          "wall_s": 401.90303925299986,
+          "user_s": 399.706124,
+          "sys_s": 2.164661,
+          "maxrss_mb": 1038.17578125,
+          "loadavg_1m_before": 3.51318359375,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/ltcube_w286_ft253/ltcube_b0.5_p10_z105.r0.log"
+        }
+      ],
+      "digest": {
+        "EXPOSURE": {
+          "sha256": "8138ed067ec8a892ed96b46d70991e847ca26ded3ffff1c7effc9621f47e75de",
+          "sum": 77292935246.53319,
+          "shape": [
+            196608,
+            440
+          ]
+        },
+        "WEIGHTED_EXPOSURE": {
+          "sha256": "857fa43876c2fdd9b9bd018ed3107c60e6ec70447c2b814481ccfffa73ded159",
+          "sum": 70307298346.63048,
+          "shape": [
+            196608,
+            440
+          ]
+        }
+      },
+      "repeats_identical": true,
+      "creator": "gtltcube HEAD"
+    }
+  ],
+  "failures": []
+}
