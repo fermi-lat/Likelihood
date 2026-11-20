@@ -107,6 +107,11 @@ The `NOMINAL_MEMORY` and `NOMINAL_TIME` constants are where you set these values
 
 Add whatever test code you want to execute for the test in the function (renaming it from `test_template` to something that describes the test).  Also be sure to rename the file from `test_template.py` to something reasonable.  The test filenames and test names should be unique.
 
+### Tests that run a tool as a separate process
+The suite measures the memory of its own process, so a tool run with `subprocess` doesn't show up in the `Max Memory` column. To have it counted, the test function returns `{"child_max_memory": MB}`, the tool's peak memory, and the suite adds it to the column. See `scripts/test_ltcube.py`, which runs `gtltcube`.
+
+Measure the tool's peak with `os.wait4` from a small, freshly started process, not directly from the test. On Linux a child's peak memory starts at its parent's size at the time of the fork, and the suite's process can be over 1 GB by then. `test_ltcube.py`'s `LAUNCHER` does this. `memory_usage(..., include_children=True)` doesn't work either: `memory_profiler`'s sampler is itself a child process, so its memory would be counted too.
+
 ### Create the Key file
 The key file is the expected output from runnin the test.  The test suite caputres `STDOUT` and `STDERR` to a single file for comparison.  The key files are stored in the `key_data/` directory and have filenames of the form: `test_<testfilename>.test_<testname>.key` where `test_<testfilename>` is the name of the test script file and `test_<testname>` is the name of the test function in that file.
 

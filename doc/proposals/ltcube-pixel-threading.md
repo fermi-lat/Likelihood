@@ -1,8 +1,8 @@
 # Proposal: per-pixel threading for `gtltcube`
 
 Status: plan agreed 2026-11-06. Work order step 1 (harness and cost
-check) was done on 2026-11-13, step 2 (baselines) on 2026-11-19, and
-step 0 (`LikeExposure` stores copies) on 2026-11-19. The work order,
+check) was done on 2026-11-13; step 2 (baselines), step 0 (`LikeExposure`
+stores copies) and step 4 (`test_ltcube`) on 2026-11-19. The work order,
 tests and benchmarks are in
 [Implementation plan](#implementation-plan).
 
@@ -980,9 +980,26 @@ that caused it.
      judged against a spread from three: when a one-repeat check
      flags a slowdown, rerun that configuration with 3 repeats before
      looking for a cause.
-4. **Test-suite entries.** Add `test_ltcube` with its key from the gold
-   standard. The threaded variant is added in the next step, once
-   `nthreads` exists.
+4. **Test-suite entries. Done 2026-11-19.** Add `test_ltcube` with its
+   key from the gold standard. The threaded variant is added in the next
+   step, once `nthreads` exists.
+   - The slice is 55 days from the start of week 286 (MET
+     406685155.6320159 to 411437155.6320159), b1_p0_z105. The key was
+     made with the 2.5.3 release (74 s there); master matches it.
+   - `NOMINAL_TIME = 77` (75–78 s scaled, three runs), `NOMINAL_MEMORY
+     = 151`.
+   - gtltcube runs as a child process, so the suite didn't see its
+     memory. The test now returns `{"child_max_memory": MB}` and the
+     suite adds it. Two things that don't work:
+     `memory_usage(include_children=True)` also counts
+     `memory_profiler`'s sampler process (it added 35–1250 MB to every
+     test), and `os.wait4` straight from the suite reports the suite's
+     own peak (1512 MB), because a forked child's peak RSS starts from
+     its parent's. The test starts gtltcube through a small fresh
+     process, as the harness does.
+   - Master's test-suite fixes (#160, #161) were merged into this branch
+     first. Before that, six tests failed on line order and `test_eric`
+     didn't run; with them all 15 tests pass.
 5. **Stage 1.**
    - Add `parallel_fill` with its exception handling, the `map_tools`
      OpenMP link, `Exposure::setNumThreads` (default 1), and the

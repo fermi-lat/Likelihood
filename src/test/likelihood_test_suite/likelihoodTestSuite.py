@@ -214,7 +214,15 @@ def main():
                 # currently used.
                 tracemalloc.start()
                 tracemalloc.reset_peak()
-                mem_usage = memory_usage(lambda: test_func(dirs), backend="psutil_uss")
+                # A test that runs a tool as a child process (test_ltcube
+                # runs gtltcube) returns {"child_max_memory": MB}, the
+                # child's peak RSS; it is added to the Max Memory column
+                # below. memory_usage's include_children can't be used for
+                # this: its sampler is itself a child process, a fork of
+                # this one, so it would be counted too.
+                mem_usage, test_result = memory_usage(lambda: test_func(dirs),
+                                                      backend="psutil_uss",
+                                                      retval=True)
                 current, peak = tracemalloc.get_traced_memory()
                 tracemalloc.stop()
                 # print(mem_usage)
@@ -249,6 +257,8 @@ def main():
                 if not valid_mem:
                     valid_mem = [m for m in mem_usage if m is not None]
                 maxMemory = max(valid_mem) if valid_mem else 0.0 # The first point always seems high. The second value is always a drop to near zero and then it climbs again.
+                if isinstance(test_result, dict):
+                    maxMemory += test_result.get("child_max_memory", 0)
                 # maxMemory = peak/1024/6 
                 results[test] = {
                     'output_check': diff_results,
