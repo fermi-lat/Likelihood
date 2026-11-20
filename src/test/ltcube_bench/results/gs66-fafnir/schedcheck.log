@@ -1,0 +1,24 @@
+schedcheck: 11th Gen Intel(R) Core(TM) i7-11800H @ 2.30GHz (8 cores), Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.39, 1/6 slices, 4 rounds
+background load: median 0.08 cores, max 0.17; 0 of 72 runs above 0.5 cores left out (marked *); WSL: Windows-side load isn't visible
+
+b1_p0_z180 (89518 intervals): load() median, speed-up vs noomp (60.20 s)
+  noomp    t1   bNone   static         60.20 s    1.00x   [60.75, 60.62, 59.43, 59.78]
+  current  t1   b2048   static         38.67 s    1.56x   +0.0% vs best block   [38.47, 38.88, 38.50, 38.85]
+  current  t8   b2048   dynamic,64      7.11 s    8.47x   +0.0% vs best block   [7.61, 7.19, 7.03, 7.03]
+  current  t8   b2048   guided          7.16 s    8.41x   +0.0% vs best block   [7.32, 7.05, 7.01, 7.27]
+  current  t8   b2048   static          7.78 s    7.74x   +0.0% vs best block   [7.82, 8.70, 7.64, 7.74]
+  stage2   t1   b2048   static         38.89 s    1.55x   +0.0% vs best block   [38.80, 38.98, 38.23, 39.46]
+  stage2   t8   b2048   dynamic,64      7.72 s    7.80x   +0.0% vs best block   [8.08, 7.64, 7.56, 7.80]
+  stage2   t8   b2048   guided          7.71 s    7.81x   +0.0% vs best block   [7.79, 7.77, 7.65, 7.65]
+  stage2   t8   b2048   static          7.75 s    7.77x   +0.0% vs best block   [7.79, 7.62, 8.30, 7.70]
+
+b1_p10_z180 (10800 intervals): load() median, speed-up vs noomp (56.87 s)
+  noomp    t1   bNone   static         56.87 s    1.00x   [57.96, 57.19, 55.26, 56.55]
+  current  t1   b2048   static         19.30 s    2.95x   +0.0% vs best block   [19.26, 19.12, 19.41, 19.35]
+  current  t8   b2048   dynamic,64      3.35 s   16.98x   +0.0% vs best block   [3.24, 3.46, 3.22, 3.60]
+  current  t8   b2048   guided          3.41 s   16.69x   +0.0% vs best block   [3.35, 3.28, 3.46, 3.80]
+  current  t8   b2048   static          3.54 s   16.06x   +0.0% vs best block   [3.38, 3.60, 3.51, 3.57]
+  stage2   t1   b2048   static         19.42 s    2.93x   +0.0% vs best block   [19.57, 19.17, 19.48, 19.37]
+  stage2   t8   b2048   dynamic,64      3.43 s   16.58x   +0.0% vs best block   [3.32, 3.54, 3.29, 3.74]
+  stage2   t8   b2048   guided          3.34 s   17.05x   +0.0% vs best block   [3.69, 3.29, 3.25, 3.38]
+  stage2   t8   b2048   static          3.34 s   17.04x   +0.0% vs best block   [3.39, 3.34, 3.30, 3.33]

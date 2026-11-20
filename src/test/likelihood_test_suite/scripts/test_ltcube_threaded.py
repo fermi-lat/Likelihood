@@ -13,7 +13,7 @@ and run test_ltcube a second time here.
 from scripts.test_ltcube import run_gtltcube
 
 NOMINAL_MEMORY = 152
-NOMINAL_TIME = 29
+NOMINAL_TIME = 14
 
 
 def test_ltcube_threaded(dirs):

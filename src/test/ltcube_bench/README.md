@@ -22,6 +22,7 @@ FSSC weekly files. Don't use `ft2_10years_reduced.fits`: it has no
 | `run_ltcube_matrix.py` | Runs `gtltcube` (or `bench_ltcube` with `--runner bench`) over the `binsz` × `phibins` × `zmax` matrix, 3 timed repeats each. Writes a cube, a manifest and logs for each configuration, and a results JSON. `--no-timing --jobs N` produces the gold-standard cubes in parallel. `--slices speedup` gives each configuration its own fixed speed-up benchmark slice (about 5 minutes serial). |
 | `compare_ltcubes.py` | Exact comparison of two cubes, with exit status 0 if they are identical and 1 if not. `--data-only` compares against `bench_ltcube` output, which has no GTI and no `ZENMAX`/`ZENMIN`. `--digest` prints the per-HDU `COSBINS` SHA-256 and sum. |
 | `compare_runs.py` | Compares a results JSON with a baseline one, configuration by configuration: peak RSS (flagged if it grows by more than 1 MB), wall time (flagged if a serial run is slower than the baseline by more than the baseline's spread; threaded runs show their speed-up) and output digests. Exit status 0 if nothing is flagged, 1 otherwise. Run it at every step. |
+| `ab_sweep.py` | Interleaved A/B timing of several builds on one machine: `build` saves `bench_ltcube` and `libLikelihood.so` for the working tree, Stage 1 and Stage 1 without OpenMP; `run` times every (build, threads, block size) case in shuffled rounds; `report` summarizes. Use it to judge differences of a few percent, and for the block-size sweep on other machines. See [Comparing builds](#comparing-builds-ab_sweeppy). |
 | `merge_ft2.py` | Rebuilds the default input from FSSC weekly FT2 files. It copies the `SC_DATA` rows byte for byte, as `ftmerge` does, and writes a manifest with each input's SHA-256. |
 | `ltcube_common.py` | Shared helpers. |
 | `_launch.py` | Runs each tool as a fresh small process, so its peak memory isn't inflated by the harness's own memory. |
@@ -51,3 +52,61 @@ this off. The results JSON records whether the request was held
   [`../likelihood_test_suite/outref-additions.md`](../likelihood_test_suite/outref-additions.md).
 - **Other cubes:** wherever `--outdir` points. The 0.5° φ cubes are about
   690 MB each.
+
+## Comparing builds (`ab_sweep.py`)
+
+Sequential runs on the development laptop drift by up to ±5%, so two
+builds timed one after the other can't be compared at the few-percent
+level. `ab_sweep.py` builds each variant once and then runs all the cases
+in shuffled order, round after round, so drift hits every variant alike.
+It times `load()` on 1/6 of each configuration's speed-up slice by
+default.
+
+```
+ab_sweep.py build                       # noomp, stage1, current into ~/ltcube_ab
+ab_sweep.py run --tag blocksweep        # results/<host>/blocksweep.json
+ab_sweep.py report results/<host>/blocksweep.json
+```
+
+- `build` swaps the files that differ from the Stage 1 commits into the
+  checkout, builds `bench_ltcube`, and puts them back, checking that
+  `git diff` is unchanged. You don't need to commit or stash first. It leaves the
+  build tree built from the working tree.
+- `run` defaults to 1 thread and the physical core count, and block sizes
+  1024, 2048, 4096 and 8192 for builds that take `blocksize=`. The
+  results JSON is rewritten after every run: if the machine crashes or
+  WSL restarts, run the same command with `--resume`. Output cubes are
+  deleted after each run.
+- `--schedules static dynamic,64 guided` also times the threaded cases
+  with each OpenMP loop schedule, through `MAP_TOOLS_EXPOSURE_SCHEDULE`
+  (read by `map_tools::Exposure`; unset means `static`). The schedule
+  can't change the output. It matters on hybrid CPUs, where a static
+  split gives E-core threads as many pixels as P-core threads.
+- Each run records `background_cores`: the CPU used by everything else
+  during the run (machine busy time from `/proc/stat` minus the run's own
+  CPU time). `report` leaves out runs above `--busy` cores (default 0.5)
+  and marks them `*`. Under WSL, `/proc/stat` covers only the Linux VM,
+  so load from Windows programs isn't seen; close what you can there.
+- Don't rebuild while `run` is going. The saved binaries still load the
+  other libraries (healpix, astro, tip, ...) from the build tree.
+- Set up the environment fully first (`conda activate fermidev`, then
+  `source recipe/activate.sh`); `run` stops if `CALDB` isn't set.
+
+### On another machine
+
+Build the `ltcube-threading` branches of `map_tools`, `Likelihood` and
+`fermitools-fhelp` in a `fermidev` environment, then run the three
+commands above. Each machine's results go in its own `results/<host>/`.
+
+The ten-year FT2 file isn't needed for the default `--fraction 6`: the
+longest slice is then 37 days from the start of week 286, so FSSC weekly
+files w286–w291 merged with `merge_ft2.py` are enough. Pass the merged
+file with `--scfile`. Its rows are byte-identical to the same rows of
+the ten-year file.
+
+For the week-286 bit-identity check on another CPU, copy the gold-standard
+cubes (`outref/ltcube_w286/`, apart from the large b0.5_p10 ones if
+space is short) and the week-286 FT2 file, and run
+`run_ltcube_matrix.py --no-timing --nthreads 1 2 4 8 --scfile
+<w286 FT2>` followed by `compare_ltcubes.py` against each gold cube.
+

@@ -19,7 +19,8 @@
  *
  *   bench_ltcube scfile=<FT2 file or @list> tmin=<MET> tmax=<MET>
  *                [sctable=SC_DATA] [binsz=1] [dcostheta=0.025] [phibins=0]
- *                [zmin=0] [zmax=180] [nthreads=1] [outfile=<path>]
+ *                [zmin=0] [zmax=180] [nthreads=1] [blocksize=0]
+ *                [outfile=<path>]
  *
  * tmin and tmax are required, as for gtltcube without an event file.
  *
@@ -69,7 +70,7 @@ void usage() {
    std::cerr << "usage: bench_ltcube scfile=<FT2> tmin=<MET> tmax=<MET>\n"
              << "         [sctable=SC_DATA] [binsz=1] [dcostheta=0.025]\n"
              << "         [phibins=0] [zmin=0] [zmax=180] [nthreads=1]\n"
-             << "         [outfile=<path>]"
+             << "         [blocksize=0 (LikeExposure default)] [outfile=<path>]"
              << std::endl;
 }
 
@@ -82,6 +83,7 @@ std::map<std::string, std::string> parseArgs(int argc, char ** argv) {
    args["zmin"] = "0";
    args["zmax"] = "180";
    args["nthreads"] = "1";
+   args["blocksize"] = "0";
    args["outfile"] = "";
    for (int i = 1; i < argc; i++) {
       std::string arg(argv[i]);
@@ -171,6 +173,7 @@ int main(int argc, char ** argv) {
       double zmax = toDouble(args, "zmax");
       long nphibins = std::lround(toDouble(args, "phibins"));
       int nthreads = static_cast<int>(std::lround(toDouble(args, "nthreads")));
+      int blocksize = static_cast<int>(std::lround(toDouble(args, "blocksize")));
       const std::string & outfile(args["outfile"]);
 
 // ExposureCube::readRoiCuts() with evfile = "".
@@ -198,6 +201,7 @@ int main(int argc, char ** argv) {
       Likelihood::LikeExposure exposure(binsz, dcostheta, timeCuts, gtis,
                                         zmax, zmin);
       exposure.setNumThreads(nthreads);
+      exposure.setBlockSize(blocksize);
 
       Clock::time_point tSetup = Clock::now();
 
@@ -247,6 +251,7 @@ int main(int argc, char ** argv) {
            << "\"zmin\": " << zmin << ", "
            << "\"zmax\": " << zmax << ", "
            << "\"nthreads\": " << exposure.numThreads() << ", "
+           << "\"blocksize\": " << exposure.blockSize() << ", "
            << "\"nside\": " << data.healpix().nside() << ", "
            << "\"npix\": " << data.size() << ", "
            << "\"bins_per_pixel\": " << data.at(0).size() << ", "

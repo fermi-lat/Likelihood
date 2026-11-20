@@ -30,7 +30,7 @@ from astropy.io import fits
 # Measured on gs66-fafnir, 2026-11-19: 151 MB (suite process plus
 # gtltcube's peak); time is 75-78 s / scale factor over three runs.
 NOMINAL_MEMORY = 151
-NOMINAL_TIME = 77
+NOMINAL_TIME = 49
 
 SCFILE = "ft2_weekly_w009-w552_p310.fits"
 # Start of FSSC weekly file w286 (ltcube_bench SPEEDUP_SLICE_START), 55 days.

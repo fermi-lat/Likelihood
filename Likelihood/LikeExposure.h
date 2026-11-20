@@ -57,6 +57,21 @@ public:
       m_weightedExposure->setNumThreads(n);
    }
 
+   /// @brief FT2 rows load() bins per pass over the pixels (see
+   /// map_tools::Exposure::fill_block). The output doesn't depend on it;
+   /// only speed does. The default is s_blockSize. 0 or less restores
+   /// the default. For benchmarking; not a tool parameter.
+   void setBlockSize(int n) {
+      m_blockSize = n > 0 ? static_cast<size_t>(n) : s_blockSize;
+   }
+   size_t blockSize() const {
+      return m_blockSize;
+   }
+
+   /// @brief The default block size, chosen by the block-size sweep in
+   /// doc/proposals/ltcube-pixel-threading.md.
+   static const size_t s_blockSize = 2048;
+
    /// @brief The WEIGHTED_EXPOSURE cube (this object is EXPOSURE).
    const map_tools::Exposure & weightedExposure() const {
       return *m_weightedExposure;
@@ -114,6 +129,8 @@ private:
    tip::Index_t m_numIntervals;
 
    map_tools::Exposure * m_weightedExposure;
+
+   size_t m_blockSize; ///< see setBlockSize
 
    static bool overlaps(const std::pair<double, double> & interval1,
                         std::pair<double, double> & interval2);

@@ -1,0 +1,40 @@
+sweep2: 11th Gen Intel(R) Core(TM) i7-11800H @ 2.30GHz (8 cores), Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.39, 1/6 slices, 3 rounds
+
+b1_p0_z180 (89518 intervals): load() median, speed-up vs noomp (58.15 s)
+  noomp    t1   bNone   static         58.15 s    1.00x   [57.66, 58.25, 58.15]
+  stage1   t1   bNone   static         59.78 s    0.97x   [59.78, 58.16, 60.33]
+  stage1   t8   bNone   static         18.25 s    3.19x   [18.35, 18.25, 17.37]
+  stage2   t1   b1024   static         38.77 s    1.50x   +0.0% vs best block   [38.61, 38.77, 38.80]
+  stage2   t1   b4096   static         38.79 s    1.50x   +0.1% vs best block   [38.79, 39.43, 38.24]
+  stage2   t1   b8192   static         38.94 s    1.49x   +0.4% vs best block   [38.84, 38.94, 38.95]
+  stage2   t1   b16384  static         39.13 s    1.49x   +0.9% vs best block   [39.13, 38.83, 39.46]
+  stage2   t8   b1024   static          7.82 s    7.44x   +2.5% vs best block   [7.87, 7.82, 7.64]
+  stage2   t8   b4096   static          7.63 s    7.62x   +0.0% vs best block   [7.63, 7.53, 7.78]
+  stage2   t8   b8192   static          7.88 s    7.38x   +3.4% vs best block   [8.03, 7.88, 7.78]
+  stage2   t8   b16384  static          8.05 s    7.23x   +5.5% vs best block   [8.03, 8.42, 8.05]
+
+b1_p10_z180 (10800 intervals): load() median, speed-up vs noomp (52.71 s)
+  noomp    t1   bNone   static         52.71 s    1.00x   [53.99, 51.74, 52.71]
+  stage1   t1   bNone   static         52.01 s    1.01x   [52.22, 51.73, 52.01]
+  stage1   t8   bNone   static         16.41 s    3.21x   [16.48, 14.14, 16.41]
+  stage2   t1   b1024   static         19.32 s    2.73x   +1.7% vs best block   [19.27, 19.32, 19.72]
+  stage2   t1   b4096   static         19.65 s    2.68x   +3.5% vs best block   [19.65, 19.00, 20.62]
+  stage2   t1   b8192   static         19.51 s    2.70x   +2.7% vs best block   [19.57, 19.51, 19.44]
+  stage2   t1   b16384  static         19.00 s    2.77x   +0.0% vs best block   [19.15, 18.96, 19.00]
+  stage2   t8   b1024   static          3.37 s   15.64x   +3.5% vs best block   [3.37, 3.36, 3.95]
+  stage2   t8   b4096   static          3.25 s   16.20x   +0.0% vs best block   [3.25, 3.33, 3.25]
+  stage2   t8   b8192   static          3.59 s   14.67x  +10.4% vs best block   [3.30, 3.59, 3.60]
+  stage2   t8   b16384  static          3.56 s   14.81x   +9.4% vs best block   [3.56, 3.51, 4.48]
+
+b0.5_p10_z180 (2452 intervals): load() median, speed-up vs noomp (52.43 s)
+  noomp    t1   bNone   static         52.43 s    1.00x   [52.35, 52.43, 53.38]
+  stage1   t1   bNone   static         53.53 s    0.98x   [53.60, 53.33, 53.53]
+  stage1   t8   bNone   static         20.04 s    2.62x   [18.84, 20.04, 20.62]
+  stage2   t1   b1024   static         17.77 s    2.95x   +1.9% vs best block   [17.86, 17.54, 17.77]
+  stage2   t1   b4096   static         17.80 s    2.95x   +2.1% vs best block   [17.80, 17.22, 18.12]
+  stage2   t1   b8192   static         17.43 s    3.01x   +0.0% vs best block   [17.43, 17.34, 17.72]
+  stage2   t1   b16384  static         18.45 s    2.84x   +5.8% vs best block   [18.45, 23.47, 17.66]
+  stage2   t8   b1024   static          3.29 s   15.95x   +6.8% vs best block   [3.12, 3.29, 3.47]
+  stage2   t8   b4096   static          3.08 s   17.03x   +0.0% vs best block   [3.08, 2.98, 3.35]
+  stage2   t8   b8192   static          3.34 s   15.70x   +8.4% vs best block   [2.93, 3.34, 4.59]
+  stage2   t8   b16384  static          3.31 s   15.83x   +7.6% vs best block   [3.01, 3.55, 3.31]

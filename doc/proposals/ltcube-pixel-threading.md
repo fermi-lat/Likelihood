@@ -358,7 +358,7 @@ if (!block.empty()) {
 }
 ```
 
-`s_blockSize` is a compile-time constant, not a user parameter. The
+`s_blockSize` is a compile-time constant. Whether users also get a hidden parameter for it is decided in work order step 11, from the other machines' results. The
 pixel loop reads the whole block of rows once per pixel, so the block
 should stay in L2. A `RowGeom` is about 140 bytes: two 3-vectors, a
 3×3 rotation and two doubles. So 4,096 rows is about 560 KB, almost
@@ -1080,10 +1080,189 @@ that caused it.
    - Add `fill_block` and the `LikeExposure::load` changes.
    - Sweep the block sizes and fix the chosen one as `s_blockSize`.
    - Compare against the gold standard, then benchmark.
+   - **In progress (2026-11-20).** Decided to go ahead (step 6: Stage 1
+     `load()` was below 4× at 8 threads everywhere, and `load()` was
+     nearly all the run time).
+   - `fill_block` reuses `Filler`: the pre-pass builds one `Filler` per
+     row with the same constructor arguments as `fill`/`fill_zenith`,
+     and a new const `Filler::fill_pixel` bins one pixel into both
+     cubes from one geometry calculation. So the arithmetic is the
+     existing code, not a rewrite. The weighted cube's `total()`/`lost()`
+     are kept too. With one thread there is no OpenMP region (the
+     Stage 1 lesson). `LikeExposure::setBlockSize` (API only, default
+     `s_blockSize`) and `bench_ltcube blocksize=` are for the sweep.
+   - `test_Likelihood`: OK, 47 tests. New `test_Exposure_fill_block`:
+     300 FT2 rows through `fill`/`fill_zenith` row by row against
+     `fill_block` at block sizes 1, 7 and 300 and 1 and 4 threads, both
+     cubes bit for bit, φ bins and zenith cut on and off; a mismatched
+     weighted cube is refused. `test_LikeExposure_threads` also varies
+     the block size.
+   - Week 286 (`stage2-w286`, block 256): all 32 cubes identical to the
+     gold standard; peak RSS +0.08 to +0.87 MB.
+   - Block-size sweep, interleaved (3 shuffled rounds, 1/6 of each
+     speed-up slice, `bench_ltcube`). `load()` median, speed-up against
+     a build without OpenMP (≈ the baseline); Stage 1 for comparison:
+
+     | Config | Stage 1, 8 thr | Stage 2, 1 thr | Stage 2, 8 thr, block 128 / 256 / 512 / 1024 / 4096 |
+     |---|---|---|---|
+     | b1_p0_z180 | 3.09× | 1.41–1.47× | 6.41 / 6.33 / 6.53 / 7.07 / 7.29× |
+     | b0.5_p0_z180 | 2.05× | 2.56–2.63× | 12.40 / 13.56 / 13.44 / 13.95 / 14.01× |
+     | b1_p10_z180 | 3.72× | 2.47–2.83× | 12.66 / 14.43 / 15.47 / 16.17 / 16.36× |
+     | b0.5_p10_z180 | 3.02× | 2.82–3.19× | 14.56 / 16.74 / 17.95 / 17.48 / 18.67× |
+
+     Stage 2 is faster than the baseline even on one thread: the row
+     geometry is computed once for both cubes, and a pixel's bins stay
+     in cache through the block. Larger blocks were better, 4096 best
+     or within noise of it. Peak RSS unchanged.
+   - Larger blocks (`sweep2`, results/gs66-fafnir/sweep2.json, 1024–16384,
+     3 rounds): flat from 1024 to
+     4096; at 8 threads 8192 and 16384 are 3–9% slower than 4096, which
+     fits the row list (about 176 B a row in the pixel loop: 1.4 MB at
+     8192) outgrowing this laptop's 1.25 MB L2. (The b0.5_p10 slice has
+     only 2452 intervals, so its sizes above 2048 are one block and say
+     nothing.) 2048 against 4096 (`sweep3`, results/gs66-fafnir/sweep3.json,
+     4 rounds, b1_p0 and b1_p10):
+     within noise (8 threads: −3% and +4%; 1 thread: within 1%).
+   - **Block size 2048** (`s_blockSize`): the smallest within noise of
+     the best, and its 360 KB row list fits the L2 of every machine in
+     [Still open](#still-open). To be confirmed on the 256 KB-L2
+     machines (step 10).
+   - Loop schedule (`schedcheck`, results/gs66-fafnir/schedcheck.json,
+     block 2048, 8 threads, 4 rounds; `ab_sweep.py`'s first real run).
+     `load()` median:
+
+     | Build / schedule | b1_p0_z180 | b1_p10_z180 |
+     |---|---|---|
+     | compiled `schedule(static)` (before the option) | 7.72 s | 3.34 s |
+     | `schedule(runtime)`, static | 7.78 s (+1%) | 3.54 s (+6%) |
+     | `schedule(runtime)`, dynamic,64 | 7.11 s (−8%) | 3.35 s (0%) |
+     | `schedule(runtime)`, guided | 7.16 s (−7%) | 3.41 s (+2%) |
+
+     Choosing the schedule at run time costs up to about 6% (about twice
+     the noise), probably because gcc compiles a runtime-scheduled loop
+     into a `GOMP_loop_runtime_next` loop with a less optimized inner
+     loop. `dynamic,64` is best or tied even on this non-hybrid CPU
+     (cores run at different speeds under turbo and WSL placement), so
+     it is the front-runner. Whatever is chosen gets compiled in (step
+     11); the runtime option is for measuring only. One thread is
+     unaffected (+0.6%).
+   - Final code (block 2048, schedule option): `test_Likelihood` OK, 47
+     tests, also with `MAP_TOOLS_EXPOSURE_SCHEDULE=dynamic,64` and
+     `guided`. Week 286 (`stage2-w286`, and `stage2-w286-dyn64` with
+     `dynamic,64`): all 32 cubes identical to the gold standard in both;
+     peak RSS +0.13 to +0.79 MB. Test suite: all 16 pass;
+     `test_ltcube` 51.5 s (nominal 77, Stage 1 80.8 scaled),
+     `test_ltcube_threaded` 15.2 s (nominal 29). Nominals now 49 and 14;
+     `NOMINAL_MEMORY` unchanged (145 and 152 MB measured).
+   - `sweep2.json` and `sweep3.json` were run with the earlier `sweep.py`
+     and converted to `ab_sweep.py`'s format (`ab_sweep.py report` reads
+     them; Stage 1 is called `v1` in the originals). Their `stage2` is the
+     code before the block-2048 default and the schedule option. The first
+     sweep (block 128–4096, table above) was lost with `/tmp` in the WSL
+     crash; only the table is left.
+   - `ab_sweep.py build` needed two fixes found on its first real run:
+     restored files kept their old mtime, so make didn't rebuild them,
+     and a stale CMake configuration then built "stage1" without OpenMP.
+     It now touches restored files and checks every saved build's
+     OpenMP setting and that the builds differ.
 8. **Documentation.** Update `../architecture/exposure-and-livetime.md`,
    the known-issues index, `gtltcube.txt` (fhelp) and the release
    notes. Record the `healpix` φ-index bug from
    [Exceptions](#exceptions).
+9. **Get ready for other machines.** Every machine has to run the same
+   committed code.
+   - Fix `s_blockSize` from this laptop's sweeps.
+   - The loop schedule is selectable for benchmarking:
+     `MAP_TOOLS_EXPOSURE_SCHEDULE` = `static` (default, also when
+     unset), `dynamic,N` or `guided,N`, read by `map_tools::Exposure`.
+     The loops use `schedule(runtime)` with that schedule set on the
+     calling thread around each region and restored afterwards. (Plain
+     `OMP_SCHEDULE` wasn't used: when it is unset, libgomp defaults to
+     `dynamic,1`.) Checked: the runtime selection itself costs up to
+     about 6% (see step 7), so it is for the measurements only.
+   - Gold check and test suite on this laptop, then commit, and record
+     the commits in [Revert points](#revert-points).
+10. **Run on other machines**, in this order (see
+    [Still open](#still-open) for the machines' cache layouts). Stop
+    after the first three unless they disagree.
+
+    | # | Machine | Question it answers |
+    |---|---|---|
+    | 1 | Core Ultra 7 165U | hybrid cores at 15 W, like current laptops: which schedule |
+    | 2 | i7-10750H | 256 KB L2: is the block size still right |
+    | 3 | Ryzen 7 3700X | AMD cache layout; native Linux, so a check on WSL noise |
+    | 4 | i5-8250U | the low end (6 MB L3): only if 2 suggests a smaller block |
+    | 5 | i9-14900KF | scaling past 8 threads: only if we want a default that uses every core |
+    | 6 | i9 9th/10th gen | same design as the 10750H: probably not needed |
+
+    On each machine:
+    1. Build the `ltcube-threading` branches of `map_tools`,
+       `Likelihood` and `fermitools-fhelp` in a `fermidev` environment
+       (`conda activate fermidev`, then `source recipe/activate.sh`).
+       Check that `RelWithDebInfo/CMakeCache.txt` points at that
+       environment and not at an old one.
+    2. Record the CPU: `lscpu > results/<host>/lscpu.txt` in
+       `src/test/ltcube_bench`.
+    3. Get the inputs. For `ab_sweep.py` at its default `--fraction 6`,
+       the FSSC weekly FT2 files w286–w291 merged with `merge_ft2.py`
+       are enough; pass the result with `--scfile`. For the gold check,
+       the week-286 FT2 file and the `outref/ltcube_w286/` gold cubes
+       (the b0.5_p10 cubes are about 690 MB each and can be left out).
+    4. Make the machine quiet: close other programs (under WSL, the
+       Windows ones too: `ab_sweep.py` can't see Windows load). On the
+       Ryzen, `docker pause` every container except the mail server, and
+       `docker unpause` them afterwards.
+    5. Gold check, about 15 minutes:
+       `run_ltcube_matrix.py --no-timing --nthreads 1 2 4 <cores>
+       --scfile <w286 FT2> --tag w286 --outdir <dir>`, then
+       `compare_ltcubes.py` against each gold cube. All must be
+       identical. A difference is a hard stop: report it.
+    6. Sweep, about 1.5 hours (longer with several schedules):
+       `ab_sweep.py build`, then
+       `ab_sweep.py run --tag blocksweep --scfile <merged FT2>`,
+       adding `--schedules static dynamic,64 guided` on the hybrid
+       machines (165U, 14900KF). After a crash, rerun the same command
+       with `--resume`.
+    7. `ab_sweep.py report results/<host>/blocksweep.json`; check the
+       background-load line. Commit `results/<host>/` when asked.
+11. **Decide from the other machines: defaults, and tuning guidance.**
+    - **Defaults.** Pick values that are good on every machine tested,
+      not the best on one: the block size (the smallest within about 2%
+      of the best everywhere, so the row list stays in L2 on small-cache
+      machines) and the schedule. `nthreads` stays 1 by default (see
+      [Controlling the thread count](#controlling-the-thread-count)),
+      but the guidance says what to set it to.
+    - **What users can change.** For each knob, decide from the spread
+      across machines whether tuning it is worth exposing:
+      - `nthreads` (already a hidden `gtltcube` parameter);
+      - block size: today an API setter only. If some machines gain
+        more than a few percent from a non-default size, add a hidden
+        `gtltcube` parameter (0 = default); otherwise keep it internal;
+      - schedule: today the benchmarking variable, which itself costs up
+        to about 6% (step 7). Compile the chosen schedule in
+        (`schedule(dynamic,64)` is the front-runner) and drop the
+        variable. If different machines want different schedules,
+        compile in the one or two that matter and pick between them with
+        a hidden parameter, not `schedule(runtime)`.
+    - **Guidance for users**, from the measurements, in terms of what
+      users know about their machine (core count, P/E cores, laptop or
+      desktop), not cache sizes alone. For example:
+      - how many threads to ask for: physical cores, not SMT threads;
+        on hybrid CPUs, whether P cores only or all cores is faster;
+        where adding threads stops helping (memory bandwidth), with
+        the measured speed-ups per machine class;
+      - when a different block size or schedule helps, and by how much;
+      - laptops on battery or with a low power limit (165U) sustain
+        lower clock speeds with every core busy, so the speed-up is
+        smaller than the core count suggests;
+      - on shared machines (batch nodes, servers), stay within the cores
+        you were given;
+      - the output is identical for every setting, so none of this
+        affects results.
+    - **Where it goes:** `gtltcube.txt` (fhelp) for the parameters and a
+      short version of the guidance; `../architecture/exposure-and-livetime.md`
+      for the reasons and the measured table; the release notes for the
+      new parameters. Update the docs from step 8 to match.
 
 ### Revert points
 
@@ -1100,16 +1279,36 @@ touch).
 | 5 (Stage 1) | map_tools | `4e4d2c4631d79aac6dbcf92658ff2f997987f815` |
 | 5 (Stage 1) | fermitools-fhelp | `76939e86297c2f6ce3cf406be1da41d7ac3e596f` |
 | 5 (Stage 1) | Likelihood | `672ef127846d115802bdab037c832e299a4d046c` |
+| 7 (Stage 2) | map_tools | `23a41db74be5028a6a2098bc41670a5105461fe1` |
 
 ### Still open
 
 - **Other machines for benchmarking.** Most `gtltcube` runs happen on
   users' own laptops and workstations, not on clusters, so the
   development laptop is representative and its results are the main
-  ones. A second machine with a different cache size (its 24 MB L3
-  holds both default cubes) or a native Linux install (WSL2 timings are
-  noisy) would still be useful as a check, but it is not needed to
-  decide.
+  ones. The block size and the thread schedule still depend on the
+  cache and core layout, so run `ab_sweep.py` (block-size sweep) and the
+  week-286 gold check on these, all available to us:
+
+  | Machine | Cores | L2 per core | L3 | Tests | OS |
+  |---|---|---|---|---|---|
+  | i7-10750H | 6 | 256 KB | 12 MB | small L2 | WSL |
+  | i5-8250U | 4 | 256 KB | 6 MB | small L2 and L3 | WSL |
+  | i9 9th/10th gen | 8 | 256 KB | 16 MB | small L2, more cores | WSL |
+  | Ryzen 7 3700X | 8 | 512 KB | 2 × 16 MB | AMD, split L3 | native Ubuntu; a live server (Docker: Minecraft, websites) |
+  | Core Ultra 7 165U | 2P + 8E + 2LP-E | 2 MB (P), 2 MB per 4 E | 12 MB | hybrid, 15 W | WSL |
+  | i9-14900KF | 8P + 16E | 2 MB (P), 4 MB per 4 E | 36 MB | hybrid desktop | WSL |
+
+  The cache sizes are from the specifications; check them with `lscpu`.
+  The Ryzen's containers add load and compete for cores, L3 and memory
+  bandwidth. They are low traffic and can be paused for a run
+  (`docker pause`), apart from the mail server, which stays up.
+  `ab_sweep.py report` leaves out runs during which other processes
+  used more than half a core.
+  On the two hybrid machines, `schedule(static)` gives E-core threads
+  the same share of pixels as P-core threads, so the P cores may wait. A
+  dynamic or guided schedule can't change the output (each pixel is
+  still done by one thread, rows in order); compare them there.
 - **arm64 bit-identity check.** It needs a Mac.
 - **Which files to upload.**
   - The 1.5 GB ten-year FT2 file is needed by anyone running the
