@@ -12,6 +12,7 @@
 
 #include <cmath>
 #include <cstdio>
+#include <cstring>
 
 #include <algorithm>
 #include <fstream>
@@ -22,6 +23,10 @@
 #include <string>
 #include <utility>
 #include <vector>
+
+#ifdef _OPENMP
+#include <omp.h>
+#endif
 
 #include <cppunit/ui/text/TextTestRunner.h>
 #include <cppunit/extensions/HelperMacros.h>
@@ -68,6 +73,7 @@
 #include "Likelihood/FitUtils.h"
 #include "Likelihood/FluxBuilder.h"
 #include "Likelihood/LikeExposure.h"
+#include "healpix/CosineBinner.h"
 #include "Likelihood/LogNormal.h"
 #include "Likelihood/MeanPsf.h"
 #include "Likelihood/Observation.h"
@@ -127,6 +133,7 @@ class LikelihoodTests : public CppUnit::TestFixture {
    CPPUNIT_TEST(test_SourceFactory);
    CPPUNIT_TEST(test_XmlBuilders);
    CPPUNIT_TEST(test_LikeExposure);
+   CPPUNIT_TEST(test_LikeExposure_threads);
    CPPUNIT_TEST(test_SourceModel);
    CPPUNIT_TEST(test_SourceDerivs);
    CPPUNIT_TEST(test_PointSource);
@@ -180,6 +187,7 @@ public:
    void test_SourceFactory();
    void test_XmlBuilders();
    void test_LikeExposure();
+   void test_LikeExposure_threads();
    void test_SourceModel();
    void test_SourceDerivs();
    void test_PointSource();
@@ -833,6 +841,99 @@ void LikelihoodTests::test_LikeExposure() {
 
    CPPUNIT_ASSERT(!LikeExposure::acceptInterval(301., 500., timeRangeCuts, 
                                                 gtis, fraction));
+}
+
+namespace {
+   /// LikeExposure loaded from scFile at binsz=4 (nside 16, 3,072
+   /// pixels) with the given thread count. The caller sets the phi bins.
+   std::unique_ptr<LikeExposure> threadsTestCube(const std::string & scFile,
+                                                 double zmax, int nthreads) {
+      std::vector< std::pair<double, double> > timeCuts;
+      std::vector< std::pair<double, double> >
+         gtis(1, std::make_pair(0., 1e10));
+      std::unique_ptr<LikeExposure>
+         exposure(new LikeExposure(4., 0.025, timeCuts, gtis, zmax, 0.));
+      exposure->setNumThreads(nthreads);
+      std::unique_ptr<const tip::Table>
+         scData(tip::IFileSvc::instance().readTable(scFile, "SC_DATA"));
+      exposure->load(scData.get(), false);
+      return exposure;
+   }
+
+   /// Bit-for-bit equality of two cubes, pixel by pixel. Indexing uses
+   /// at() and data(), never [i]: HealpixArray's operator[] takes a
+   /// SkyDir and CosineBinner's takes cos(theta), and an index silently
+   /// converts to either.
+   bool sameBits(const map_tools::Exposure & a, const map_tools::Exposure & b) {
+      const SkyBinner & da(a.data());
+      const SkyBinner & db(b.data());
+      if (da.size() != db.size()) {
+         return false;
+      }
+      for (size_t i = 0; i < da.size(); i++) {
+         const healpix::CosineBinner & ba(da.at(i));
+         const healpix::CosineBinner & bb(db.at(i));
+         if (ba.size() != bb.size()
+             || std::memcmp(ba.data(), bb.data(), ba.size()*sizeof(float)) != 0) {
+            return false;
+         }
+      }
+      return true;
+   }
+
+   double cubeSum(const map_tools::Exposure & a) {
+      double sum(0);
+      for (size_t i = 0; i < a.data().size(); i++) {
+         const healpix::CosineBinner & b(a.data().at(i));
+         for (size_t j = 0; j < b.size(); j++) {
+            sum += b.at(j);
+         }
+      }
+      return sum;
+   }
+}
+
+void LikelihoodTests::test_LikeExposure_threads() {
+// Threaded filling (map_tools::Exposure::setNumThreads) must give the
+// same cubes, bit for bit, as one thread: phibins 0 and 10, with and
+// without a zenith cut. See doc/proposals/ltcube-pixel-threading.md.
+   const int nthreads(4);
+   const size_t phibins[] = {0, 10};
+   const double zmaxes[] = {180., 105.};
+   for (size_t phi : phibins) {
+      // CosineBinner's phi bins are process-wide; restored below.
+      healpix::CosineBinner::setPhiBins(phi);
+      for (double zmax : zmaxes) {
+         std::unique_ptr<LikeExposure>
+            serial(threadsTestCube(m_scFile, zmax, 1));
+         std::unique_ptr<LikeExposure>
+            threaded(threadsTestCube(m_scFile, zmax, nthreads));
+         CPPUNIT_ASSERT(serial->numThreads() == 1);
+         CPPUNIT_ASSERT(threaded->numThreads() == nthreads);
+         CPPUNIT_ASSERT(threaded->weightedExposure().numThreads() == nthreads);
+         // A cube of zeros would compare equal too.
+         CPPUNIT_ASSERT(cubeSum(*serial) > 0);
+         CPPUNIT_ASSERT(cubeSum(serial->weightedExposure()) > 0);
+         CPPUNIT_ASSERT(sameBits(*serial, *threaded));
+         CPPUNIT_ASSERT(sameBits(serial->weightedExposure(),
+                                 threaded->weightedExposure()));
+      }
+   }
+   healpix::CosineBinner::setPhiBins(0);
+
+// A new Exposure uses one thread, even when the OpenMP default is more
+// (as with OMP_NUM_THREADS set), so other tools aren't affected.
+#ifdef _OPENMP
+   const int saved(omp_get_max_threads());
+   omp_set_num_threads(4);
+#endif
+   map_tools::Exposure fresh(4., 0.025);
+   CPPUNIT_ASSERT(fresh.numThreads() == 1);
+#ifdef _OPENMP
+   fresh.setNumThreads(0);
+   CPPUNIT_ASSERT(fresh.numThreads() == omp_get_max_threads());
+   omp_set_num_threads(saved);
+#endif
 }
 
 void LikelihoodTests::test_SourceModel() {

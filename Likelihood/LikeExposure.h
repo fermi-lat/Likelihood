@@ -48,6 +48,20 @@ public:
 
    void load(const tip::Table * tuple, bool verbose=true);
 
+   /// @brief Threads load() uses, for both cubes (EXPOSURE and
+   /// WEIGHTED_EXPOSURE). See map_tools::Exposure::setNumThreads: the
+   /// default is 1, and 0 means the OpenMP default. This hides the base
+   /// class version, which would set only EXPOSURE.
+   void setNumThreads(int n) {
+      map_tools::Exposure::setNumThreads(n);
+      m_weightedExposure->setNumThreads(n);
+   }
+
+   /// @brief The WEIGHTED_EXPOSURE cube (this object is EXPOSURE).
+   const map_tools::Exposure & weightedExposure() const {
+      return *m_weightedExposure;
+   }
+
    tip::Index_t numIntervals() const {
       return m_numIntervals;
    }

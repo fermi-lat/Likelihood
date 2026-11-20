@@ -217,6 +217,10 @@ void ExposureCube::createDataCube() {
    m_exposure = new Likelihood::LikeExposure(m_pars["binsz"], 
                                              m_pars["dcostheta"],
                                              timeCuts, gtis, zmax, zmin);
+   int nthreads = m_pars["nthreads"];
+   m_exposure->setNumThreads(nthreads);
+   formatter.info(4) << "using " << m_exposure->numThreads()
+                     << " thread(s)" << std::endl;
    std::string scFile = m_pars["scfile"];
    st_facilities::Util::file_ok(scFile);
    std::vector<std::string> scFiles;

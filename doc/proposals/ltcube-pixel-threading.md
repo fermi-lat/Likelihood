@@ -2,7 +2,8 @@
 
 Status: plan agreed 2026-11-06. Work order step 1 (harness and cost
 check) was done on 2026-11-13; step 2 (baselines), step 0 (`LikeExposure`
-stores copies) and step 4 (`test_ltcube`) on 2026-11-19. The work order,
+stores copies) and step 4 (`test_ltcube`) on 2026-11-19; step 5 (Stage 1)
+on 2026-11-20. The work order,
 tests and benchmarks are in
 [Implementation plan](#implementation-plan).
 
@@ -99,12 +100,19 @@ namespace {
    template <class Cache, class F>
    void parallel_fill(Cache & cache, const F & proto, int nthreads,
                       double & total, double & lost) {
+      // With nthreads <= 1 (the default) skip the OpenMP region and run
+      // the original loop. Running the region on one thread was 7-10%
+      // slower (see work order step 5).
+      if (nthreads <= 1) {
+         F filler = std::for_each(cache.begin(), cache.end(), proto);
+         total = filler.total();
+         lost = filler.lost();
+         return;
+      }
       const long npix(static_cast<long>(cache.size()));
       double my_total(0), my_lost(0);
       std::exception_ptr error;
-      // With nthreads == 1 (the default) the region runs serially on the
-      // calling thread, whatever OMP_NUM_THREADS says.
-#pragma omp parallel num_threads(nthreads) if(nthreads > 1) \
+#pragma omp parallel num_threads(nthreads) \
                      reduction(+:my_total, my_lost)
       {
          F filler(proto);
@@ -1000,13 +1008,69 @@ that caused it.
    - Master's test-suite fixes (#160, #161) were merged into this branch
      first. Before that, six tests failed on line order and `test_eric`
      didn't run; with them all 15 tests pass.
-5. **Stage 1.**
-   - Add `parallel_fill` with its exception handling, the `map_tools`
-     OpenMP link, `Exposure::setNumThreads` (default 1), and the
-     `nthreads` parameter (pfile, fhelp).
-   - Add the CppUnit test and `test_ltcube_threaded`.
-   - Compare against the gold standard at 1, 2, 4 and 8 threads, then
-     benchmark.
+5. **Stage 1. Done 2026-11-20.** Add `parallel_fill` with its exception
+   handling, the `map_tools` OpenMP link, `Exposure::setNumThreads`
+   (default 1), and the `nthreads` parameter (pfile, fhelp). Add the
+   CppUnit test and `test_ltcube_threaded`. Compare against the gold
+   standard at 1, 2, 4 and 8 threads, then benchmark.
+   - `test_Likelihood`: OK, 46 tests. `test_LikeExposure_threads`
+     compares 1 and 4 threads, for both cubes, with and without φ bins
+     and a zenith cut, bit for bit; it also checks that
+     `OMP_NUM_THREADS`-style process settings don't change the default
+     of 1 thread. (Index `CosineBinner` with `.at(i)`: its
+     `operator[](double)` takes cos θ, and an integer converts to it
+     silently.)
+   - Week 286 (`stage1-w286`, final code): all 32 cubes (8
+     configurations × 1, 2, 4, 8 threads) identical to the gold
+     standard. Peak RSS +0.07 to +0.88 MB, not growing with threads.
+   - Speed-up benchmark, 3 repeats (`stage1-bench`, `stage1-tool`).
+     Output identical everywhere. Speed-up against the baseline:
+
+     | Config | bench 2 | bench 4 | bench 8 | tool 2 | tool 4 | tool 8 |
+     |---|---|---|---|---|---|---|
+     | b1_p0_z180 | 1.52× | 2.65× | 2.87× | 1.55× | 2.69× | 2.97× |
+     | b1_p0_z105 | 1.56× | 2.58× | 2.70× | 1.55× | 2.54× | 2.82× |
+     | b1_p10_z180 | 1.60× | 2.91× | 3.65× | 1.51× | 2.76× | 3.57× |
+     | b1_p10_z105 | 1.59× | 2.69× | 3.10× | 1.53× | 2.60× | 2.98× |
+     | b0.5_p0_z180 | 1.32× | 1.99× | 2.12× | 1.27× | 1.94× | 2.16× |
+     | b0.5_p0_z105 | 1.41× | 2.22× | 2.38× | 1.37× | 2.15× | 2.36× |
+     | b0.5_p10_z180 | 1.41× | 2.26× | 2.97× | 1.31× | 2.02× | 2.71× |
+     | b0.5_p10_z105 | 1.45× | 2.14× | 2.55× | 1.26× | 1.99× | 2.49× |
+
+     The tool tracks `bench_ltcube`, so `load()` is still nearly all of
+     the run time. Scaling from 4 to 8 threads is weak for no-φ cubes
+     and for 0.5° (b0.5_p0: 2.0× → 2.1×), which fits the
+     memory-bandwidth limit expected in
+     [Expected cost and limits](#expected-cost-and-limits).
+   - Memory: peak RSS change +0.0 to +0.4 MB at every thread count
+     (≤0.3%), against cubes of 139–1035 MB. The threads' stacks are
+     mostly untouched and each thread's state is one `Filler` copy, so
+     there is nothing to reduce.
+   - **One-thread slowdown, found and fixed.** The benchmark first ran
+     with the region kept for one thread (`if(nthreads > 1)`), and one
+     thread was 2–18% slower than the baseline, most on the cheap no-φ
+     configurations; user CPU time rose the same amount on a quiet
+     machine. Skipping the region for one thread fixes it. Because
+     sequential runs here drift by ±5%, the fix was confirmed with an
+     interleaved run (5 shuffled rounds, one-third slices, user CPU
+     time), against a build with no OpenMP in `map_tools`:
+
+     | Variant | b0.5_p0_z180 | b1_p0_z180 |
+     |---|---|---|
+     | no OpenMP (as baseline) | 105.3 s | 110.9 s |
+     | region on one thread (first run) | +6.6% | +10.5% |
+     | serial loop when nthreads ≤ 1 (final) | −0.0% | −0.1% |
+     | serial and threaded in separate functions | +0.3% | +4.4% |
+
+     The 2–8 thread rows above come from the first run; the threaded
+     path didn't change apart from dropping the now-redundant `if`
+     clause. Lesson for later steps: judge a few-percent difference by
+     an interleaved A/B run, not by two sequential runs.
+   - Test suite: all 16 tests pass. `test_ltcube` 79.8 s against 78.1 s
+     nominal (it was 89.9 s before the fix). `test_ltcube_threaded`
+     (4 threads) `NOMINAL_TIME = 29`, `NOMINAL_MEMORY = 152`, so 2.7×
+     on the suite slice. The two tests' memory varies 145–161 MB between
+     suite runs; that is the suite process's share, the same for both.
 6. **Decide on Stage 2.** Suggested rule: go ahead if, at 8 threads,
    Stage 1's `load()` speedup is below 4× in any configuration, and
    `load()` is still most of the full tool's time. If FT2 reading or
@@ -1021,12 +1085,31 @@ that caused it.
    notes. Record the `healpix` φ-index bug from
    [Exceptions](#exceptions).
 
+### Revert points
+
+Each step's commits, on the `ltcube-threading` branch of each repo. To
+go back to the state after a step, check out these commits in all the
+repos listed for it (and the matching earlier ones for repos it didn't
+touch).
+
+| Step | Repo | Commit |
+|---|---|---|
+| 0 (`LikeExposure` copies) | Likelihood | `cce2d5c5` |
+| merge of master (#160, #161) | Likelihood | `6da05bae` |
+| 4 (`test_ltcube`) | Likelihood | `90828b9c` |
+| 5 (Stage 1) | map_tools | `4e4d2c4631d79aac6dbcf92658ff2f997987f815` |
+| 5 (Stage 1) | fermitools-fhelp | `76939e86297c2f6ce3cf406be1da41d7ac3e596f` |
+| 5 (Stage 1) | Likelihood | the commit "Stage 1 ... (ltcube threading step 5)", recorded in the commit after it: STAGE1_LIKELIHOOD |
+
 ### Still open
 
-- **A representative batch or cluster node** for benchmarking. Not
-  available yet. Results from the development laptop alone may be
-  misleading: WSL2 timings are noisy, and its 24 MB L3 holds both
-  default cubes.
+- **Other machines for benchmarking.** Most `gtltcube` runs happen on
+  users' own laptops and workstations, not on clusters, so the
+  development laptop is representative and its results are the main
+  ones. A second machine with a different cache size (its 24 MB L3
+  holds both default cubes) or a native Linux install (WSL2 timings are
+  noisy) would still be useful as a check, but it is not needed to
+  decide.
 - **arm64 bit-identity check.** It needs a Mac.
 - **Which files to upload.**
   - The 1.5 GB ten-year FT2 file is needed by anyone running the

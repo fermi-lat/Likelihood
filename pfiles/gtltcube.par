@@ -14,6 +14,7 @@ tmax,r,h,0,,,"Maximum time (MET, applies only if evfile is a null string)"
 file_version,s,h,1,,,Version of output file
 zmin,r,h,0,0,180,"Minimum zenith angle"
 zmax,r,h,180,0,180,"Maximum zenith angle"
+nthreads,i,h,1,0,,"Number of threads (0: OpenMP default)"
 
 chatter,i,h,2,0,4,Output verbosity
 clobber,        b, h, yes, , , "Overwrite existing output files"

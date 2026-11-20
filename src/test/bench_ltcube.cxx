@@ -19,7 +19,7 @@
  *
  *   bench_ltcube scfile=<FT2 file or @list> tmin=<MET> tmax=<MET>
  *                [sctable=SC_DATA] [binsz=1] [dcostheta=0.025] [phibins=0]
- *                [zmin=0] [zmax=180] [outfile=<path>]
+ *                [zmin=0] [zmax=180] [nthreads=1] [outfile=<path>]
  *
  * tmin and tmax are required, as for gtltcube without an event file.
  *
@@ -68,7 +68,8 @@ double seconds(Clock::time_point t0, Clock::time_point t1) {
 void usage() {
    std::cerr << "usage: bench_ltcube scfile=<FT2> tmin=<MET> tmax=<MET>\n"
              << "         [sctable=SC_DATA] [binsz=1] [dcostheta=0.025]\n"
-             << "         [phibins=0] [zmin=0] [zmax=180] [outfile=<path>]"
+             << "         [phibins=0] [zmin=0] [zmax=180] [nthreads=1]\n"
+             << "         [outfile=<path>]"
              << std::endl;
 }
 
@@ -80,6 +81,7 @@ std::map<std::string, std::string> parseArgs(int argc, char ** argv) {
    args["phibins"] = "0";
    args["zmin"] = "0";
    args["zmax"] = "180";
+   args["nthreads"] = "1";
    args["outfile"] = "";
    for (int i = 1; i < argc; i++) {
       std::string arg(argv[i]);
@@ -168,6 +170,7 @@ int main(int argc, char ** argv) {
       double zmin = toDouble(args, "zmin");
       double zmax = toDouble(args, "zmax");
       long nphibins = std::lround(toDouble(args, "phibins"));
+      int nthreads = static_cast<int>(std::lround(toDouble(args, "nthreads")));
       const std::string & outfile(args["outfile"]);
 
 // ExposureCube::readRoiCuts() with evfile = "".
@@ -191,11 +194,10 @@ int main(int argc, char ** argv) {
          healpix::CosineBinner::setPhiBins(nphibins);
       }
 
-// LikeExposure keeps references to these two vectors, so they must
-// outlive it.
       std::vector< std::pair<double, double> > timeCuts;
       Likelihood::LikeExposure exposure(binsz, dcostheta, timeCuts, gtis,
                                         zmax, zmin);
+      exposure.setNumThreads(nthreads);
 
       Clock::time_point tSetup = Clock::now();
 
@@ -244,6 +246,7 @@ int main(int argc, char ** argv) {
            << "\"phibins\": " << nphibins << ", "
            << "\"zmin\": " << zmin << ", "
            << "\"zmax\": " << zmax << ", "
+           << "\"nthreads\": " << exposure.numThreads() << ", "
            << "\"nside\": " << data.healpix().nside() << ", "
            << "\"npix\": " << data.size() << ", "
            << "\"bins_per_pixel\": " << data.at(0).size() << ", "
