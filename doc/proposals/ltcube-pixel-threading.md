@@ -1099,7 +1099,7 @@ touch).
 | 4 (`test_ltcube`) | Likelihood | `90828b9c` |
 | 5 (Stage 1) | map_tools | `4e4d2c4631d79aac6dbcf92658ff2f997987f815` |
 | 5 (Stage 1) | fermitools-fhelp | `76939e86297c2f6ce3cf406be1da41d7ac3e596f` |
-| 5 (Stage 1) | Likelihood | the commit "Stage 1 ... (ltcube threading step 5)", recorded in the commit after it: STAGE1_LIKELIHOOD |
+| 5 (Stage 1) | Likelihood | `672ef127846d115802bdab037c832e299a4d046c` |
 
 ### Still open
 
