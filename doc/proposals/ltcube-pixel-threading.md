@@ -1280,6 +1280,7 @@ touch).
 | 5 (Stage 1) | fermitools-fhelp | `76939e86297c2f6ce3cf406be1da41d7ac3e596f` |
 | 5 (Stage 1) | Likelihood | `672ef127846d115802bdab037c832e299a4d046c` |
 | 7 (Stage 2) | map_tools | `23a41db74be5028a6a2098bc41670a5105461fe1` |
+| 7 (Stage 2) | Likelihood | `7ba316a541ba7758ce591ef5e3409accd880275b` |
 
 ### Still open
 
