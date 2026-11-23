@@ -1195,6 +1195,24 @@ that caused it.
      and a stale CMake configuration then built "stage1" without OpenMP.
      It now touches restored files and checks every saved build's
      OpenMP setting and that the builds differ.
+   - **Build environment reconfigured (2026-11-23).** The
+     `RelWithDebInfo` cache installed into `fermidev` but still found
+     cfitsio, curl, Python and SWIG in an older `fermi-dev` environment
+     (SWIG 4.5.0, cfitsio 4.6.4, curl 8.21.0, Python 3.12.13), and the
+     installed binaries had `envs/fermi-dev/lib` in their RUNPATH. All
+     the results above, baseline included, were built that way. A fresh
+     configure against `fermidev` failed: its SWIG was 4.0.2, below the
+     recipe's `swig>=4.1`, and can't parse `[[nodiscard]]`
+     (`optimizers/Parameter.h`). SWIG 4.5.0 was installed into `fermidev`
+     and the build redone from scratch (same options: Linux toolchain
+     file, system gcc 13, RelWithDebInfo, `BUILD_TESTS=ON`). After it:
+     no `fermi-dev` path in the cache, build files or installed RUNPATHs;
+     `test_Likelihood` OK (47 tests); week 286 (`reconf-w286`): all 32
+     cubes identical to the gold standard; test suite all 16 pass
+     (`test_ltcube` 51.2 s, `test_ltcube_threaded` 15.1 s). gtltcube
+     still warns that the CFITSIO header (4.6.2) and library (4.6.3)
+     differ: conda-forge's cfitsio 4.6.3 package ships a header that
+     says 4.6.2. Harmless. The `ab_sweep.py` variants were rebuilt.
 8. **Documentation.** Update `../architecture/exposure-and-livetime.md`,
    the known-issues index, `gtltcube.txt` (fhelp) and the release
    notes. Record the `healpix` φ-index bug from
@@ -1230,7 +1248,11 @@ that caused it.
        `Likelihood` and `fermitools-fhelp` in a `fermidev` environment
        (`conda activate fermidev`, then `source recipe/activate.sh`).
        Check that `RelWithDebInfo/CMakeCache.txt` points at that
-       environment and not at an old one.
+       environment and not at an old one: `grep -c <old env name>
+       RelWithDebInfo/CMakeCache.txt` should print 0, because the
+       install prefix can be right while libraries and SWIG are still
+       found in another environment. The environment needs
+       `swig>=4.1` (see `recipe/meta.yaml`).
     2. Record the CPU: `lscpu > results/<host>/lscpu.txt` in
        `src/test/ltcube_bench`.
     3. Get the inputs. For `ab_sweep.py` at its default `--fraction 6`,
