@@ -1,0 +1,143 @@
+keep-awake: holding a Windows power request (screen stays on)
+Reading /home/tstephen/miniconda3/envs/fermidev/share/fermitools/data/Likelihood/outref/ft2_weekly_w009-w552_p310.fits ...
+32 run(s) x 3 repeat(s), runner gtltcube, env fermidev, per-config slices from 406685155.6320159
+  b1_p0_z180     406685155.6320159 - 425693155.6320159 (220 d)
+  b1_p0_z105     406685155.6320159 - 425693155.6320159 (220 d)
+  b1_p10_z180    406685155.6320159 - 409017955.6320159 (27 d)
+  b1_p10_z105    406685155.6320159 - 409968355.6320159 (38 d)
+  b0.5_p0_z180   406685155.6320159 - 409190755.6320159 (29 d)
+  b0.5_p0_z105   406685155.6320159 - 409363555.6320159 (31 d)
+  b0.5_p10_z180  406685155.6320159 - 407203555.6320159 (6 d)
+  b0.5_p10_z105  406685155.6320159 - 407289955.6320159 (7 d)
+  b1_p0_z180     t=1    repeat 0:    231.52 s     143.3 MB
+  b1_p0_z180     t=1    repeat 1:    232.24 s     143.2 MB
+  b1_p0_z180     t=1    repeat 2:    232.88 s     143.2 MB
+  b1_p0_z180     t=2    repeat 0:    122.22 s     143.2 MB
+  b1_p0_z180     t=2    repeat 1:    121.66 s     143.3 MB
+  b1_p0_z180     t=2    repeat 2:    122.88 s     143.4 MB
+  b1_p0_z180     t=4    repeat 0:     73.96 s     143.1 MB
+  b1_p0_z180     t=4    repeat 1:     73.83 s     143.3 MB
+  b1_p0_z180     t=4    repeat 2:     73.47 s     143.3 MB
+  b1_p0_z180     t=8    repeat 0:     52.72 s     143.4 MB
+  b1_p0_z180     t=8    repeat 1:     52.61 s     143.2 MB
+  b1_p0_z180     t=8    repeat 2:     52.32 s     143.3 MB
+  b1_p0_z105     t=1    repeat 0:    200.46 s     143.3 MB
+  b1_p0_z105     t=1    repeat 1:    201.24 s     143.3 MB
+  b1_p0_z105     t=1    repeat 2:    200.50 s     143.3 MB
+  b1_p0_z105     t=2    repeat 0:    104.78 s     143.3 MB
+  b1_p0_z105     t=2    repeat 1:    104.52 s     143.2 MB
+  b1_p0_z105     t=2    repeat 2:    105.22 s     143.2 MB
+  b1_p0_z105     t=4    repeat 0:     62.63 s     143.6 MB
+  b1_p0_z105     t=4    repeat 1:     63.08 s     143.3 MB
+  b1_p0_z105     t=4    repeat 2:     62.95 s     143.6 MB
+  b1_p0_z105     t=8    repeat 0:     45.91 s     143.4 MB
+  b1_p0_z105     t=8    repeat 1:     44.37 s     143.4 MB
+  b1_p0_z105     t=8    repeat 2:     45.25 s     143.3 MB
+  b1_p10_z180    t=1    repeat 0:    117.32 s     275.6 MB
+  b1_p10_z180    t=1    repeat 1:    117.43 s     275.6 MB
+  b1_p10_z180    t=1    repeat 2:    117.70 s     275.8 MB
+  b1_p10_z180    t=2    repeat 0:     64.93 s     275.8 MB
+  b1_p10_z180    t=2    repeat 1:     64.44 s     275.7 MB
+  b1_p10_z180    t=2    repeat 2:     64.49 s     275.6 MB
+  b1_p10_z180    t=4    repeat 0:     36.83 s     275.6 MB
+  b1_p10_z180    t=4    repeat 1:     37.76 s     275.7 MB
+  b1_p10_z180    t=4    repeat 2:     38.46 s     276.0 MB
+  b1_p10_z180    t=8    repeat 0:     25.65 s     275.4 MB
+  b1_p10_z180    t=8    repeat 1:     25.99 s     275.7 MB
+  b1_p10_z180    t=8    repeat 2:     25.36 s     275.9 MB
+  b1_p10_z105    t=1    repeat 0:    137.95 s     275.9 MB
+  b1_p10_z105    t=1    repeat 1:    128.18 s     275.4 MB
+  b1_p10_z105    t=1    repeat 2:    128.45 s     275.7 MB
+  b1_p10_z105    t=2    repeat 0:     68.93 s     275.7 MB
+  b1_p10_z105    t=2    repeat 1:     69.35 s     275.6 MB
+  b1_p10_z105    t=2    repeat 2:     69.20 s     275.8 MB
+  b1_p10_z105    t=4    repeat 0:     38.78 s     275.7 MB
+  b1_p10_z105    t=4    repeat 1:     40.70 s     275.7 MB
+  b1_p10_z105    t=4    repeat 2:     40.79 s     275.6 MB
+  b1_p10_z105    t=8    repeat 0:     27.81 s     275.7 MB
+  b1_p10_z105    t=8    repeat 1:     27.79 s     275.6 MB
+  b1_p10_z105    t=8    repeat 2:     28.03 s     275.8 MB
+  b0.5_p0_z180   t=1    repeat 0:    121.26 s     139.4 MB
+  b0.5_p0_z180   t=1    repeat 1:    121.78 s     139.5 MB
+  b0.5_p0_z180   t=1    repeat 2:    121.65 s     139.4 MB
+  b0.5_p0_z180   t=2    repeat 0:     65.95 s     139.5 MB
+  b0.5_p0_z180   t=2    repeat 1:     65.93 s     139.6 MB
+  b0.5_p0_z180   t=2    repeat 2:     66.45 s     139.3 MB
+  b0.5_p0_z180   t=4    repeat 0:     39.43 s     139.6 MB
+  b0.5_p0_z180   t=4    repeat 1:     39.85 s     139.5 MB
+  b0.5_p0_z180   t=4    repeat 2:     40.15 s     139.5 MB
+  b0.5_p0_z180   t=8    repeat 0:     27.26 s     139.4 MB
+  b0.5_p0_z180   t=8    repeat 1:     28.24 s     139.5 MB
+  b0.5_p0_z180   t=8    repeat 2:     27.47 s     139.4 MB
+  b0.5_p0_z105   t=1    repeat 0:    113.58 s     139.7 MB
+  b0.5_p0_z105   t=1    repeat 1:    113.19 s     139.6 MB
+  b0.5_p0_z105   t=1    repeat 2:    113.93 s     139.5 MB
+  b0.5_p0_z105   t=2    repeat 0:     60.59 s     139.5 MB
+  b0.5_p0_z105   t=2    repeat 1:     64.95 s     139.5 MB
+  b0.5_p0_z105   t=2    repeat 2:     60.37 s     139.5 MB
+  b0.5_p0_z105   t=4    repeat 0:     35.54 s     139.5 MB
+  b0.5_p0_z105   t=4    repeat 1:     36.23 s     139.6 MB
+  b0.5_p0_z105   t=4    repeat 2:     36.88 s     139.4 MB
+  b0.5_p0_z105   t=8    repeat 0:     25.25 s     139.5 MB
+  b0.5_p0_z105   t=8    repeat 1:     25.63 s     139.4 MB
+  b0.5_p0_z105   t=8    repeat 2:     25.37 s     139.5 MB
+  b0.5_p10_z180  t=1    repeat 0:    107.63 s    1039.4 MB
+  b0.5_p10_z180  t=1    repeat 1:    107.41 s    1039.3 MB
+  b0.5_p10_z180  t=1    repeat 2:    107.93 s    1039.5 MB
+  b0.5_p10_z180  t=2    repeat 0:     56.78 s    1039.6 MB
+  b0.5_p10_z180  t=2    repeat 1:     56.94 s    1039.6 MB
+  b0.5_p10_z180  t=2    repeat 2:     58.21 s    1039.5 MB
+  b0.5_p10_z180  t=4    repeat 0:     31.96 s    1039.6 MB
+  b0.5_p10_z180  t=4    repeat 1:     33.54 s    1039.5 MB
+  b0.5_p10_z180  t=4    repeat 2:     33.30 s    1039.7 MB
+  b0.5_p10_z180  t=8    repeat 0:     23.63 s    1039.6 MB
+  b0.5_p10_z180  t=8    repeat 1:     23.29 s    1039.8 MB
+  b0.5_p10_z180  t=8    repeat 2:     23.48 s    1039.5 MB
+  b0.5_p10_z105  t=1    repeat 0:     97.40 s    1039.6 MB
+  b0.5_p10_z105  t=1    repeat 1:     97.87 s    1039.6 MB
+  b0.5_p10_z105  t=1    repeat 2:     97.68 s    1039.4 MB
+  b0.5_p10_z105  t=2    repeat 0:     51.75 s    1039.7 MB
+  b0.5_p10_z105  t=2    repeat 1:     51.61 s    1039.7 MB
+  b0.5_p10_z105  t=2    repeat 2:     52.87 s    1039.3 MB
+  b0.5_p10_z105  t=4    repeat 0:     29.92 s    1039.7 MB
+  b0.5_p10_z105  t=4    repeat 1:     30.70 s    1039.6 MB
+  b0.5_p10_z105  t=4    repeat 2:     31.23 s    1039.8 MB
+  b0.5_p10_z105  t=8    repeat 0:     21.71 s    1039.6 MB
+  b0.5_p10_z105  t=8    repeat 1:     22.46 s    1039.4 MB
+  b0.5_p10_z105  t=8    repeat 2:     23.15 s    1039.6 MB
+
+config          thr   median s   spread    RSS MB
+b1_p0_z180        1     232.24     1.36     143.3
+b1_p0_z180        2     122.22     1.22     143.4
+b1_p0_z180        4      73.83     0.49     143.3
+b1_p0_z180        8      52.61     0.40     143.4
+b1_p0_z105        1     200.50     0.79     143.3
+b1_p0_z105        2     104.78     0.70     143.3
+b1_p0_z105        4      62.95     0.45     143.6
+b1_p0_z105        8      45.25     1.54     143.4
+b1_p10_z180       1     117.43     0.38     275.8
+b1_p10_z180       2      64.49     0.49     275.8
+b1_p10_z180       4      37.76     1.63     276.0
+b1_p10_z180       8      25.65     0.63     275.9
+b1_p10_z105       1     128.45     9.78     275.9
+b1_p10_z105       2      69.20     0.42     275.8
+b1_p10_z105       4      40.70     2.00     275.7
+b1_p10_z105       8      27.81     0.23     275.8
+b0.5_p0_z180      1     121.65     0.52     139.5
+b0.5_p0_z180      2      65.95     0.52     139.6
+b0.5_p0_z180      4      39.85     0.72     139.6
+b0.5_p0_z180      8      27.47     0.98     139.5
+b0.5_p0_z105      1     113.58     0.74     139.7
+b0.5_p0_z105      2      60.59     4.58     139.5
+b0.5_p0_z105      4      36.23     1.34     139.6
+b0.5_p0_z105      8      25.37     0.38     139.5
+b0.5_p10_z180     1     107.63     0.52    1039.5
+b0.5_p10_z180     2      56.94     1.43    1039.6
+b0.5_p10_z180     4      33.30     1.58    1039.7
+b0.5_p10_z180     8      23.48     0.34    1039.8
+b0.5_p10_z105     1      97.68     0.47    1039.6
+b0.5_p10_z105     2      51.75     1.26    1039.7
+b0.5_p10_z105     4      30.70     1.31    1039.8
+b0.5_p10_z105     8      22.46     1.45    1039.6
+
+results: /home/tstephen/ST/current/ScienceTools/src/Likelihood/src/test/ltcube_bench/results/gs66-fafnir/stage2-tool.json

@@ -3,7 +3,7 @@
 Status: plan agreed 2026-11-06. Work order step 1 (harness and cost
 check) was done on 2026-11-13; step 2 (baselines), step 0 (`LikeExposure`
 stores copies) and step 4 (`test_ltcube`) on 2026-11-19; step 5 (Stage 1)
-on 2026-11-20. The work order,
+and step 7 (Stage 2) on 2026-11-20. The work order,
 tests and benchmarks are in
 [Implementation plan](#implementation-plan).
 
@@ -1076,11 +1076,11 @@ that caused it.
    `load()` is still most of the full tool's time. If FT2 reading or
    FITS writing dominates instead, Stage 2 won't help, and that serial
    part is the next target.
-7. **Stage 2.**
+7. **Stage 2. Done 2026-11-20.**
    - Add `fill_block` and the `LikeExposure::load` changes.
    - Sweep the block sizes and fix the chosen one as `s_blockSize`.
    - Compare against the gold standard, then benchmark.
-   - **In progress (2026-11-20).** Decided to go ahead (step 6: Stage 1
+   - Decided to go ahead (step 6: Stage 1
      `load()` was below 4× at 8 threads everywhere, and `load()` was
      nearly all the run time).
    - `fill_block` reuses `Filler`: the pre-pass builds one `Filler` per
@@ -1154,6 +1154,36 @@ that caused it.
      `test_ltcube` 51.5 s (nominal 77, Stage 1 80.8 scaled),
      `test_ltcube_threaded` 15.2 s (nominal 29). Nominals now 49 and 14;
      `NOMINAL_MEMORY` unchanged (145 and 152 MB measured).
+   - Speed-up benchmark, 3 repeats (`stage2-bench`, `stage2-tool`,
+     committed code, compiled-in default schedule `static`, block 2048).
+     Output identical to the baseline everywhere. Speed-up of the whole
+     run against the baseline (serial, no OpenMP):
+
+     | Config | bench 1 | bench 2 | bench 4 | bench 8 | tool 1 | tool 2 | tool 4 | tool 8 |
+     |---|---|---|---|---|---|---|---|---|
+     | b1_p0_z180 | 1.43× | 2.70× | 4.51× | 6.31× | 1.44× | 2.74× | 4.54× | 6.37× |
+     | b1_p0_z105 | 1.52× | 2.91× | 4.84× | 6.69× | 1.50× | 2.86× | 4.76× | 6.62× |
+     | b1_p10_z180 | 2.77× | 5.05× | 8.75× | 12.75× | 2.63× | 4.79× | 8.18× | 12.08× |
+     | b1_p10_z105 | 2.58× | 4.79× | 8.35× | 12.02× | 2.53× | 4.70× | 7.99× | 11.70× |
+     | b0.5_p0_z180 | 2.43× | 4.52× | 7.49× | 10.66× | 2.48× | 4.58× | 7.59× | 10.99× |
+     | b0.5_p0_z105 | 2.68× | 5.04× | 8.27× | 11.84× | 2.71× | 5.08× | 8.51× | 12.12× |
+     | b0.5_p10_z180 | 2.93× | 5.62× | 9.63× | 13.35× | 2.95× | 5.59× | 9.55× | 13.53× |
+     | b0.5_p10_z105 | 3.16× | 5.95× | 10.28× | 14.24× | 3.15× | 5.95× | 10.03× | 13.68× |
+
+     Against Stage 1 at 8 threads (tool): 2.1–2.4× for b1_p0, 3.4–3.9×
+     for b1_p10, 5.0–5.5× for 0.5°. The weakest case, b1_p0 (no φ, 1°),
+     still scales 4.5× → 6.3× from 4 to 8 threads, where Stage 1 went
+     2.7× → 3.0×. One thread is 1.4–3.2× faster than the baseline, so
+     users who never set `nthreads` gain too. The 8-thread wall time is
+     22–53 s, against 297–335 s serial.
+   - Memory: `bench_ltcube` peak RSS −0.1 to +0.25 MB everywhere.
+     `gtltcube` was flagged: +1.7 to +2.3 MB in every row, independent
+     of configuration and threads. Not from the Stage 2 code: running
+     the same `gtltcube` binary on the b1_p0_z180 slice at 8 threads
+     with the Stage 1 and the Stage 2 `libLikelihood.so` (via
+     `LD_LIBRARY_PATH`, two runs each) gave 141.4–141.8 MiB for both,
+     the baseline's value. The offset showed up only inside the
+     benchmark run; not looked into further.
    - `sweep2.json` and `sweep3.json` were run with the earlier `sweep.py`
      and converted to `ab_sweep.py`'s format (`ab_sweep.py report` reads
      them; Stage 1 is called `v1` in the originals). Their `stage2` is the
