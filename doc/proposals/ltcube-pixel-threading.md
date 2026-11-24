@@ -1392,6 +1392,10 @@ go back to the state after a step, check out these commits in all the
 repos listed for it (and the matching earlier ones for repos it didn't
 touch).
 
+The last commit on ScienceTools' branch updates the submodule pointers to
+the commits below. It comes after this table's last entry, so it isn't
+listed; it is the branch head when this was written.
+
 | Step | Repo | Commit |
 |---|---|---|
 | 0 (`LikeExposure` copies) | Likelihood | `cce2d5c5` |
@@ -1406,6 +1410,8 @@ touch).
 | 8 (docs) | map_tools | `b4a1f0e5eaa111db3f5bf0a602d50143dbb61fb3` |
 | 8 (docs) | Likelihood | `15c5dce9d0ecafca5167e8fec29c11b07f334486` |
 | 8 (docs) | ScienceTools | `5ba5c7cd5464537a08e176442c76cf549e659812` |
+| 9 (harness on macOS, tester guide) | Likelihood | `b6f611a4c91105e5d3d4accf83fb75372448aff0` |
+| 9 (merge of origin/master) | ScienceTools | `9655cdc78ba38e01528ef879eefeb383b3469b52` |
 
 ### Still open
 
