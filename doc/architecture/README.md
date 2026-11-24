@@ -5,7 +5,7 @@ layer: analysis
 depends_on: [optimizers, irfs, dataSubselector, evtbin, map_tools, healpix, astro, tip, st_app, st_stream, st_facilities, facilities, xmlBase, celestialSources, hoops, st_graph, CLHEP, GSL, FFTW, f2c, cfitsio, Python3, OpenMP]
 test_depends_on: [CppUnit]
 used_by: [pyLikelihood, pyExposure, SolarSystemTools]
-last_reviewed_commit: eddd0048
+last_reviewed_commit: c2e7f2fa
 ---
 
 # Likelihood Architecture
@@ -84,7 +84,7 @@ mainpage is still correct. `doc/release.notes` stops in October 2017.
 | Depends on | CLHEP (`MatrixS` public, `RandomS` private), GSL, FFTW | CLHEP and GSL matrices in `FitUtils`/`FitScanner` (Newton fitter); GSL Bessel function in `RadialGaussian`; FFTW 2-D/1-D transforms in `Convolve` (WCS PSF convolution). |
 | Depends on | f2c | The `dmfit_obj` OBJECT library (f2c-translated Fortran DM spectra). |
 | Link only | `st_graph` | `gtlike` links it and `likelihood.cxx`/`EasyPlot.h` include `st_graph` headers, but no `st_graph` symbol is used; plotting now goes through `matplotlibcpp`. The library also lists it `PRIVATE`. |
-| Link only | OpenMP | Linked `PRIVATE`, but the package has **no** `#pragma omp` or `omp_*` call. Nothing in Likelihood is multithreaded. |
+| Depends on | OpenMP | The library has no `#pragma omp` of its own: `gtltcube`'s threading is in `map_tools::Exposure`, which links OpenMP `PUBLIC`. `test_Likelihood` calls `omp_*` directly. The `PRIVATE` link here is redundant with map_tools' but harmless. |
 | Link only (for one tool) | Python3 | Linked `PUBLIC` to the library, but only `gtlike`'s `EasyPlot.cxx` (embedded matplotlib through the vendored `matplotlibcpp.h`) uses it. `WITHOUT_NUMPY` is defined for the whole directory. |
 | Used by | `pyLikelihood` | SWIG-wraps about 95 headers (`pyLikelihood.i`). Its Python classes are thin layers over `LogLike`, `BinnedLikelihood`, `BinnedLikeConfig`, `SummedLikelihood`, `Composite2`, `CompositeLikelihood`, `AppHelpers`, `FitScanner`, … |
 | Used by | `pyExposure` | `LikeExposure`, `ScData`, and the spectral functions `PowerLaw2`, `BrokenPowerLaw2`, `ExpCutoff`, `BrokenPowerLawExpCutoff`, `LogParabola`, `FileFunction`, `PowerLawSuperExpCutoff`–`4`, `MapCubeFunction2`. |
@@ -293,6 +293,13 @@ XML source models, FITS spatial templates (WCS or HEALPix), ASCII
     `Likelihood-executables`.
   - `test_Likelihood` (CppUnit; compiled with `TRAP_FPE` on Linux,
     `DARWIN`/`DARWIN_F2C_FAILURE` on macOS).
+  - `bench_ltcube` (`src/test/bench_ltcube.cxx`): runs `LikeExposure`
+    the way `gtltcube` does, without the tool around it, and prints the
+    time of each phase as JSON. Built in the development tree only,
+    **not installed**. Used by the benchmark harness in
+    `src/test/ltcube_bench/` (gold-standard cube comparisons, timing
+    matrices and A/B build comparisons for `gtltcube`; see its
+    `README.md`).
 - **Not built:** `src/old_tests/main.cxx` (pre-CppUnit tests),
   `src/exposureMap/`, `src/gtcntsmap/` (superseded tools), `src/map.py`,
   `src/buildBase`, `src/SConstruct`, `SConscript`, `LikelihoodLib.py`
@@ -317,9 +324,13 @@ XML source models, FITS spatial templates (WCS or HEALPix), ASCII
 
 ### `test_Likelihood`
 
-- CppUnit, about 45 registered tests (`src/test/test.cxx`, all compiled;
+- CppUnit, about 47 registered tests (`src/test/test.cxx`, all compiled;
   nothing is `#if 0`). Covers spectral functions, `RoiCuts`,
-  `SourceFactory` and the XML builders (with `XmlDiff`), `LikeExposure`,
+  `SourceFactory` and the XML builders (with `XmlDiff`), `LikeExposure`
+  (including `test_LikeExposure_threads`, cubes at several thread counts
+  and block sizes against the serial cube, and
+  `test_Exposure_fill_block`, map_tools' `fill_block` against row-by-row
+  filling, bit for bit),
   point and diffuse sources, WCS and HEALPix counts maps, binned likelihood
   (plain, weighted, `edisp_val` = −1, −2, 1, 2), composite sources,
   `MeanPsf`, binned exposure (WCS and HEALPix), source maps, `Drm`,
@@ -370,8 +381,11 @@ the later test.
 
 Added in 2025–2026 (branch `lk-test-suite`, merged as PR #157). See its
 `README.md`. In short:
-- `python likelihoodTestSuite.py` runs every `scripts/test_*.py` (14
-  active scripts, mostly from J. Ballet's memory-use reports). Each script
+- `python likelihoodTestSuite.py` runs every `scripts/test_*.py` (16
+  scripts, mostly from J. Ballet's memory-use reports, plus
+  `test_ltcube` and `test_ltcube_threaded`, which run `gtltcube` on a
+  55-day slice serially and with 4 threads and report the tool's own
+  peak memory through a small launcher process). Each script
   drives pyLikelihood (`BinnedAnalysis`, `UnbinnedAnalysis`,
   `SummedLikelihood`, `LikelihoodState`, upper limits, EBL).
 - It compares captured stdout+stderr **byte for byte** with
@@ -449,8 +463,11 @@ fermitools 2.5.3; the code is unchanged at this commit)
   `evtbin` are keV.
 
 **Performance and memory**
-- Nothing is parallel (OpenMP is linked but unused). `gttsmap` refits the
-  whole model at every grid point.
+- Only `gtltcube` is parallel: its pixel loop runs on `nthreads`
+  threads (default 1) in `map_tools::Exposure` (see
+  [exposure-and-livetime.md](exposure-and-livetime.md#writing-gtltcube--likeexposure)).
+  Everything else is serial. `gttsmap` refits the whole model at every
+  grid point.
 - Source maps dominate memory in binned analysis. The knobs are in
   [binned-analysis.md](binned-analysis.md#memory): `use_single_fixed_map`,
   `delete_local_fixed`, `no_cached_weightmaps`, `save_all_srcmaps`,

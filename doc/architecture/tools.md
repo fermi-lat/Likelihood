@@ -15,7 +15,7 @@ All 20 tools are `st_app::StApp` subclasses in `src/<dir>/`, each linked
 
 | Tool | Source | Purpose | Main inputs → outputs | Key parameters | Drives |
 |------|--------|---------|-----------------------|----------------|--------|
-| `gtltcube` | `makeExposureCube/` | Livetime cube | FT1 (for GTIs) + FT2 → ltcube | `dcostheta`, `binsz`, `phibins`, `zmin`/`zmax`, `tmin`/`tmax` (only if `evfile=""`) | `LikeExposure`, `RoiCuts`. Does **not** use `AppHelpers`. |
+| `gtltcube` | `makeExposureCube/` | Livetime cube | FT1 (for GTIs) + FT2 → ltcube | `dcostheta`, `binsz`, `phibins`, `zmin`/`zmax`, `tmin`/`tmax` (only if `evfile=""`), hidden `nthreads` (default 1; 0 = OpenMP default) | `LikeExposure`, `RoiCuts`. Does **not** use `AppHelpers`. |
 | `gtltsum` | `gtaddlivetime/` | Sum livetime cubes | 2 cubes or `@list` → ltcube | `table` (`Exposure`), `table2` (`WEIGHTED_EXPOSURE`) | `tip`, `dataSubselector::Cuts::mergeGtis` |
 | `gtexpmap` | `expMap/` | Unbinned exposure map | FT1, FT2, ltcube → CAR cube | `srcrad`, `nlong`, `nlat`, `nenergies`, `submap` | `ExposureMap`, `PointSource` exposure |
 | `gtexpcube2` | `gtexpcube2/` | Binned exposure map | ltcube + counts map (or explicit geometry) → WCS or HEALPix cube | `evtype` (**must be given**), `irfs` (see below), `edisp_bins`, `bincalc`, `ignorephi`, `thmin`/`thmax`, geometry and energy pars, `hpx_*` | `BinnedExposure`, `BinnedHealpixExposure` |

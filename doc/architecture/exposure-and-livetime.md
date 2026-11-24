@@ -72,14 +72,25 @@ binning**).
    With `evfile=""` it uses `tmin`/`tmax` instead.
 2. Reads FT2 rows in the GTI range ±60 s.
 3. `LikeExposure::load` walks the rows. For each interval it computes
-   the fraction inside the GTIs (`acceptInterval`) and adds
-   `LIVETIME × fraction` to every sky pixel whose zenith angle is within
-   [`zmin`, `zmax`] (`map_tools::Exposure::fill`). It also fills a second
-   cube weighted by the livetime fraction (`LIVETIME/(STOP−START)`), which
-   becomes `WEIGHTED_EXPOSURE`.
-4. With `phibins > 0`, it calls `CosineBinner::setPhiBins` and
-   `fill_zenith`, which also bins in instrument φ using `RA_SCX`/`DEC_SCX`.
-5. Writes `EXPOSURE`, `WEIGHTED_EXPOSURE`, `CTHETABOUNDS` and `GTI`, from
+   the fraction inside the GTIs (`acceptInterval`). Each accepted row
+   becomes a `map_tools::Exposure::Interval` carrying
+   `LIVETIME × fraction` for the cube and the same times the livetime
+   fraction (`LIVETIME/(STOP−START)`) for the second, weighted cube that
+   becomes `WEIGHTED_EXPOSURE`. Every 2048 rows (`LikeExposure::s_blockSize`;
+   `setBlockSize` changes it, for benchmarking only) and at the end, it
+   calls `fill_block` on the cube with the weighted cube as its second
+   target: one pass over the sky pixels adds every row to every pixel
+   whose zenith angle is within [`zmin`, `zmax`], in both cubes. See
+   `src/map_tools/doc/architecture/README.md#threading`.
+4. With `phibins > 0`, it calls `CosineBinner::setPhiBins`, and the
+   blocks are binned as `fill_zenith` would bin them, also in instrument
+   φ using `RA_SCX`/`DEC_SCX`.
+5. The hidden parameter `nthreads` (default 1; 0 means the OpenMP
+   default, `OMP_NUM_THREADS` or every core) sets the thread count of
+   both cubes (`LikeExposure::setNumThreads`). The cubes are
+   bit-identical for any thread count, and peak memory doesn't change
+   with it.
+6. Writes `EXPOSURE`, `WEIGHTED_EXPOSURE`, `CTHETABOUNDS` and `GTI`, from
    `data/LivetimeCubeTemplate`. Header keys: `THETABIN`, `NBRBINS`,
    `PHIBINS`, `TSTART`/`TSTOP`, and the zenith cut.
 
@@ -252,6 +263,12 @@ challenges.
   [the ltcube threading plan](../proposals/ltcube-pixel-threading.md))
   it stores copies. `SolarSystemTools`' `LikeExposureSun` still has the
   same reference members.
+- **`gtltcube` runs on one thread unless asked.** `nthreads` defaults
+  to 1 and ignores `OMP_NUM_THREADS`; only `nthreads=0` follows it.
+  Even on one thread the blocked fill is 1.4–3.2× faster than before
+  (measured on an 8-core laptop), and 8 threads gave 6.4–13.7× over the
+  old serial code. A `gtltcube` built without OpenMP runs serially
+  whatever `nthreads` says.
 - **`gtltcube` with no matching FT2 rows** warns ("All livetimes will be
   identically zero") and writes an all-zero cube with exit status 0.
 - **Exposure-map consistency checks are partial.** `checkTimeCuts`

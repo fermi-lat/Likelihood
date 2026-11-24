@@ -1236,6 +1236,29 @@ that caused it.
    the known-issues index, `gtltcube.txt` (fhelp) and the release
    notes. Record the `healpix` φ-index bug from
    [Exceptions](#exceptions).
+   - **In progress (2026-11-24).** Following
+     `docs/architecture/doc-update-prompt.md` in each repository:
+     - map_tools `doc/architecture/README.md`: `fill_block`,
+       `setNumThreads`, a *Threading* section (determinism, thread
+       count, the one-thread path, the schedule option, exceptions),
+       `MAP_TOOLS_EXPOSURE_SCHEDULE` and `OMP_NUM_THREADS` under
+       environment variables, the OpenMP link, where the threaded fill
+       is tested, and threading gotchas.
+     - Likelihood: `exposure-and-livetime.md` (blocked `load()`,
+       `nthreads`, a gotcha on the default of 1 thread), `README.md`
+       (OpenMP is now a real dependency through map_tools, only
+       `gtltcube` is parallel, `bench_ltcube` and `ltcube_bench/`, the
+       new tests and suite scripts), `tools.md` (`nthreads`).
+     - healpix `doc/architecture/README.md`: the φ-index gotcha
+       (healpix-19), a note on filling cells from several threads, and
+       the loop order in the livetime-cube data flow.
+     - ScienceTools `docs/architecture/known-issues.md`: Likelihood-27
+       removed (fixed in step 0), Likelihood-39 no longer mentions
+       OpenMP, healpix-19 added, counts updated; `README.md`'s Likelihood
+       row no longer says it isn't parallel.
+     - `gtltcube.txt` (fhelp): the `nthreads` text from step 5 is still
+       accurate; tuning advice waits for step 11.
+     - Release notes: still to do.
 9. **Get ready for other machines.** Every machine has to run the same
    committed code.
    - Fix `s_blockSize` from this laptop's sweeps.
