@@ -1360,7 +1360,8 @@ that caused it.
 
 ### Revert points
 
-Each step's commits, on the `ltcube-threading` branch of each repo. To
+Each step's commits, on the `ltcube-threading` branch of each repo. (healpix
+and the ScienceTools umbrella got the branch in step 8.) To
 go back to the state after a step, check out these commits in all the
 repos listed for it (and the matching earlier ones for repos it didn't
 touch).
@@ -1375,6 +1376,10 @@ touch).
 | 5 (Stage 1) | Likelihood | `672ef127846d115802bdab037c832e299a4d046c` |
 | 7 (Stage 2) | map_tools | `23a41db74be5028a6a2098bc41670a5105461fe1` |
 | 7 (Stage 2) | Likelihood | `7ba316a541ba7758ce591ef5e3409accd880275b` |
+| 8 (docs) | healpix | `88f293155e242fc02b360487f8c1c2e4a2436a7a` |
+| 8 (docs) | map_tools | `b4a1f0e5eaa111db3f5bf0a602d50143dbb61fb3` |
+| 8 (docs) | Likelihood | `15c5dce9d0ecafca5167e8fec29c11b07f334486` |
+| 8 (docs) | ScienceTools | `5ba5c7cd5464537a08e176442c76cf549e659812` |
 
 ### Still open
 
