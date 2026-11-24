@@ -7,7 +7,11 @@ Everything runs in the active conda environment. For the development
 build: `conda activate fermidev`, then `source recipe/activate.sh` from
 the top of the ScienceTools checkout. To get results for another version,
 switch environments and run the same scripts again. You need `numpy` and
-`astropy`.
+`astropy`. The scripts run on Linux (including WSL) and macOS.
+
+**Testing on another machine:** follow [TESTING.md](TESTING.md). It is
+written for someone new to the Fermitools, starting from a clean Mac or
+Linux machine.
 
 The default input is
 `$CONDA_PREFIX/share/fermitools/data/Likelihood/outref/ft2_weekly_w009-w552_p310.fits`.
@@ -23,6 +27,8 @@ FSSC weekly files. Don't use `ft2_10years_reduced.fits`: it has no
 | `compare_ltcubes.py` | Exact comparison of two cubes, with exit status 0 if they are identical and 1 if not. `--data-only` compares against `bench_ltcube` output, which has no GTI and no `ZENMAX`/`ZENMIN`. `--digest` prints the per-HDU `COSBINS` SHA-256 and sum. |
 | `compare_runs.py` | Compares a results JSON with a baseline one, configuration by configuration: peak RSS (flagged if it grows by more than 1 MB), wall time (flagged if a serial run is slower than the baseline by more than the baseline's spread; threaded runs show their speed-up) and output digests. Exit status 0 if nothing is flagged, 1 otherwise. Run it at every step. |
 | `ab_sweep.py` | Interleaved A/B timing of several builds on one machine: `build` saves `bench_ltcube` and `libLikelihood.so` for the working tree, Stage 1 and Stage 1 without OpenMP; `run` times every (build, threads, block size) case in shuffled rounds; `report` summarizes. Use it to judge differences of a few percent, and for the block-size sweep on other machines. See [Comparing builds](#comparing-builds-ab_sweeppy). |
+| `gold_check.py` | One-command exactness check: runs `gtltcube` on one FT2 file at several thread counts, requires every threaded cube to be bit-identical to the 1-thread cube, and compares the 1-thread cubes with the gold standard (`--gold`): identical required on x86-64 Linux, reported elsewhere. Exit status 0 pass, 1 fail, 2 error, 3 threads OK but differs from gold on another CPU. |
+| `TESTING.md` | Step-by-step instructions for a tester on another machine (macOS on Apple silicon, or Linux): build, gold check, trial run, block-size and schedule sweep, what to send back. |
 | `merge_ft2.py` | Rebuilds the default input from FSSC weekly FT2 files. It copies the `SC_DATA` rows byte for byte, as `ftmerge` does, and writes a manifest with each input's SHA-256. |
 | `ltcube_common.py` | Shared helpers. |
 | `_launch.py` | Runs each tool as a fresh small process, so its peak memory isn't inflated by the harness's own memory. |
@@ -94,9 +100,10 @@ ab_sweep.py report results/<host>/blocksweep.json
 
 ### On another machine
 
-Build the `ltcube-threading` branches of `map_tools`, `Likelihood` and
-`fermitools-fhelp` in a `fermidev` environment, then run the three
-commands above. Each machine's results go in its own `results/<host>/`.
+[TESTING.md](TESTING.md) has the full procedure. In short: clone
+ScienceTools' `ltcube-threading` branch with its submodules, build it in
+a `fermidev` environment, run `gold_check.py`, then the three commands
+above. Each machine's results go in its own `results/<host>/`.
 
 The ten-year FT2 file isn't needed for the default `--fraction 6`: the
 longest slice is then 37 days from the start of week 286, so FSSC weekly
@@ -106,7 +113,14 @@ the ten-year file.
 
 For the week-286 bit-identity check on another CPU, copy the gold-standard
 cubes (`outref/ltcube_w286/`, apart from the large b0.5_p10 ones if
-space is short) and the week-286 FT2 file, and run
-`run_ltcube_matrix.py --no-timing --nthreads 1 2 4 8 --scfile
-<w286 FT2>` followed by `compare_ltcubes.py` against each gold cube.
+space is short) and the week-286 FT2 file, and run `gold_check.py
+--scfile <w286 FT2> --gold <gold dir> --outdir <scratch> [--skip-large]`.
+
+On macOS: the scripts use `.dylib` and `DYLD_LIBRARY_PATH` where Linux
+uses `.so` and `LD_LIBRARY_PATH`, read the background load from the Mach
+host statistics instead of `/proc/stat`, convert `ru_maxrss` (bytes on
+macOS, KiB on Linux), and keep the Mac awake with `caffeinate`. On Apple
+silicon the default thread counts also include the performance-core
+count (`hw.perflevel0.physicalcpu`). This has been checked on Linux only
+so far; the first Mac run is the test.
 

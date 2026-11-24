@@ -31,7 +31,9 @@ def main():
         "wall_s": wall,
         "user_s": rusage.ru_utime,
         "sys_s": rusage.ru_stime,
-        "maxrss_kb": rusage.ru_maxrss,
+        # KiB on every platform (macOS reports bytes, Linux KiB).
+        "maxrss_kb": (rusage.ru_maxrss // 1024 if sys.platform == "darwin"
+                      else rusage.ru_maxrss),
     }
     with open(out_path, "w") as f:
         json.dump(result, f)

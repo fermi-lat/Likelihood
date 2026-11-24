@@ -4,7 +4,8 @@
 Sequential benchmark runs drift by several percent (thermal state, WSL,
 background load), so a few-percent difference between two builds can't be
 judged from two separate runs. This script builds each variant once, keeps
-its bench_ltcube and libLikelihood.so, and then runs every case in shuffled
+its bench_ltcube and libLikelihood (.so on Linux, .dylib on macOS), and
+then runs every case in shuffled
 order, round after round, so drift hits all variants alike.
 
 Subcommands:
@@ -38,6 +39,10 @@ environment, including `source recipe/activate.sh`):
   ab_sweep.py build
   ab_sweep.py run --tag blocksweep --blocks 1024 2048 4096 8192
   ab_sweep.py report results/$(hostname -s)/blocksweep.json
+
+Linux and macOS. The default thread counts are 1 and the physical core
+count; on a hybrid CPU that macOS describes (Apple silicon), also the
+performance-core count. Tester instructions: TESTING.md.
 
 See doc/proposals/ltcube-pixel-threading.md (work order step 7).
 """
@@ -84,27 +89,45 @@ def tree_state(repos):
     return h.hexdigest()
 
 
-def physical_cores():
-    """Physical cores (not SMT threads); os.cpu_count() if unknown."""
-    cores = set()
-    base = Path("/sys/devices/system/cpu")
-    for cpu in base.glob("cpu[0-9]*"):
-        f = cpu / "topology" / "core_cpus_list"
-        if not f.exists():
-            f = cpu / "topology" / "thread_siblings_list"
-        try:
-            cores.add(f.read_text().strip())
-        except OSError:
-            pass
-    return len(cores) or os.cpu_count()
+def default_threads():
+    """1, the performance-core count on a hybrid CPU macOS describes, and
+    the physical core count."""
+    threads = {1, lc.physical_cores()}
+    kinds = lc.core_types()
+    if kinds and kinds.get("performance"):
+        threads.add(kinds["performance"])
+    return sorted(threads)
+
+
+def _macos_busy_cpu_seconds():
+    """Non-idle CPU time of all CPUs from the Mach host statistics
+    (HOST_CPU_LOAD_INFO: user, system, idle, nice ticks)."""
+    import ctypes
+    libc = ctypes.CDLL("/usr/lib/libSystem.dylib")
+    libc.mach_host_self.restype = ctypes.c_uint
+    ticks = (ctypes.c_uint * 4)()
+    count = ctypes.c_uint(4)              # HOST_CPU_LOAD_INFO_COUNT
+    kr = libc.host_statistics(ctypes.c_uint(libc.mach_host_self()),
+                              ctypes.c_int(3),   # HOST_CPU_LOAD_INFO
+                              ctypes.byref(ticks), ctypes.byref(count))
+    if kr != 0:
+        return None
+    user, system, _idle, nice = ticks
+    return (user + system + nice) / os.sysconf("SC_CLK_TCK")
 
 
 def busy_cpu_seconds():
-    """Total non-idle CPU time of the machine (all CPUs), from /proc/stat.
+    """Total non-idle CPU time of the machine (all CPUs): /proc/stat on
+    Linux, the Mach host statistics on macOS. None if unavailable.
 
     Under WSL this covers the Linux VM only: load from Windows programs
     doesn't show up.
     """
+    if lc.IS_MACOS:
+        try:
+            return _macos_busy_cpu_seconds()
+        except (OSError, AttributeError, ValueError):
+            return None
     try:
         with open("/proc/stat") as f:
             fields = [int(x) for x in f.readline().split()[1:]]
@@ -118,7 +141,7 @@ def busy_cpu_seconds():
 
 def reads_schedule(libdir):
     """True if this build's map_tools reads MAP_TOOLS_EXPOSURE_SCHEDULE."""
-    with open(Path(libdir) / "libLikelihood.so", "rb") as f:
+    with open(Path(libdir) / lc.LIB_LIKELIHOOD, "rb") as f:
         return b"MAP_TOOLS_EXPOSURE_SCHEDULE" in f.read()
 
 
@@ -132,7 +155,7 @@ def build_dir(args):
 def supports_blocksize(exe, libdir):
     """True if this bench_ltcube takes blocksize= (Stage 2 and later)."""
     p = subprocess.run([str(exe)], capture_output=True, text=True,
-                       env=dict(os.environ, LD_LIBRARY_PATH=str(libdir)))
+                       env=dict(os.environ, **{lc.LIBRARY_PATH_VAR: str(libdir)}))
     return "blocksize" in (p.stdout + p.stderr)
 
 
@@ -185,24 +208,32 @@ def build_bench(bdir, log):
         raise SystemExit(f"build failed; see {log}")
 
 
-def has_openmp_loops(lib):
-    """True if Exposure's pixel loop was compiled as an OpenMP region."""
-    out = subprocess.run(["nm", "-C", str(lib)], capture_output=True, text=True).stdout
-    return any("parallel_fill" in l and "_omp_fn" in l for l in out.splitlines())
+def has_openmp_loops(bdir):
+    """True if map_tools' Exposure.cxx was compiled with OpenMP regions, from
+    its object file in the build tree. (libLikelihood itself isn't checked:
+    other code linked into it calls OpenMP too.) gcc's regions call
+    GOMP_parallel, clang's call __kmpc_fork_call."""
+    obj = bdir / "map_tools" / "CMakeFiles" / "map_tools.dir" / "src" / "Exposure.cxx.o"
+    if not obj.exists():
+        raise SystemExit(f"{obj} not found; is {bdir} the build directory?")
+    out = subprocess.run(["nm", str(obj)], capture_output=True, text=True).stdout
+    if not out:
+        raise SystemExit(f"`nm {obj}` printed nothing; is nm installed?")
+    return "GOMP_parallel" in out or "__kmpc_fork_call" in out
 
 
 def save_variant(bdir, workdir, name, info):
     # A build tree whose configuration didn't regenerate would give the
     # wrong OpenMP setting; catch it rather than time the wrong thing.
-    if has_openmp_loops(bdir / "Likelihood" / "libLikelihood.so") != (name != "noomp"):
+    if has_openmp_loops(bdir) != (name != "noomp"):
         raise SystemExit(f"{name}: the build has the wrong OpenMP setting; "
                          f"reconfigure the build directory and try again")
     dest = workdir / name
     dest.mkdir(parents=True, exist_ok=True)
-    for f in ("bench_ltcube", "libLikelihood.so"):
+    for f in ("bench_ltcube", lc.LIB_LIKELIHOOD):
         shutil.copy2(bdir / "Likelihood" / f, dest / f)
     info = dict(info, variant=name, built=time.strftime("%Y-%m-%dT%H:%M:%S%z"),
-                libLikelihood_sha256=lc.sha256_file(dest / "libLikelihood.so"))
+                libLikelihood_sha256=lc.sha256_file(dest / lc.LIB_LIKELIHOOD))
     (dest / "variant.json").write_text(json.dumps(info, indent=2) + "\n")
     print(f"built {name} -> {dest}", flush=True)
 
@@ -248,7 +279,7 @@ def cmd_build(args):
             raise SystemExit(f"working tree differs after restore! Backup in {backup}")
     # Always end with the build tree matching the working tree.
     build_bench(bdir, workdir / "build_current.log")
-    lib = lc.sha256_file(bdir / "Likelihood" / "libLikelihood.so")
+    lib = lc.sha256_file(bdir / "Likelihood" / lc.LIB_LIKELIHOOD)
     # noomp always differs (no OpenMP); stage1 differs if any file was swapped.
     for other in (["stage1"] if swapped else []) + ["noomp"]:
         info = workdir / other / "variant.json"
@@ -274,7 +305,7 @@ def cmd_run(args):
     if not scfile.exists():
         raise SystemExit(f"{scfile} not found (see README: the default input)")
     configs = lc.config_matrix(only=args.config or DEFAULT_CONFIGS)
-    threads = args.threads or [1, physical_cores()]
+    threads = args.threads or default_threads()
     variants = {}
     for v in args.variants:
         exe = workdir / v / "bench_ltcube"
@@ -295,7 +326,7 @@ def cmd_run(args):
         raise SystemExit(f"{path} exists; use --resume or another --tag")
     doc = json.loads(path.read_text()) if path.exists() else {
         "tag": args.tag, "tool": "ab_sweep.py", "environment": lc.environment_info(),
-        "physical_cores": physical_cores(), "scfile": str(scfile),
+        "physical_cores": lc.physical_cores(), "scfile": str(scfile),
         "fraction": args.fraction, "rounds": args.rounds,
         "variants": {v: json.loads((workdir / v / "variant.json").read_text())
                      if (workdir / v / "variant.json").exists() else {} for v in variants},
@@ -324,8 +355,8 @@ def cmd_run(args):
                                            tmin, tmax, cfg, None if v == "noomp" else t)
                     if b is not None:
                         cmd.append(f"blocksize={b}")
-                    env = dict(os.environ, LD_LIBRARY_PATH=str(workdir / v),
-                               MAP_TOOLS_EXPOSURE_SCHEDULE=sch)
+                    env = dict(os.environ, MAP_TOOLS_EXPOSURE_SCHEDULE=sch,
+                               **{lc.LIBRARY_PATH_VAR: str(workdir / v)})
                     errfile = outdir / "stderr.txt"
                     busy0 = busy_cpu_seconds()
                     t0 = time.time()
@@ -350,7 +381,7 @@ def cmd_run(args):
                     rec = {"round": rnd, "config": cfg.name, "variant": v, "nthreads": t,
                            "blocksize": b, "schedule": sch,
                            "returncode": p.returncode, "wall_s": wall,
-                           "user_s": ru.ru_utime, "maxrss_mb": ru.ru_maxrss / 1024,
+                           "user_s": ru.ru_utime, "maxrss_mb": lc.maxrss_mb(ru.ru_maxrss),
                            "load_s": bench.get("load_s"), "read_s": bench.get("read_s"),
                            "write_s": bench.get("write_s"),
                            "nintervals": bench.get("nintervals"),
@@ -445,7 +476,8 @@ def main():
     r.add_argument("--config", action="append", metavar="NAME",
                    help=f"configuration (repeatable; default {' '.join(DEFAULT_CONFIGS)})")
     r.add_argument("--threads", type=int, nargs="+",
-                   help="thread counts (default: 1 and the physical core count)")
+                   help="thread counts (default: 1, the physical core count, and "
+                        "on Apple silicon the performance-core count)")
     r.add_argument("--blocks", type=int, nargs="+", default=[1024, 2048, 4096, 8192],
                    help="block sizes for variants that take blocksize= (default %(default)s)")
     r.add_argument("--schedules", nargs="+", default=["static"],

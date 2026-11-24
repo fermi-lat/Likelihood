@@ -31,6 +31,16 @@ REPO_TOP = LIKELIHOOD_DIR.parents[1]      # top of the ScienceTools checkout
 # ft2_10years_reduced.fits lacks RA_ZENITH/DEC_ZENITH, which gtltcube needs.)
 DEFAULT_FT2_NAME = "ft2_weekly_w009-w552_p310.fits"
 
+# Platform differences the scripts care about.
+IS_MACOS = sys.platform == "darwin"
+LIB_LIKELIHOOD = "libLikelihood.dylib" if IS_MACOS else "libLikelihood.so"
+LIBRARY_PATH_VAR = "DYLD_LIBRARY_PATH" if IS_MACOS else "LD_LIBRARY_PATH"
+
+
+def maxrss_mb(ru_maxrss):
+    """ru_maxrss in MB: Linux reports KiB, macOS reports bytes."""
+    return ru_maxrss / (1024.0 * 1024.0) if IS_MACOS else ru_maxrss / 1024.0
+
 
 # ---------------------------------------------------------------- environment
 
@@ -61,7 +71,54 @@ def results_dir():
     return path
 
 
+def _sysctl(name):
+    """Value of a macOS sysctl as a string, or None."""
+    try:
+        out = subprocess.run(["sysctl", "-n", name], capture_output=True,
+                             text=True, timeout=10)
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    value = out.stdout.strip()
+    return value if out.returncode == 0 and value else None
+
+
+def physical_cores():
+    """Physical cores (not SMT threads); os.cpu_count() if unknown."""
+    if IS_MACOS:
+        n = _sysctl("hw.physicalcpu")
+        return int(n) if n and n.isdigit() else os.cpu_count()
+    cores = set()
+    base = Path("/sys/devices/system/cpu")
+    for cpu in base.glob("cpu[0-9]*"):
+        f = cpu / "topology" / "core_cpus_list"
+        if not f.exists():
+            f = cpu / "topology" / "thread_siblings_list"
+        try:
+            cores.add(f.read_text().strip())
+        except OSError:
+            pass
+    return len(cores) or os.cpu_count()
+
+
+def core_types():
+    """Cores of each kind on a hybrid CPU, e.g. {"performance": 4,
+    "efficiency": 6} on an Apple M4, or None if not known. Only macOS
+    reports this (hw.perflevelN); Linux under WSL doesn't."""
+    if not IS_MACOS:
+        return None
+    names = {0: "performance", 1: "efficiency"}
+    found = {}
+    for level, name in names.items():
+        n = _sysctl(f"hw.perflevel{level}.physicalcpu")
+        if n and n.isdigit():
+            found[name] = int(n)
+    return found if len(found) > 1 else None
+
+
 def cpu_model():
+    if IS_MACOS:
+        return (_sysctl("machdep.cpu.brand_string") or platform.processor()
+                or platform.machine())
     try:
         with open("/proc/cpuinfo") as f:
             for line in f:
@@ -78,6 +135,9 @@ def environment_info():
         "host": hostname(),
         "cpu": cpu_model(),
         "ncpu": os.cpu_count(),
+        "physical_cores": physical_cores(),
+        "core_types": core_types(),
+        "machine": platform.machine(),
         "platform": platform.platform(),
         "conda_env": os.environ.get("CONDA_DEFAULT_ENV"),
         "conda_prefix": os.environ.get("CONDA_PREFIX"),
@@ -305,7 +365,7 @@ def run_timed(cmd, log_path, env_extra=None):
         "wall_s": r["wall_s"],
         "user_s": r["user_s"],
         "sys_s": r["sys_s"],
-        "maxrss_mb": r["maxrss_kb"] / 1024.0,   # Linux: ru_maxrss is in KiB
+        "maxrss_mb": r["maxrss_kb"] / 1024.0,   # _launch.py reports KiB on every platform
         "loadavg_1m_before": load_before,
     }
 
@@ -357,7 +417,7 @@ def write_json(path, obj):
 
 
 # ---------------------------------------------------------------------------
-# Keeping a WSL host awake
+# Keeping the machine awake (WSL hosts and macOS)
 
 # Windows script that holds a power request until its stdin closes.
 # ES_CONTINUOUS | ES_SYSTEM_REQUIRED | ES_DISPLAY_REQUIRED: on laptops with
@@ -381,7 +441,10 @@ def is_wsl():
 
 @contextlib.contextmanager
 def keep_awake(enabled=True):
-    """Stop a WSL host from going into standby while the block runs.
+    """Stop the machine from going to sleep while the block runs.
+
+    On macOS this runs `caffeinate -i -w <this pid>`, which prevents idle
+    sleep until this process exits. Closing a laptop's lid still sleeps it.
 
     Under WSL, a long run freezes whenever Windows goes into standby, even
     with sleep turned off in the power settings (Modern Standby still
@@ -391,12 +454,24 @@ def keep_awake(enabled=True):
     so it is never left behind. The screen stays on; closing the lid or
     choosing Sleep still puts the machine to sleep.
 
-    Yields True if the request is held and False otherwise (not WSL,
-    disabled, or powershell.exe unavailable). Never raises.
+    Yields True if sleep is being prevented and False otherwise (another
+    platform, disabled, or the helper unavailable). Never raises.
     """
     proc = None
     held = False
-    if enabled and is_wsl():
+    if enabled and IS_MACOS:
+        try:
+            proc = subprocess.Popen(["caffeinate", "-i", "-w", str(os.getpid())],
+                                    stdin=subprocess.DEVNULL,
+                                    stdout=subprocess.DEVNULL,
+                                    stderr=subprocess.DEVNULL)
+            held = True
+            print("keep-awake: caffeinate is preventing idle sleep "
+                  "(closing the lid still sleeps a laptop)", flush=True)
+        except OSError as exc:
+            print(f"WARNING: keep-awake failed, could not start caffeinate: "
+                  f"{exc}", file=sys.stderr, flush=True)
+    elif enabled and is_wsl():
         exe = shutil.which("powershell.exe") or \
             "/mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe"
         enc = base64.b64encode(_KEEP_AWAKE_PS1.encode("utf-16-le")).decode()
@@ -425,7 +500,10 @@ def keep_awake(enabled=True):
     finally:
         if proc is not None:
             try:
-                proc.stdin.close()
+                if IS_MACOS:
+                    proc.terminate()
+                else:
+                    proc.stdin.close()
                 proc.wait(timeout=30)
             except (OSError, subprocess.TimeoutExpired):
                 proc.kill()
@@ -433,6 +511,6 @@ def keep_awake(enabled=True):
 
 def add_keep_awake_arg(parser):
     parser.add_argument("--no-keep-awake", action="store_true",
-                        help="under WSL, don't stop Windows from going into "
-                             "standby during the run (by default it is "
-                             "stopped; see ltcube_common.keep_awake)")
+                        help="don't stop the machine from sleeping during the "
+                             "run (under WSL and on macOS it is stopped by "
+                             "default; see ltcube_common.keep_awake)")

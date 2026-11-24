@@ -1272,6 +1272,31 @@ that caused it.
      about 6% (see step 7), so it is for the measurements only.
    - Gold check and test suite on this laptop, then commit, and record
      the commits in [Revert points](#revert-points).
+   - **Done 2026-11-24:**
+     - The harness runs on macOS as well as Linux (`.dylib` and
+       `DYLD_LIBRARY_PATH`, the Mach host statistics for background
+       load, `ru_maxrss` in bytes, `caffeinate`, Apple silicon's
+       performance-core count in the default thread list). Checked on
+       Linux only (a full `ab_sweep.py build` and a trial run); the first
+       Mac run is its test. `ab_sweep.py build` now checks map_tools'
+       `Exposure.cxx.o` for OpenMP calls instead of the library's symbol
+       names, which are compiler-specific (and other code in
+       `libLikelihood` calls OpenMP too).
+     - `gold_check.py` replaces the hand-run gold check: threaded cubes
+       must equal the 1-thread cube from the same build everywhere;
+       equality with the gold standard is required on x86-64 Linux and
+       reported elsewhere, because another CPU or compiler can round
+       differently for reasons unrelated to threading.
+     - `src/test/ltcube_bench/TESTING.md`: instructions for a tester
+       starting from a clean machine (macOS on Apple silicon, with Linux
+       notes).
+     - Gold cubes for testers: the six cubes other than b0.5_p10 with
+       their manifests, 324 MB as `ltcube_w286_gold.tar.gz` (kept in
+       `~/ltcube_ab/handoff/` on the development laptop). The FT2 inputs
+       are public weekly files the tester downloads.
+     - Testers clone ScienceTools' `ltcube-threading` branch with its
+       submodules, so the umbrella's submodule pointers are committed
+       last, after every package commit, and then everything is pushed.
 10. **Run on other machines**, in this order (see
     [Still open](#still-open) for the machines' cache layouts). Stop
     after the first three unless they disagree.
@@ -1284,6 +1309,7 @@ that caused it.
     | 4 | i5-8250U | the low end (6 MB L3): only if 2 suggests a smaller block |
     | 5 | i9-14900KF | scaling past 8 threads: only if we want a default that uses every core |
     | 6 | i9 9th/10th gen | same design as the 10750H: probably not needed |
+    | M | Apple M4 (external tester) | arm64 and clang: output exactness on another CPU and compiler; Apple's performance/efficiency cores: which schedule. Runs in parallel with the others, following `TESTING.md` |
 
     On each machine:
     1. Build the `ltcube-threading` branches of `map_tools`,
@@ -1409,7 +1435,12 @@ touch).
   the same share of pixels as P-core threads, so the P cores may wait. A
   dynamic or guided schedule can't change the output (each pixel is
   still done by one thread, rows in order); compare them there.
-- **arm64 bit-identity check.** It needs a Mac.
+- **arm64 bit-identity check.** An external tester will run it on an
+  Apple M4 (step 10, `TESTING.md`). Threaded against 1-thread cubes must
+  be identical; against the x86-64 gold standard, small differences
+  would not be a threading bug. If they need explaining, regenerate the
+  week-286 gold on the Mac with the released Fermitools (step 2 showed
+  2.5.3 and master agree on x86-64) and compare against that.
 - **Which files to upload.**
   - The 1.5 GB ten-year FT2 file is needed by anyone running the
     harness. It could also be fetched from the data server or rebuilt
