@@ -1213,6 +1213,25 @@ that caused it.
      still warns that the CFITSIO header (4.6.2) and library (4.6.3)
      differ: conda-forge's cfitsio 4.6.3 package ships a header that
      says 4.6.2. Harmless. The `ab_sweep.py` variants were rebuilt.
+   - Timing after the reconfigure (`reconf-ab`, 1/6 slices, 3 rounds,
+     block 2048, static). `load()` median, new build against the same
+     case in the earlier sweeps (`schedcheck`, `sweep2`, `sweep3`):
+
+     | Config | no OpenMP | Stage 2, 1 thr | Stage 2, 8 thr | speed-up at 8 thr |
+     |---|---|---|---|---|
+     | b1_p0_z180 | 55.3 s (58.2–60.5) | 38.2 s (38.7–39.5) | 8.01 s (7.69–7.78) | 6.9× (7.7–7.9×) |
+     | b1_p10_z180 | 49.9 s (52.7–56.9) | 18.9 s (19.3–19.5) | 3.19 s (3.34–3.62) | 15.6× (15.2–17.0×) |
+     | b0.5_p0_z180 | 49.6 s | 19.9 s | 3.68 s | 13.5× (about 14× in sweep 1) |
+     | b0.5_p10_z180 | 51.6 s (52.4) | 17.3 s (17.8, block 4096) | 3.34 s (3.08, block 4096) | 15.4× (17.0×, block 4096) |
+
+     Stage 1 at 8 threads: 2.1–3.6× (before: 2.6–3.2×). The Stage 2
+     times are within −12% to +8% of the earlier runs, the size of the
+     day-to-day drift on this laptop, and the serial build is 2–9%
+     faster. No sign that the environment change moved anything, so
+     the full rerun of the baseline and the Stage 2 benchmark was not
+     done. The speed-ups in this step may be up to about 10% high
+     against a baseline built now; step 11 takes its numbers from the
+     step 10 runs, which use the new environment.
 8. **Documentation.** Update `../architecture/exposure-and-livetime.md`,
    the known-issues index, `gtltcube.txt` (fhelp) and the release
    notes. Record the `healpix` φ-index bug from
