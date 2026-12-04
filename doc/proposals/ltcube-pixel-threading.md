@@ -1365,6 +1365,18 @@ that caused it.
       nothing. Stage 1 collapses above 8 threads (b1_p0 at 14 threads:
       1,635 s against 80 s serial), the blocked loop doesn't. Details in
       the results README.
+    - **Done 2026-12-04: machine 2 (10750H, host `Lossend`).** Gold
+      check at 1, 2, 6, 8 and 12 threads: every threaded cube identical
+      to the 1-thread cube. b1_p10_z180 and b1_p10_z105 differ from the
+      gold cubes in 8 phi bins, and the unthreaded 2.5.3 release gives
+      the same cube on this machine, so the cause is the platform
+      (glibc 2.31 suspected), not the threading. Sweep at 1, 6, 8 and 12
+      threads with `static` and `dynamic,64` (396 runs, 1 h 30 min).
+      Block 2048 holds with a 256 KB L2 (every size within about 3%), so
+      machine 4 is skipped. `dynamic,64` is 5–8% faster than static
+      here too. 12 threads is about 5× one thread. Stage 1 doesn't
+      collapse at 12 threads. Open: `current` at 1 thread is no faster
+      than `noomp` on this machine. Details in the results README.
 11. **Decide from the other machines: defaults, and tuning guidance.**
     - **Defaults.** Pick values that are good on every machine tested,
       not the best on one: the block size (the smallest within about 2%
