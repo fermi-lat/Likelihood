@@ -1,0 +1,39 @@
+blocksweep: Intel(R) Core(TM) i7-10750H CPU @ 2.60GHz, Lossend, 1/6 slices, 3 rounds, configs b0.5_p0_z180, b0.5_p10_z180, b1_p0_z180, b1_p10_z180
+
+Block size: time / best block, geometric mean over configurations
+  threads schedule        1024    2048    4096    8192
+  t1      static         1.004   1.027   1.021   1.031
+  t6      dynamic,64     1.000   1.048   1.031   1.067
+  t6      static         1.009   1.025   1.046   1.027
+  t8      dynamic,64     1.025   1.039   1.033   1.006
+  t8      static         1.044   1.021   1.013   1.004
+  t12     dynamic,64     1.059   1.030   1.023   1.038
+  t12     static         1.035   1.036   1.036   1.012
+  pooled, threads > 1     1.028   1.033   1.030   1.025
+
+Schedule: time / static (same configuration, threads, block), geometric mean; cells faster than static
+  t6      dynamic,64    0.917   15/16 faster
+  t8      dynamic,64    0.920   16/16 faster
+  t12     dynamic,64    0.949   13/16 faster
+
+Thread scaling (best block): speed-up over current t1 | over noomp
+  b0.5_p0_z180   t1  26.75 s  t6/dyn 4.08|4.2  t6/sta 3.66|3.7  t8/dyn 4.62|4.7  t8/sta 4.35|4.5  t12/dyn 5.31|5.4  t12/sta 5.07|5.2
+  b0.5_p10_z180  t1  22.83 s  t6/dyn 3.93|4.0  t6/sta 3.81|3.9  t8/dyn 4.67|4.7  t8/sta 4.34|4.4  t12/dyn 5.25|5.3  t12/sta 4.86|4.9
+  b1_p0_z180     t1  50.19 s  t6/dyn 4.13|4.2  t6/sta 3.54|3.6  t8/dyn 4.50|4.6  t8/sta 3.84|3.9  t12/dyn 4.93|5.0  t12/sta 4.48|4.6
+  b1_p10_z180    t1  24.49 s  t6/dyn 4.04|4.1  t6/sta 3.70|3.8  t8/dyn 4.53|4.6  t8/sta 4.27|4.4  t12/dyn 5.29|5.4  t12/sta 5.19|5.3
+
+Run-to-run spread (max/min of repeats), median and worst
+  t1      1.04  1.11
+  t6      1.04  1.43
+  t8      1.05  1.17
+  t12     1.07  1.17
+
+Other variants: median load() in s
+  noomp    b0.5_p0_z180   t1 27.41
+  noomp    b0.5_p10_z180  t1 23.12
+  noomp    b1_p0_z180     t1 51.18
+  noomp    b1_p10_z180    t1 25.11
+  stage1   b0.5_p0_z180   t1 27.23  t6 7.60  t8 6.24  t12 5.31
+  stage1   b0.5_p10_z180  t1 23.14  t6 6.16  t8 5.42  t12 4.63
+  stage1   b1_p0_z180     t1 51.24  t6 15.29  t8 13.60  t12 11.28
+  stage1   b1_p10_z180    t1 25.07  t6 6.71  t8 5.76  t12 4.95

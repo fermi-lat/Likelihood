@@ -30,7 +30,7 @@ Step 10 order. "Gold" is the week-286 exactness check (`gold_check.py`).
 |---|---|---|---|---|---|---|
 | dev | i7-11800H, 8 cores, 45 W, WSL | [gs66-fafnir](gs66-fafnir/) | 2026-11 | gold source | `sweep2`, `sweep3`, `schedcheck`, `reconf-ab` | development machine; see the plan's step 7–9 |
 | 1 | Core Ultra 7 165U, 2P+8E+2LP-E, 15 W, WSL | [CS-D-3003133](CS-D-3003133/) | 2026-12-03 | pass (0) | done: 1/8/12/14 threads, 3 schedules | done |
-| 2 | i7-10750H, 6 cores, 256 KB L2, WSL | | | | | next |
+| 2 | i7-10750H, 6 cores, 256 KB L2, WSL | [Lossend](Lossend/) | 2026-12-04 | threads pass; gold differs in 2 of 6 (glibc 2.31, see below) | done: 1/6/8/12 threads, 2 schedules | done; single-thread result open |
 | 3 | Ryzen 7 3700X, 8 cores, native Ubuntu | | | | | |
 | 4 | i5-8250U, 4 cores, 6 MB L3, WSL | | | | | only if 2 suggests a smaller block |
 | 5 | i9-14900KF, 8P+16E, WSL | | | | | only if a default that uses every core is wanted |
@@ -53,6 +53,18 @@ build; on x86-64 Linux, also to the gold standard.
 | Machine | Threads checked | Threaded = 1-thread | = gold | Exit |
 |---|---|---|---|---|
 | 1 (165U) | 1, 2, 8, 14 | all 6 configurations | identical | 0 |
+| 2 (10750H) | 1, 2, 6, 8, 12 | all 6 configurations | 4 identical; b1_p10_z180 and b1_p10_z105 differ in 8 bins | 1 |
+
+On machine 2 the 2.5.3 release, which has no threading code, gives the
+same 8 bins, bit for bit the same cube as the threaded build. On the dev
+machine the release matches the gold cubes. So the difference comes from
+the platform, not the threading. The likely cause is glibc: machine 2
+runs Ubuntu 20.04 with glibc 2.31, while the gold cubes and machine 1
+have 2.39. One 30 s interval lands in the neighbouring phi bin, and only
+the `phibins=10` configurations are affected. This isn't yet confirmed
+by running the same build under glibc 2.39. The check's rule "x86-64
+Linux must match gold" therefore needs the same glibc too. Comparing
+against the release on the same machine is the more robust check.
 
 ### 2. Block size (`s_blockSize`, now 2048)
 
@@ -64,10 +76,14 @@ configurations (`pool_sweep.py`). 1.000 is best; differences under about
 |---|---|---|
 | dev (11800H) | flat 1024–4096 (`sweep2`); 2048 vs 4096 within 1% (`sweep3`) | flat 1024–4096; 8192+ 3–9% slower at 8 threads (L2 1.25 MB) |
 | 1 (165U) | 1.030 / **1.006** / 1.043 / 1.027 | 1.086 / 1.061 / **1.036** / 1.052 |
+| 2 (10750H) | **1.004** / 1.027 / 1.021 / 1.031 | 1.028 / 1.033 / 1.030 / **1.025** |
 
 **So far:** 2048 holds. On the 165U it is the best serial size, and the
-threaded preference for 4096 (2.5% better) is inside the noise. The
-256 KB-L2 machines (2, 4) are the real test.
+threaded preference for 4096 (2.5% better) is inside the noise. On the
+10750H (256 KB L2) every size is within about 3% of the best at every
+thread count, including at 12 threads where two hyperthreads share each
+L2. A smaller block doesn't win, so machine 4 (i5-8250U), which was only
+needed if machine 2 suggested a smaller block, can be skipped.
 
 ### 3. Loop schedule
 
@@ -81,10 +97,16 @@ and how many cells beat static.
 | 1 (165U) | 8 | 0.952 (14/16) | 0.939 (16/16) |
 | 1 (165U) | 12 | 0.943 (14/16) | 0.983 (10/16) |
 | 1 (165U) | 14 | 0.956 (13/16) | 0.970 (9/16) |
+| 2 (10750H) | 6 | 0.917 (15/16) | not run |
+| 2 (10750H) | 8 | 0.920 (16/16) | not run |
+| 2 (10750H) | 12 | 0.949 (13/16) | not run |
 
 **So far:** `dynamic,64` is 4–6% faster than static at every thread
-count on the hybrid 165U and not slower on the dev machine, which keeps
-it the front-runner for the compiled-in schedule. `guided` is as good at
+count on the hybrid 165U, 5–8% faster on the 10750H, whose cores are all
+the same type, and not slower on the dev machine. The 10750H gains even at
+6 threads, one per core, so static's loss comes from uneven work between
+blocks, not only from unequal cores. That makes it the clear choice for
+the compiled-in schedule. `guided` is as good at
 8 threads but less consistent above. Neither machine wants a
 different schedule from the other, so a user-facing schedule parameter
 isn't justified yet.
@@ -101,15 +123,24 @@ over `noomp` in brackets.
 | 1 (165U) | b0.5_p0_z180 | 15.5 s | 3.4× (10.8×) | 3.9× (12.4×) | 4.0× (12.7×) |
 | 1 (165U) | b0.5_p10_z180 | 13.7 s | 3.1× (9.7×) | 3.5× (11.1×) | 3.5× (11.2×) |
 
+Machine 2 (10750H), `dynamic,64`, best block; 6 threads is one per core:
+
+| Config | current t1 | 6 threads | 8 threads | 12 threads |
+|---|---|---|---|---|
+| b1_p0_z180 | 50.2 s | 4.1× (4.2×) | 4.5× (4.6×) | 4.9× (5.0×) |
+| b1_p10_z180 | 24.5 s | 4.0× (4.1×) | 4.5× (4.6×) | 5.3× (5.4×) |
+| b0.5_p0_z180 | 26.8 s | 4.1× (4.2×) | 4.6× (4.7×) | 5.3× (5.4×) |
+| b0.5_p10_z180 | 22.8 s | 3.9× (4.0×) | 4.7× (4.7×) | 5.3× (5.3×) |
+
 Same cases on both machines (block 2048, static; dev from `reconf-ab`,
 which was the Stage 2 code of 2026-11-23):
 
-| Config | noomp t1: dev / 165U | current t1: dev / 165U | current t8: dev / 165U |
+| Config | noomp t1: dev / 165U / 10750H | current t1: dev / 165U / 10750H | current t8: dev / 165U / 10750H |
 |---|---|---|---|
-| b1_p0_z180 | 55.3 / 80.1 s | 38.2 / 29.7 s | 8.0 / 10.3 s |
-| b1_p10_z180 | 49.9 / 52.9 s | 18.9 / 15.1 s | 3.2 / 5.5 s |
-| b0.5_p0_z180 | 49.6 / 49.6 s | 19.9 / 15.6 s | 3.7 / 4.9 s |
-| b0.5_p10_z180 | 51.6 / 43.5 s | 17.3 / 13.7 s | 3.3 / 5.0 s |
+| b1_p0_z180 | 55.3 / 80.1 / 51.2 s | 38.2 / 29.7 / 51.9 s | 8.0 / 10.3 / 13.6 s |
+| b1_p10_z180 | 49.9 / 52.9 / 25.1 s | 18.9 / 15.1 / 25.8 s | 3.2 / 5.5 / 5.7 s |
+| b0.5_p0_z180 | 49.6 / 49.6 / 27.4 s | 19.9 / 15.6 / 26.8 s | 3.7 / 4.9 / 6.3 s |
+| b0.5_p10_z180 | 51.6 / 43.5 / 23.1 s | 17.3 / 13.7 / 23.3 s | 3.3 / 5.0 / 5.3 s |
 
 **So far:**
 - One thread: the 165U P-core runs `current` about 20% faster than the
@@ -123,6 +154,25 @@ which was the Stage 2 code of 2026-11-23):
 - Guidance material: on a 15 W hybrid laptop expect about 3.5× over one
   thread and about 11–12× over the pre-threading release, whatever the
   core count suggests.
+- 10750H: 6 threads (one per core) gives about 4×. Hyperthreading (12
+  threads) adds about 25% more, for about 5×; 12 threads is the fastest
+  setting here.
+- **Open: the 10750H gets no single-thread gain from Stage 2.** `current`
+  at 1 thread equals `noomp` and `stage1` in every configuration (within
+  3%). On the other two machines it was 1.4–3.5× faster. The difference
+  is on both sides. `noomp` is about twice as fast here as on the other
+  machines in three of the four configurations, and `current` at 1 thread
+  is 1.3–1.7× slower. The full tool shows the same thing on week 286:
+  b1_p10_z180 `current` t1 takes 48.5 s here (26.8 s on the 165U), while
+  the 2.5.3 release takes 132 s, as on the dev machine. It isn't the
+  conda-forge compiler flags (a plain `-O2 -g` build gave the same trial)
+  or transparent huge pages (`madvise`, the usual default). The leading
+  suspects are the older glibc (2.31) and the Skylake-generation core.
+  A profile of `noomp` and `current` at 1 thread on this machine would
+  show where the time goes. Machines 3 (Ryzen, native Linux) and 5 will
+  show whether it's this machine alone. The threaded results still give
+  about 5× over `noomp`, so the shipped code is never slower than the
+  old code here.
 
 ### 5. Stage 1 at high thread counts
 
@@ -136,6 +186,19 @@ never does.
 | b1_p10_z180 (10,800) | 52.9 s | 24.4 s | 24.7 s (22–59) | 192.0 s |
 | b0.5_p0_z180 (11,755) | 49.6 s | 20.1 s | 27.4 s (24–96) | 228.6 s |
 | b0.5_p10_z180 (2,452) | 43.5 s | 19.7 s | 19.9 s (20–37) | 59.1 s |
+
+On the 10750H, stage1 doesn't collapse at 12 threads (every logical
+CPU), and stays level with `current`:
+
+| Config | noomp t1 | stage1 t6 | stage1 t8 | stage1 t12 |
+|---|---|---|---|---|
+| b1_p0_z180 | 51.2 s | 15.3 s | 13.6 s | 11.3 s |
+| b1_p10_z180 | 25.1 s | 6.7 s | 5.8 s | 5.0 s |
+| b0.5_p0_z180 | 27.4 s | 7.6 s | 6.2 s | 5.3 s |
+| b0.5_p10_z180 | 23.1 s | 6.2 s | 5.4 s | 4.6 s |
+
+So the collapse isn't WSL alone. It needs the 165U's hybrid cores
+(or its 15 W limit).
 
 The cost grows with the number of rows, so it is a per-region cost:
 with every vCPU busy, threads wait at each region's barrier for one that
@@ -151,6 +214,7 @@ parallel region around a large piece of work, not around each row.
 | Machine | Background (Linux side) | Spread max/min, median (worst): t1 / t8 / t12 / t14 |
 |---|---|---|
 | 1 (165U) | median 0.01, max 0.35 cores; Windows idle (everything closed, machine left alone) | 1.08 (1.25) / 1.10 (1.50) / 1.24 (1.60) / 1.18 (1.89) |
+| 2 (10750H) | median 0.01, max 0.66 cores (2 of 396 runs left out); Windows idle (everything closed, OneDrive, SmartByte stopped) | t1 / t6 / t8 / t12: 1.04 (1.11) / 1.04 (1.43) / 1.05 (1.17) / 1.07 (1.17) |
 
 On the 165U the spread above 8 threads is the machine's own behaviour
 (Windows placing vCPUs on P, E and LP-E cores, and the 15 W limit), not
@@ -179,6 +243,23 @@ Details in [notes.txt](CS-D-3003133/notes.txt).
   ([blocksweep.txt](CS-D-3003133/blocksweep.txt),
   [blocksweep-pooled.txt](CS-D-3003133/blocksweep-pooled.txt)).
 
+### 2: Lossend (i7-10750H)
+
+Dell Vostro 7500, 16 GB, Windows 11, WSL 2 (7.6 GB, 12 vCPUs), Ubuntu
+20.04 (glibc 2.31), conda-forge gcc 13.4. Details in
+[notes.txt](Lossend/notes.txt).
+
+- Gold check: `--threads 1 2 6 8 12`, exit 1, 10 minutes: threads all
+  identical, 2 configurations differ from gold because of the platform
+  (see [Exactness](#1-exactness)) ([w286-check.txt](Lossend/w286-check.txt)).
+- Trial: `ab_sweep.py build` 2 min 38 s, one round at 1/60 in 42 s
+  ([trial.txt](Lossend/trial.txt)). A second trial with a plain-flags
+  build ([trial-plain.txt](Lossend/trial-plain.txt)) ruled out the
+  compiler flags.
+- Sweep: `--threads 1 6 8 12 --schedules static dynamic,64`, 396 runs,
+  1 h 30 min ([blocksweep.txt](Lossend/blocksweep.txt),
+  [blocksweep-pooled.txt](Lossend/blocksweep-pooled.txt)).
+
 ## Setup lessons
 
 Things that went wrong or needed a choice on a machine, so the next one
@@ -203,6 +284,23 @@ gets them right first time.
   logical-CPU count if different.
 - **`conda env create -n fermidev -f ...`** uses the `-n` name (conda
   24.11), not the name in the yml.
+- **Older Ubuntu (20.04 and earlier).** The system gcc (9.4) is below
+  the gcc 11 TESTING.md asks for. Install conda-forge's
+  `gxx_linux-64=13 gcc_linux-64=13` into `fermidev`. Its activation sets
+  `CC`/`CXX`, which the Linux toolchain file picks up. It also adds
+  conda-forge's default flags (`-march=nocona -mtune=haswell
+  -ftree-vectorize …`), the same ones the release is built with. On
+  machine 2 they made no difference to the trial. The old glibc (2.31)
+  also moves a few phi bins in the gold check; see
+  [Exactness](#1-exactness).
+- **Old conda.** Conda 23.5 uses the classic solver, which didn't finish
+  solving `fermidev` in 17 minutes. Update base first with
+  `conda install -n base conda=<latest>`. `conda update conda` under
+  the classic solver only updated conda's dependencies. Current conda
+  solves the environment in about 5 minutes.
+- **Low WSL memory.** WSL gets half the host's RAM by default (7.6 GB on
+  a 16 GB machine). That is plenty for every run, but build with
+  `--parallel 6` rather than one job per vCPU.
 - **Times on Linux** were well under TESTING.md's Mac estimates: gold
   check about 4 minutes, trial about 2. Budget the sweep at about 30 s
   per run on a laptop (540 runs for 4 thread counts and 3 schedules),

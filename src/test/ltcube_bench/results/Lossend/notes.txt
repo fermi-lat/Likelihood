@@ -1,0 +1,100 @@
+Machine #2 in the step 10 table of doc/proposals/ltcube-pixel-threading.md:
+Intel Core i7-10750H (Comet Lake-H, 45 W), Dell Vostro 7500, 16 GB RAM.
+Windows 11 Pro 10.0.26100; WSL 2.5.9.0, kernel 6.6.87.2-microsoft-standard-WSL2;
+Ubuntu 20.04.6 LTS. No .wslconfig, so WSL has every logical CPU and 7.6 GB of RAM
+(the default half of the host's).
+
+Real CPU layout (as Windows reports it):
+  6 cores, 12 logical processors (Hyper-Threading), all the same core type
+  256 KB L2 per core (1.5 MB in all); L3 12 MB shared
+
+lscpu.txt in this directory agrees with that (6 cores x 2 threads, 1.5 MiB L2,
+12 MiB L3), and ltcube_common.physical_cores() returns 6, so on this machine
+the default thread lists would be right. Thread counts were still passed
+explicitly with --threads, as the results README asks for under WSL.
+
+Compiler: conda-forge gcc 13.4.0 (gxx_linux-64=13, installed into fermidev),
+not the system compiler. Ubuntu 20.04's gcc is 9.4, below the gcc 11 that
+TESTING.md asks for. Unlike machine 1 (system gcc 13.3, no extra flags), the
+conda-forge compiler's activation adds its default flags to every compile:
+  -march=nocona -mtune=haswell -ftree-vectorize -fPIC -fstack-protector-strong
+  -fno-plt -O2 -ffunction-sections -pipe
+These are the flags the released Fermitools conda packages are built with.
+They don't matter for the A/B comparisons on this machine (every variant gets
+them); they are a small confounder when comparing absolute times with
+machine 1. -march=nocona does not enable FMA, so they should not change any
+floating-point result; the gold check confirms that.
+
+Setup notes:
+  - git core.autocrlf is unset here, so the files were checked out with LF;
+    no line-ending fix was needed.
+  - The clone left every submodule on a detached HEAD (normal for
+    --recurse-submodules). Each was put on its branch at the recorded
+    commit: ltcube-threading for Likelihood, fermitools-fhelp, healpix and
+    map_tools; master/main for the rest. st_facilities and xmlBase are
+    recorded 3 and 2 commits behind origin/master (the C++17 merge of
+    2026-11-16) and were left at the recorded commits.
+  - Base conda was 23.5.0 with the classic solver, which did not finish
+    solving the fermidev environment in 17 minutes. Updated base to conda
+    26.10.0 (default solver rattler); the environment then took about 5
+    minutes. `conda update conda` under the classic solver updated only
+    dependencies; `conda install conda=26.10.0` was needed.
+  - Build: cmake --build --parallel 6 (WSL has 7.6 GB), 12.5 minutes.
+    test_Likelihood: OK (47 tests).
+  - Inputs: FSSC weekly FT2 w286-w291, merged with merge_ft2.py into
+    ft2_w286-w291.fits (102,838 rows, none dropped). The week-286 file's
+    SHA-256 matches the input recorded in the gold cubes' manifests.
+
+Gold check (2026-12-04): gold_check.py --threads 1 2 6 8 12 --skip-large,
+exit 1, 10 min (w286-check.txt).
+  - Threads: every threaded cube is bit-identical to this build's 1-thread
+    cube, in all 6 configurations.
+  - Gold: b1_p0 and b0.5_p0 (z180, z105) identical. b1_p10_z180 and
+    b1_p10_z105 differ: 8 of 21,626,880 COSBINS bins, first pixel 41420,
+    max abs 27.2 s (about one 30 s FT2 row), max rel 0.013, in EXPOSURE and
+    WEIGHTED_EXPOSURE alike. That is one interval's livetime falling in a
+    neighbouring phi bin, not rounding spread over the cube. Only the
+    phibins=10 configurations are affected.
+  - Release check: the public Fermitools 2.5.3 (conda env FT-2.5.3, fermi
+    channel, unchanged code) run here on b1_p10_z180 gives the same 8 bins,
+    and its EXPOSURE COSBINS SHA-256 (e2f4c98e...0674b80) equals the
+    fermidev 1-thread cube's. On the dev machine 2.5.3 matched the gold
+    cubes exactly (gs66-fafnir/release-w286-ft253.json). So the difference
+    comes from this machine's environment, not from the threading code or
+    the conda-forge compiler flags (2.5.3 is built with those flags too).
+  - Leading suspect: glibc. This machine runs Ubuntu 20.04, glibc 2.31,
+    and gtltcube links the system libm (/lib/x86_64-linux-gnu/libm.so.6).
+    The gold cubes (gs66-fafnir) and machine 1 (Ubuntu 24.04), which
+    passed, both have glibc 2.39. A last-bit difference in a libm function
+    on the phi path (atan2 or similar) would move an interval sitting on a
+    phi bin edge. Not yet confirmed: running this build under glibc 2.39
+    (an ubuntu:24.04 container) would settle it.
+
+Trial (2026-12-04): ab_sweep.py build (2 min 38 s), then run --tag trial
+--config b1_p10_z180 --rounds 1 --fraction 60 --threads 1 6 12 (42 s);
+all 16 cases ran (trial.txt). Unlike machine 1, current at 1 thread is no
+faster than noomp (2.50 s noomp; 2.52-2.60 s current; machine 1: 5.47 s
+noomp, 1.43-1.62 s current). Full tool on week 286 agrees: current t1
+b1_p10_z180 48.5 s here against 26.8 s (165U) and 31.6 s (dev), while the
+2.5.3 release takes 132 s here and 132.8 s on the dev machine.
+
+Compiler-flag check: a second build tree, RelWithDebInfo-plain, configured
+with CFLAGS/CXXFLAGS = "-fPIC -isystem $CONDA_PREFIX/include" and CPPFLAGS
+unset (so Exposure.cxx gets -O2 -g -DNDEBUG -fopenmp, as on machine 1),
+variants in ~/ltcube_ab_plain, same trial (trial-plain.txt): noomp 2.50 s,
+current t1 2.26-2.63 s, t6 0.63-0.68 s, t12 0.49-0.53 s. Same picture, so
+the conda-forge flags are not the cause; the sweep uses the original
+build (~/ltcube_ab, conda-forge flags).
+
+Sweep (2026-12-04 12:15-13:45): ab_sweep.py run --tag blocksweep
+--scfile ft2_w286-w291.fits --threads 1 6 8 12 --schedules static
+dynamic,64; 396 runs, all exit 0, 2 left out for background load (max
+0.66 cores). Windows idle: everything closed but the terminal, OneDrive
+and SmartByte stopped, machine on power and left alone.
+  - Block size flat: every size within about 3% of the best at every
+    thread count (blocksweep-pooled.txt).
+  - dynamic,64 beats static by 8% at 6 and 8 threads, 5% at 12.
+  - 6 threads about 4x current t1, 12 threads about 5x.
+  - stage1 doesn't collapse at 12 threads.
+  - current t1 = noomp t1 = stage1 t1 in every configuration (open; see
+    the results README, Findings 4).
