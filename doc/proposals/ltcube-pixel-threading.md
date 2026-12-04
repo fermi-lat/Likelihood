@@ -1299,7 +1299,11 @@ that caused it.
        last, after every package commit, and then everything is pushed.
 10. **Run on other machines**, in this order (see
     [Still open](#still-open) for the machines' cache layouts). Stop
-    after the first three unless they disagree.
+    after the first three unless they disagree. **The results and the
+    findings so far are recorded in
+    [`src/test/ltcube_bench/results/README.md`](../../src/test/ltcube_bench/results/README.md)**,
+    updated after every machine; read its setup lessons before starting
+    on a machine.
 
     | # | Machine | Question it answers |
     |---|---|---|
@@ -1344,7 +1348,23 @@ that caused it.
        machines (165U, 14900KF). After a crash, rerun the same command
        with `--resume`.
     7. `ab_sweep.py report results/<host>/blocksweep.json`; check the
-       background-load line. Commit `results/<host>/` when asked.
+       background-load line. Then `pool_sweep.py results/<host>/blocksweep.json
+       > results/<host>/blocksweep-pooled.txt`, and add the machine to
+       `results/README.md`. Commit `results/` when asked.
+
+    Under WSL, pass `--threads` explicitly to `gold_check.py` and
+    `ab_sweep.py run`: WSL reports the vCPUs as SMT pairs, so the
+    default thread lists are wrong (see the results README).
+
+    - **Done 2026-12-03: machine 1 (165U, host `CS-D-3003133`).** Gold
+      check at 1, 2, 8 and 14 threads: all identical, also to the gold
+      cubes. Sweep at 1, 8, 12 and 14 threads with three schedules
+      (540 runs, 3 h 34 min). Block 2048 holds (best serial, within
+      noise threaded); `dynamic,64` is 4–6% faster than static at every
+      thread count; 12 threads is about 3.5× one thread and 14 adds
+      nothing. Stage 1 collapses above 8 threads (b1_p0 at 14 threads:
+      1,635 s against 80 s serial), the blocked loop doesn't. Details in
+      the results README.
 11. **Decide from the other machines: defaults, and tuning guidance.**
     - **Defaults.** Pick values that are good on every machine tested,
       not the best on one: the block size (the smallest within about 2%
