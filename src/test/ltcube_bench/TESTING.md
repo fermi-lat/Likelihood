@@ -53,6 +53,11 @@ else about the machine or you is recorded.
 
 All the work below happens in `~/ltcube_work`.
 
+First check `git config --get core.autocrlf`. If it prints `true` (common
+under WSL when Git is also used on Windows), add `-c core.autocrlf=false`
+after `git` in the clone command below, or the scripts are checked out
+with Windows line endings and `recipe/activate.sh` fails.
+
 ```
 mkdir -p ~/ltcube_work && cd ~/ltcube_work
 git clone -b ltcube-threading --recurse-submodules -j8 \
@@ -178,7 +183,7 @@ Record the machine's description:
 ```
 cd ~/ltcube_work/ScienceTools/src/Likelihood/src/test/ltcube_bench
 mkdir -p results/$(hostname -s)
-(sw_vers; sysctl hw machdep.cpu) > results/$(hostname -s)/machine.txt 2>&1
+(sw_vers; sysctl hw machdep.cpu) > results/$(hostname -s)/lscpu.txt 2>&1
 ```
 
 ## 8. Gold check: is the threaded output exact? (about 15 minutes)
@@ -302,9 +307,19 @@ The same steps work on Linux (and WSL) with these differences:
 - Step 3: use `environments/fermitools-develop-linux.yml`.
 - Step 4: use `-DCMAKE_TOOLCHAIN_FILE=cmake/linux-toolchain.cmake`, and
   `CMAKE_CXX_COMPILER` is `/usr/bin/c++`.
-- Step 7: record the machine with `lscpu > results/$(hostname -s)/machine.txt`.
+- Step 7: record the machine with `lscpu > results/$(hostname -s)/lscpu.txt`.
   Under WSL, also quit Windows programs: the scripts can't see their CPU
   use. The scripts keep Windows from going into standby while they run.
 - Step 10: add `--schedules static dynamic,64 guided` only on CPUs with
   performance and efficiency cores (Intel 12th generation and later, Core
   Ultra); otherwise leave it out.
+- Under WSL, `lscpu` shows the virtual CPUs as pairs of SMT threads
+  ("7 cores, 2 threads per core" on a 12-core, 14-thread Core Ultra 7
+  165U), so the scripts' default thread counts are wrong. Get the real
+  counts from Windows
+  (`powershell.exe "Get-CimInstance Win32_Processor | fl NumberOfCores,NumberOfLogicalProcessors"`),
+  write them in `results/<host>/notes.txt`, and pass `--threads`
+  to `gold_check.py` (step 8) and `ab_sweep.py run` (steps 9 and 10):
+  1, 8, the number of cores, and the number of logical processors.
+- The results of every machine are summarized in
+  [`results/README.md`](results/README.md).

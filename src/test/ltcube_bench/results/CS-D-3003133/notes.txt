@@ -1,0 +1,41 @@
+Machine #1 in the step 10 table of doc/proposals/ltcube-pixel-threading.md:
+Intel Core Ultra 7 165U (hybrid, 15 W), Dell Latitude 7450, 32 GB RAM.
+Windows 11 Enterprise 10.0.26200; WSL 3.0.5.0, kernel 6.18.58.1-microsoft-standard-WSL2;
+Ubuntu 24.04.4 LTS; gcc 13.3. No .wslconfig, so WSL has every logical CPU and 15 GB of RAM.
+
+Real CPU layout (as Windows reports it):
+  12 cores, 14 logical processors
+    2 P-cores (Redwood Cove), 2 threads each, 2 MB L2 each
+    8 E-cores (Crestmont) in two 4-core clusters, 2 MB L2 per cluster
+    2 LP E-cores (low-power island, SoC tile), 2 MB L2 shared
+  L2 10 MB in all; L3 12 MB shared (the LP E-cores are outside it)
+
+lscpu.txt in this directory is WRONG about the layout: Hyper-V shows WSL
+14 vCPUs as "7 cores x 2 threads per core", with 7 x 2 MB = 14 MB of L2.
+Consequences:
+  - ltcube_common.physical_cores() returns 7, so the default thread lists
+    of ab_sweep.py and gold_check.py would use 7, which matches nothing on
+    the chip. Thread counts were passed explicitly with --threads.
+  - WSL vCPUs are not pinned to physical cores. The Windows scheduler decides
+    which P-, E- or LP E-core runs each thread, as it would for a native
+    Windows program.
+  - ab_sweep.py's background load reading covers the Linux VM only; Windows
+    programs were closed for the timed runs.
+
+Setup notes:
+  - ~/.gitconfig has core.autocrlf=true, which checked out the files with
+    CRLF line endings (recipe/activate.sh failed to run, and gtltcube.par and
+    gtexpcube2.par were installed with CRs). Fixed before any test: every
+    repo in this checkout has core.autocrlf=false and was checked out again
+    with LF, rebuilt and reinstalled. test_Likelihood: OK (47 tests).
+
+Runs (2026-12-03):
+  - gold_check.py --threads 1 2 8 14: exit 0, every cube identical (14:17-14:21).
+  - ab_sweep.py build + trial (1/60, 1 round, threads 1 8 14): 14:26-14:28.
+  - ab_sweep.py run --tag blocksweep --threads 1 8 12 14
+    --schedules static dynamic,64 guided: 540 runs, 14:58-18:32.
+  Windows was idle for all of them: every program closed, machine left
+  alone, on power. So the run-to-run spread above 8 threads is the
+  machine's own behaviour, not other load.
+
+Findings and their comparison with the other machines: ../README.md.

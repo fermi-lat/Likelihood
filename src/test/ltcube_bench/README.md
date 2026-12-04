@@ -28,6 +28,7 @@ FSSC weekly files. Don't use `ft2_10years_reduced.fits`: it has no
 | `compare_runs.py` | Compares a results JSON with a baseline one, configuration by configuration: peak RSS (flagged if it grows by more than 1 MB), wall time (flagged if a serial run is slower than the baseline by more than the baseline's spread; threaded runs show their speed-up) and output digests. Exit status 0 if nothing is flagged, 1 otherwise. Run it at every step. |
 | `ab_sweep.py` | Interleaved A/B timing of several builds on one machine: `build` saves `bench_ltcube` and `libLikelihood.so` for the working tree, Stage 1 and Stage 1 without OpenMP; `run` times every (build, threads, block size) case in shuffled rounds; `report` summarizes. Use it to judge differences of a few percent, and for the block-size sweep on other machines. See [Comparing builds](#comparing-builds-ab_sweeppy). |
 | `gold_check.py` | One-command exactness check: runs `gtltcube` on one FT2 file at several thread counts, requires every threaded cube to be bit-identical to the 1-thread cube, and compares the 1-thread cubes with the gold standard (`--gold`): identical required on x86-64 Linux, reported elsewhere. Exit status 0 pass, 1 fail, 2 error, 3 threads OK but differs from gold on another CPU. |
+| `pool_sweep.py` | Pools an `ab_sweep.py` results JSON across configurations: block size and schedule relative to the best, thread scaling, run-to-run spread. Its output is what [`results/README.md`](results/README.md) compares between machines. |
 | `TESTING.md` | Step-by-step instructions for a tester on another machine (macOS on Apple silicon, or Linux): build, gold check, trial run, block-size and schedule sweep, what to send back. |
 | `merge_ft2.py` | Rebuilds the default input from FSSC weekly FT2 files. It copies the `SC_DATA` rows byte for byte, as `ftmerge` does, and writes a manifest with each input's SHA-256. |
 | `ltcube_common.py` | Shared helpers. |
@@ -53,6 +54,8 @@ this off. The results JSON records whether the request was held
 
 - **Timing logs:** `results/<host>/`, which is committed. Each machine
   gets its own directory.
+- **Findings across machines:** [`results/README.md`](results/README.md),
+  updated after every machine. Work order step 11 decides from it.
 - **Gold-standard cubes and manifests:** the `outref` directory above.
   List each one in
   [`../likelihood_test_suite/outref-additions.md`](../likelihood_test_suite/outref-additions.md).
