@@ -35,6 +35,7 @@
 #include "st_facilities/Util.h"
 
 #include "tip/IFileSvc.h"
+#include "tip/Image.h"
 #include "tip/Table.h"
 
 #include "evtbin/HealpixMap.h"
@@ -72,6 +73,7 @@
 #include "Likelihood/MeanPsf.h"
 #include "Likelihood/Observation.h"
 #include "Likelihood/PointSource.h"
+#include "Likelihood/RadialDisk.h"
 #include "Likelihood/ScaleFactor.h"
 #include "Likelihood/SourceModelBuilder.h"
 #include "Likelihood/ResponseFunctions.h"
@@ -131,6 +133,7 @@ class LikelihoodTests : public CppUnit::TestFixture {
    CPPUNIT_TEST(test_SourceDerivs);
    CPPUNIT_TEST(test_PointSource);
    CPPUNIT_TEST(test_DiffuseSource);
+   CPPUNIT_TEST(test_RadialDiskExposure);
    CPPUNIT_TEST(test_CountsMap);
    CPPUNIT_TEST(test_CountsMapHealpix_allsky);
    CPPUNIT_TEST(test_CountsMapHealpix_region);
@@ -184,6 +187,7 @@ public:
    void test_SourceDerivs();
    void test_PointSource();
    void test_DiffuseSource();
+   void test_RadialDiskExposure();
    void test_CountsMap();
    void test_CountsMapHealpix_allsky();
    void test_CountsMapHealpix_region();
@@ -1089,6 +1093,66 @@ void LikelihoodTests::test_PointSource() {
       std::cout << debug_output.str() << std::endl;
    }
    CPPUNIT_ASSERT(chi2 < 20.);
+}
+
+void LikelihoodTests::test_RadialDiskExposure() {
+// A RadialDisk is normalized to 1/(pi r^2) on the sphere, so on a
+// constant exposure X its exposure is X*4*sin^2(r/2)/r^2.
+   double constant(1e8);
+   std::string constantMapFile("radial_disk_constant_expMap.fits");
+   {
+      std::ifstream source(m_expMapFile.c_str(), std::ios::binary);
+      std::ofstream copy(constantMapFile.c_str(), std::ios::binary);
+      copy << source.rdbuf();
+   }
+   {
+      std::unique_ptr<tip::TypedImage<float> >
+         image(tip::IFileSvc::instance().editImageFlt(constantMapFile, ""));
+      std::vector<float> pixels;
+      image->get(pixels);
+      std::fill(pixels.begin(), pixels.end(), constant);
+      image->set(pixels);
+   }
+   ExposureMap constantMap;
+   constantMap.readExposureFile(constantMapFile);
+   std::vector<double> planeEnergies;
+   constantMap.getEnergies(planeEnergies);
+   std::vector<double> energies;
+   energies.push_back(planeEnergies.at(2));
+   energies.push_back(planeEnergies.at(10));
+
+// The map has 0.5 deg pixels; its reference point (86.4, 28.9) lies
+// halfway between four pixel centers. Test a disk that covers no pixel
+// center, one centered on a pixel center, and a large disk off the grid,
+// whose edge and spherical area matter at the tolerance used here.
+   std::vector<double> ra, dec;
+   constantMap.getRA(ra);
+   constantMap.getDec(dec);
+   double disks[][3] = {{86.4, 28.9, 0.1},
+                        {ra.at(7270), dec.at(7270), 0.1},
+                        {87.03, 29.41, 5.}};
+   for (size_t i = 0; i < 3; i++) {
+      RadialDisk disk(disks[i][0], disks[i][1], disks[i][2]);
+      std::vector<double> exposure;
+      constantMap.integrateSpatialDist(energies, &disk, exposure);
+      double r(disks[i][2]*M_PI/180.);
+      double expected(constant*4.*std::pow(std::sin(r/2.)/r, 2));
+      for (size_t k = 0; k < energies.size(); k++) {
+         ASSERT_EQUALS(exposure.at(k), expected);
+      }
+   }
+   std::remove(constantMapFile.c_str());
+
+// On the real map, a small disk gets the interpolated local exposure.
+   ExposureMap expMap;
+   expMap.readExposureFile(m_expMapFile);
+   astro::SkyDir center(86.4, 28.9);
+   RadialDisk disk(center.ra(), center.dec(), 0.1);
+   std::vector<double> exposure;
+   expMap.integrateSpatialDist(energies, &disk, exposure);
+   for (size_t k = 0; k < energies.size(); k++) {
+      ASSERT_EQUALS(exposure.at(k), expMap(center, energies[k]));
+   }
 }
 
 void LikelihoodTests::test_DiffuseSource() {

@@ -7,6 +7,7 @@
  * $Header: /nfs/slac/g/glast/ground/cvs/users/echarles/healpix_changes/Likelihood/src/ExposureMap.cxx,v 1.3 2015/03/03 06:00:00 echarles Exp $
  */
 
+#include <cmath>
 #include <cstdio>
 
 #include <algorithm>
@@ -31,9 +32,60 @@
 #include "Likelihood/ExposureMap.h"
 #include "Likelihood/Observation.h"
 #include "Likelihood/PointSource.h"
+#include "Likelihood/RadialDisk.h"
 #include "Likelihood/SkyDirArg.h"
 #include "Likelihood/ProjMap.h"
 #include "Likelihood/WcsMapLibrary.h"
+
+namespace {
+
+/// Integrate a RadialDisk over each exposure map plane on rings and
+/// sectors about the disk center, using the interpolated map values.
+/// Unlike a sum over pixel centers, this does not depend on where the
+/// disk edge falls relative to the pixel grid, so a disk smaller than
+/// a pixel neither vanishes nor receives a whole pixel's solid angle.
+std::vector<double> diskPlaneIntegrals(const Likelihood::ExposureMap & expMap,
+                                       const Likelihood::RadialDisk & disk,
+                                       size_t nplanes, double pixelSize) {
+   const astro::SkyDir & center(disk.dir());
+   double radius(disk.mapRadius()*M_PI/180.);
+   // Sample at half the pixel size, but use at most about 200 rings.
+   double step(std::max(pixelSize/2., disk.mapRadius()/200.)*M_PI/180.);
+   int nrings(std::max(8, static_cast<int>(std::ceil(radius/step))));
+   double dtheta(radius/nrings);
+
+   CLHEP::Hep3Vector zhat(center.dir().unit());
+   CLHEP::Hep3Vector xhat(zhat.orthogonal().unit());
+   CLHEP::Hep3Vector yhat(zhat.cross(xhat));
+
+   // The disk value is constant inside the disk.
+   double density(disk.value(center));
+
+   std::vector<double> integrals(nplanes, 0);
+   for (int i = 0; i < nrings; i++) {
+      double theta0(i*dtheta);
+      double theta1((i + 1)*dtheta);
+      double theta((theta0 + theta1)/2.);
+      int nsectors(std::max(16, static_cast<int>(
+                               std::ceil(2.*M_PI*std::sin(theta)/step))));
+      // Exact solid angle of the ring, shared equally by its sectors.
+      double weight(2.*M_PI*(std::cos(theta0) - std::cos(theta1))/nsectors);
+      for (int j = 0; j < nsectors; j++) {
+         double phi(2.*M_PI*(j + 0.5)/nsectors);
+         astro::SkyDir dir(std::cos(theta)*zhat + std::sin(theta)*
+                           (std::cos(phi)*xhat + std::sin(phi)*yhat));
+         for (size_t k = 0; k < nplanes; k++) {
+            integrals[k] += weight*expMap(dir, static_cast<int>(k));
+         }
+      }
+   }
+   for (size_t k = 0; k < nplanes; k++) {
+      integrals[k] *= density;
+   }
+   return integrals;
+}
+
+} // anonymous namespace
 
 namespace Likelihood {
 
@@ -86,6 +138,12 @@ void ExposureMap::integrateSpatialDist(const std::vector<double> & energies,
                                        std::vector<double> & exposure) const {
    exposure.clear();
    exposure.reserve(energies.size());
+   const RadialDisk * disk(dynamic_cast<const RadialDisk *>(spatialDist));
+   std::vector<double> diskIntegrals;
+   if (disk != 0 && disk->mapRadius() > 0) {
+      diskIntegrals = diskPlaneIntegrals(*this, *disk, m_energies.size(),
+                                         m_projmap->pixelSize());
+   }
    for (unsigned int k = 0; k < energies.size(); k++) {
       double srcExposure = 0;
 // Find the index kk (of the energy array that describes the exposure
@@ -101,6 +159,12 @@ void ExposureMap::integrateSpatialDist(const std::vector<double> & energies,
                                   energies[k]);
       }
       int kk = iterE - m_energies.begin();
+      if (!diskIntegrals.empty()) {
+         double frac = log(energies[k]/(*(iterE-1)))/log(*iterE/(*(iterE-1)));
+         exposure.push_back(frac*(diskIntegrals[kk] - diskIntegrals[kk-1])
+                            + diskIntegrals[kk-1]);
+         continue;
+      }
       for (unsigned int j = 0; j < m_ra.size(); j++) {
          double expsr = log(energies[k]/(*(iterE-1)))/log(*iterE/(*(iterE-1)));
          expsr = expsr*(m_exposure[kk][j] - m_exposure[kk-1][j])
