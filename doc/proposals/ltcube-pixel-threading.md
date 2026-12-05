@@ -1371,12 +1371,17 @@ that caused it.
       gold cubes in 8 phi bins, and the unthreaded 2.5.3 release gives
       the same cube on this machine, so the cause is the platform
       (glibc 2.31 suspected), not the threading. Sweep at 1, 6, 8 and 12
-      threads with `static` and `dynamic,64` (396 runs, 1 h 30 min).
-      Block 2048 holds with a 256 KB L2 (every size within about 3%), so
-      machine 4 is skipped. `dynamic,64` is 5–8% faster than static
-      here too. 12 threads is about 5× one thread. Stage 1 doesn't
-      collapse at 12 threads. Open: `current` at 1 thread is no faster
-      than `noomp` on this machine. Details in the results README.
+      threads with `static` and `dynamic,64` (396 runs, 1 h 59 min).
+      Block 2048 holds with a 256 KB L2 (every size within about 2% at
+      1 thread, 4% threaded), so machine 4 is skipped. `dynamic,64` is
+      4–10% faster than static here too. `current` at 1 thread is
+      1.6–2.8× faster than `noomp`; 12 threads is about 5× one thread.
+      Stage 1 levels off above 8 threads, about 3× slower than the
+      blocked loop, without the 165U's collapse. The first sweep here
+      timed the installed library for every variant (conda-forge's
+      RPATH beats `LD_LIBRARY_PATH`); `ab_sweep.py` now preloads each
+      variant's library and checks it, and the sweep was rerun. Details
+      in the results README.
 11. **Decide from the other machines: defaults, and tuning guidance.**
     - **Defaults.** Pick values that are good on every machine tested,
       not the best on one: the block size (the smallest within about 2%

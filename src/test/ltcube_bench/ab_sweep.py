@@ -155,7 +155,7 @@ def build_dir(args):
 def supports_blocksize(exe, libdir):
     """True if this bench_ltcube takes blocksize= (Stage 2 and later)."""
     p = subprocess.run([str(exe)], capture_output=True, text=True,
-                       env=dict(os.environ, **{lc.LIBRARY_PATH_VAR: str(libdir)}))
+                       env=lc.variant_env(libdir))
     return "blocksize" in (p.stdout + p.stderr)
 
 
@@ -311,6 +311,12 @@ def cmd_run(args):
         exe = workdir / v / "bench_ltcube"
         if not exe.exists():
             raise SystemExit(f"{exe} missing; run `ab_sweep.py build` first")
+        # Every variant must run its own libLikelihood, not the installed one.
+        want = (workdir / v / lc.LIB_LIKELIHOOD).resolve()
+        got = lc.loaded_library(exe, lc.variant_env(workdir / v))
+        if not lc.IS_MACOS and got != want:
+            raise SystemExit(f"{v}: bench_ltcube would load {got}, not {want}; "
+                             f"the variants would all time the same library")
         variants[v] = (supports_blocksize(exe, workdir / v), reads_schedule(workdir / v))
     cases = []
     for v, (blocks_ok, sched_ok) in variants.items():
@@ -355,8 +361,8 @@ def cmd_run(args):
                                            tmin, tmax, cfg, None if v == "noomp" else t)
                     if b is not None:
                         cmd.append(f"blocksize={b}")
-                    env = dict(os.environ, MAP_TOOLS_EXPOSURE_SCHEDULE=sch,
-                               **{lc.LIBRARY_PATH_VAR: str(workdir / v)})
+                    env = lc.variant_env(workdir / v)
+                    env["MAP_TOOLS_EXPOSURE_SCHEDULE"] = sch
                     errfile = outdir / "stderr.txt"
                     busy0 = busy_cpu_seconds()
                     t0 = time.time()

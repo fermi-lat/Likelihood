@@ -37,6 +37,43 @@ LIB_LIKELIHOOD = "libLikelihood.dylib" if IS_MACOS else "libLikelihood.so"
 LIBRARY_PATH_VAR = "DYLD_LIBRARY_PATH" if IS_MACOS else "LD_LIBRARY_PATH"
 
 
+def variant_env(libdir, base=None):
+    """Environment that makes bench_ltcube load libdir's libLikelihood.
+
+    The library path variable alone isn't enough on Linux: a binary linked
+    with an old-style DT_RPATH (conda-forge's LDFLAGS pass
+    --disable-new-dtags, and the build tree's rpath starts with
+    $CONDA_PREFIX/lib) searches its RPATH before LD_LIBRARY_PATH, so it
+    would load the installed libLikelihood whatever the variant. LD_PRELOAD
+    comes before RPATH. Check the result with loaded_library().
+    """
+    env = dict(os.environ if base is None else base)
+    env[LIBRARY_PATH_VAR] = str(libdir)
+    if not IS_MACOS:
+        lib = str(Path(libdir) / LIB_LIKELIHOOD)
+        env["LD_PRELOAD"] = " ".join(p for p in (lib, env.get("LD_PRELOAD", "")) if p)
+    return env
+
+
+def loaded_library(exe, env):
+    """The libLikelihood file exe really loads under env (resolved path);
+    None where it can't be told (macOS).
+
+    Runs exe with no arguments (it prints its usage) under LD_DEBUG=libs and
+    reads which file the dynamic loader initialized. Not ldd: with
+    LD_PRELOAD set, ldd runs the preloaded library's static initializers,
+    which abort outside a normal run. Needs CALDB set, as any run does.
+    """
+    if IS_MACOS:
+        return None
+    p = subprocess.run([str(exe)], env=dict(env, LD_DEBUG="libs"),
+                       capture_output=True, text=True)
+    for line in p.stderr.splitlines():
+        if "calling init:" in line and line.rstrip().endswith(LIB_LIKELIHOOD):
+            return Path(line.split("calling init:", 1)[1].strip()).resolve()
+    return None
+
+
 def maxrss_mb(ru_maxrss):
     """ru_maxrss in MB: Linux reports KiB, macOS reports bytes."""
     return ru_maxrss / (1024.0 * 1024.0) if IS_MACOS else ru_maxrss / 1024.0
