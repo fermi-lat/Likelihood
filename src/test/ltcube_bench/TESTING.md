@@ -17,7 +17,9 @@ machines. Your run answers two questions for a different kind of CPU:
 2. **Which settings are fastest here?** The block size, and how the work
    is split between performance and efficiency cores (the "schedule").
 
-You will send back one `.tar.gz` file of results (step 12).
+You will commit your results (small text and JSON files) to the
+repository and push them (step 12). Anything large, such as build logs,
+is emailed instead.
 
 **Time:** about an hour of your attention, plus 3–4 hours of unattended
 running. **Disk:** about 15 GB free. **Network:** for the downloads only.
@@ -69,7 +71,7 @@ git submodule status src/Likelihood src/map_tools src/healpix
 The clone takes a few minutes. The last command prints three lines; none
 of them should start with `-` or `+`. The sub-repositories are checked
 out at fixed commits ("detached HEAD"), which is expected: don't switch
-branches in them.
+branches in them until step 12.
 
 ## 3. Create the conda environment
 
@@ -206,7 +208,7 @@ and prints a table. What the exit status means:
 |---|---|---|
 | 0 | Every cube identical, also to the reference cubes. | Go on. |
 | 3 | Threaded cubes identical to the one-thread cubes, but they differ slightly from the reference cubes made on an Intel Linux machine. On Apple silicon this can happen for reasons unrelated to threading (different compiler and floating-point rounding). | Go on. The table shows how large the differences are. |
-| 1 | A threaded cube differs from the one-thread cube. | **Stop**, and send `results/<host>/` (step 12). |
+| 1 | A threaded cube differs from the one-thread cube. | **Stop**, and commit and push `results/<host>/` (step 12). |
 | 2 | Something failed to run. | See the messages; [Troubleshooting](#troubleshooting). |
 
 ## 9. Short trial run (about 10 minutes)
@@ -229,8 +231,8 @@ python ab_sweep.py report results/$(hostname -s)/trial.json
   `current` lines should be several times faster than `noomp`.
 - Check one line in particular: `current t1` (one thread) should be at
   least about twice as fast as `noomp` (2.5–3.5× on the machines tested
-  so far). If they are within about 20% of each other, **stop** and send
-  the results (step 12): the three versions are probably all running the
+  so far). If they are within about 20% of each other, **stop** and commit
+  and push the results (step 12): the three versions are probably all running the
   same library, and the long run would measure nothing.
 - If `run` prints `warning: ... couldn't tell which libLikelihood.dylib
   bench_ltcube loads`, carry on, but do the check above, and mention the
@@ -263,16 +265,41 @@ you send the results.
 
 ## 12. Send the results back
 
+The results go into the `ltcube-threading` branch of the Likelihood
+repository, next to the other machines' results. `src/Likelihood` already
+holds that branch's code, but the clone checked it out as a bare commit
+("detached HEAD", step 2), and Git can only push from a named branch. The
+`git switch` below attaches the checkout to `ltcube-threading` without
+changing any files, and `git pull` picks up anything pushed since you
+cloned. Your new `results/<host>` directory isn't tracked yet and comes
+along unchanged.
+
 ```
-cd ~/ltcube_work/ScienceTools/src/Likelihood/src/test/ltcube_bench
-tar -czf ~/ltcube_results_$(hostname -s).tar.gz results/$(hostname -s) \
-    -C ~/ltcube_work/ScienceTools configure.log build.log 2>/dev/null
-ls -la ~/ltcube_results_$(hostname -s).tar.gz
+cd ~/ltcube_work/ScienceTools/src/Likelihood
+git switch ltcube-threading
+git pull --ff-only
+git status --short
 ```
 
-Send that file to the person who asked you to run this, with a line
-saying which Mac it is (for example "MacBook Pro, M4 Pro, 14 cores") and
-anything unusual you noticed.
+`git status` should list only `src/test/ltcube_bench/results/<host>/`.
+If it lists other files, stop and ask before committing. Then:
+
+```
+git add src/test/ltcube_bench/results/$(hostname -s)
+git commit -m "ltcube harness: $(hostname -s) results (ltcube threading step 10, Mac)"
+git push
+```
+
+If the push is rejected because someone else pushed in the meantime, run
+`git pull --rebase` and push again. The clone used HTTPS, so GitHub asks
+for a personal access token, not your password. If you push over SSH
+instead, first run
+`git remote set-url origin git@github.com:fermi-lat/Likelihood.git`.
+
+Then email the person who asked you to run this. Say which Mac it is (for
+example "MacBook Pro, M4 Pro, 14 cores") and mention anything unusual you
+noticed. If something failed, also attach `configure.log` and `build.log`
+from `~/ltcube_work/ScienceTools`. Don't commit those logs.
 
 ## Troubleshooting
 
