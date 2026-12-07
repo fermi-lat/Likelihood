@@ -273,6 +273,14 @@ gets them right first time.
   clone with `git -c core.autocrlf=false clone ...` and set
   `git config core.autocrlf false` in the umbrella and every submodule
   (`git submodule foreach --recursive`).
+- **glibc version.** Before the gold check, record `ldd --version |
+  head -1` in `notes.txt`. The gold cubes and machine 1 have glibc 2.39.
+  Machine 2 (Ubuntu 20.04, glibc 2.31) moved 8 phi bins in the two
+  `b1_p10` configurations, so `gold_check.py` exited 1 although every
+  threaded cube matched the 1-thread cube. With a glibc other than 2.39,
+  expect this, and settle it by running the 2.5.3 release on the
+  differing configurations (the proposal's step 10, item 5); see
+  [Exactness](#1-exactness).
 - **Thread counts under WSL.** Hyper-V shows WSL vCPUs as SMT pairs
   ("7 cores × 2 threads" on the 165U), so `physical_cores()` and the
   default thread lists of `gold_check.py` and `ab_sweep.py` are wrong.
@@ -289,9 +297,8 @@ gets them right first time.
   `CC`/`CXX`, which the Linux toolchain file picks up. It also adds
   conda-forge's default flags (`-march=nocona -mtune=haswell
   -ftree-vectorize …`), the same ones the release is built with. On
-  machine 2 they made no difference to the trial. The old glibc (2.31)
-  also moves a few phi bins in the gold check; see
-  [Exactness](#1-exactness).
+  machine 2 they made no difference to the trial. Older Ubuntu also
+  means an older glibc; see the glibc entry above.
 - **Conda-forge compilers and RPATH.** Conda-forge's `LDFLAGS` include
   `-Wl,--disable-new-dtags`, so `bench_ltcube` gets a DT_RPATH to
   `$CONDA_PREFIX/lib`, which the loader searches before

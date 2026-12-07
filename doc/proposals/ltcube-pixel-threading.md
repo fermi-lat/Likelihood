@@ -1326,7 +1326,10 @@ that caused it.
        found in another environment. The environment needs
        `swig>=4.1` (see `recipe/meta.yaml`).
     2. Record the CPU: `lscpu > results/<host>/lscpu.txt` in
-       `src/test/ltcube_bench`.
+       `src/test/ltcube_bench`. On Linux, also record the glibc version
+       (`ldd --version | head -1`) in `results/<host>/notes.txt`. The
+       gold cubes were made with glibc 2.39; with another version a few
+       phi bins can move (see step 5).
     3. Get the inputs. For `ab_sweep.py` at its default `--fraction 6`,
        the FSSC weekly FT2 files w286–w291 merged with `merge_ft2.py`
        are enough; pass the result with `--scfile`. For the gold check,
@@ -1340,7 +1343,15 @@ that caused it.
        `run_ltcube_matrix.py --no-timing --nthreads 1 2 4 <cores>
        --scfile <w286 FT2> --tag w286 --outdir <dir>`, then
        `compare_ltcubes.py` against each gold cube. All must be
-       identical. A difference is a hard stop: report it.
+       identical. A difference is a hard stop: report it. One
+       exception: if the threaded cubes all match the 1-thread cube,
+       only the gold comparison fails, and glibc isn't 2.39, run the
+       unthreaded 2.5.3 release (`FT-2.5.3` environment) on each
+       configuration that differs. Use the `command` in that
+       configuration's `_t1.manifest.json` without `nthreads=1`, with a
+       new `outfile`. If `compare_ltcubes.py` finds the release cube
+       identical to this build's 1-thread cube, the platform causes the
+       difference: note it and carry on (machine 2, glibc 2.31).
     6. Sweep, about 1.5 hours (longer with several schedules):
        `ab_sweep.py build`, then
        `ab_sweep.py run --tag blocksweep --scfile <merged FT2>`,

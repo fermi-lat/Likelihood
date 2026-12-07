@@ -307,7 +307,16 @@ The same steps work on Linux (and WSL) with these differences:
 - Step 3: use `environments/fermitools-develop-linux.yml`.
 - Step 4: use `-DCMAKE_TOOLCHAIN_FILE=cmake/linux-toolchain.cmake`, and
   `CMAKE_CXX_COMPILER` is `/usr/bin/c++`.
-- Step 7: record the machine with `lscpu > results/$(hostname -s)/lscpu.txt`.
+- Step 7: record the machine with `lscpu > results/$(hostname -s)/lscpu.txt`,
+  and the glibc version with `ldd --version | head -1` (put it in
+  `results/<host>/notes.txt`).
+- Step 8: on x86-64 Linux the cubes must also match the reference
+  cubes, so a difference there gives status 1, not 3. The reference
+  cubes were made with glibc 2.39. With another version (Ubuntu 20.04
+  has 2.31), a few bins in the `phibins=10` configurations can differ
+  even though every threaded cube matches the one-thread cube. If that
+  is the only difference, it isn't a threading fault. Say so when you
+  send the results, and include the glibc version.
   Under WSL, also quit Windows programs: the scripts can't see their CPU
   use. The scripts keep Windows from going into standby while they run.
 - Step 10: add `--schedules static dynamic,64 guided` only on CPUs with
