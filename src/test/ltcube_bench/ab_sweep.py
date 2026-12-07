@@ -314,7 +314,12 @@ def cmd_run(args):
         # Every variant must run its own libLikelihood, not the installed one.
         want = (workdir / v / lc.LIB_LIKELIHOOD).resolve()
         got = lc.loaded_library(exe, lc.variant_env(workdir / v))
-        if not lc.IS_MACOS and got != want:
+        if got is None and lc.IS_MACOS:
+            # Untested on a Mac: don't block a run on an unparsed trace.
+            print(f"warning: {v}: couldn't tell which {lc.LIB_LIKELIHOOD} "
+                  f"bench_ltcube loads; check that noomp is slower than "
+                  f"current at 1 thread", file=sys.stderr)
+        elif got != want:
             raise SystemExit(f"{v}: bench_ltcube would load {got}, not {want}; "
                              f"the variants would all time the same library")
         variants[v] = (supports_blocksize(exe, workdir / v), reads_schedule(workdir / v))

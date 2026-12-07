@@ -57,19 +57,32 @@ def variant_env(libdir, base=None):
 
 def loaded_library(exe, env):
     """The libLikelihood file exe really loads under env (resolved path);
-    None where it can't be told (macOS).
+    None if the loader's output doesn't say.
 
-    Runs exe with no arguments (it prints its usage) under LD_DEBUG=libs and
-    reads which file the dynamic loader initialized. Not ldd: with
-    LD_PRELOAD set, ldd runs the preloaded library's static initializers,
-    which abort outside a normal run. Needs CALDB set, as any run does.
+    Runs exe with no arguments (it prints its usage) with the loader's
+    tracing on and reads which file it loaded. Linux: LD_DEBUG=libs, the
+    file the loader initialized. Not ldd: with LD_PRELOAD set, ldd runs the
+    preloaded library's static initializers, which abort outside a normal
+    run. macOS: DYLD_PRINT_LIBRARIES=1, which prints each image loaded
+    ("dyld: loaded: <path>" before macOS 12, "dyld[pid]: <uuid> <path>"
+    since). Needs CALDB set, as any run does.
     """
-    if IS_MACOS:
-        return None
-    p = subprocess.run([str(exe)], env=dict(env, LD_DEBUG="libs"),
+    trace = {"DYLD_PRINT_LIBRARIES": "1"} if IS_MACOS else {"LD_DEBUG": "libs"}
+    p = subprocess.run([str(exe)], env=dict(env, **trace),
                        capture_output=True, text=True)
-    for line in p.stderr.splitlines():
-        if "calling init:" in line and line.rstrip().endswith(LIB_LIKELIHOOD):
+    return parse_loaded_library(p.stderr)
+
+
+def parse_loaded_library(stderr, macos=IS_MACOS):
+    """The libLikelihood path in a loader trace (see loaded_library)."""
+    for line in stderr.splitlines():
+        line = line.rstrip()
+        if not line.endswith(LIB_LIKELIHOOD if not macos else "libLikelihood.dylib"):
+            continue
+        if macos:
+            if line.startswith("dyld") and "/" in line:
+                return Path(line[line.index("/"):]).resolve()
+        elif "calling init:" in line:
             return Path(line.split("calling init:", 1)[1].strip()).resolve()
     return None
 

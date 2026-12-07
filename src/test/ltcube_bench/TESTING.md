@@ -227,6 +227,14 @@ python ab_sweep.py report results/$(hostname -s)/trial.json
   stores the three versions in `~/ltcube_ab`.
 - `report` prints one line per case. Every line needs a time; the
   `current` lines should be several times faster than `noomp`.
+- Check one line in particular: `current t1` (one thread) should be at
+  least about twice as fast as `noomp` (2.5–3.5× on the machines tested
+  so far). If they are within about 20% of each other, **stop** and send
+  the results (step 12): the three versions are probably all running the
+  same library, and the long run would measure nothing.
+- If `run` prints `warning: ... couldn't tell which libLikelihood.dylib
+  bench_ltcube loads`, carry on, but do the check above, and mention the
+  warning when you send the results.
 
 If `build` or `run` stops with an error, send its output (step 12) rather
 than working around it.
