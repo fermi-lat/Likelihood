@@ -35,7 +35,8 @@ Step 10 order. "Gold" is the week-286 exactness check (`gold_check.py`).
 | 4 | i5-8250U, 4 cores, 6 MB L3, WSL | | | | | only if 2 suggests a smaller block |
 | 5 | i9-14900KF, 8P+16E, WSL | | | | | only if a default that uses every core is wanted |
 | 6 | i9 9th/10th gen | | | | | probably not needed |
-| M | Apple M4 (external tester) | | | | | in parallel, via TESTING.md |
+| M1 | Apple M4 Pro, 8P+4E, 24 GB, macOS 26.7.3 (external tester) | [Jims-MacBook-Pro](Jims-MacBook-Pro/) | 2026-12-11 | threads pass; gold differs in 4 of 6 (arm64, see below) | done: 1/8/12 threads, 3 schedules | done |
+| M2 | Apple M4 Pro, 8P+4E, 48 GB, macOS 26.7.3 (external tester) | [gs66-glcorps](gs66-glcorps/) | 2026-12-14 | as M1, bit for bit | done: 1/8/12 threads, 3 schedules | done |
 
 ## Findings
 
@@ -54,6 +55,7 @@ build; on x86-64 Linux, also to the gold standard.
 |---|---|---|---|---|
 | 1 (165U) | 1, 2, 8, 14 | all 6 configurations | identical | 0 |
 | 2 (10750H) | 1, 2, 6, 8, 12 | all 6 configurations | 4 identical; b1_p10_z180 and b1_p10_z105 differ in 8 bins | 1 |
+| M1, M2 (M4 Pro) | 1, 2, 4, 8, 12 | all 6 configurations | b0.5 identical; b1_p10_z180/z105 differ in 808/702 bins (max rel 1); b1_p0_z180/z105 in 1 bin (max rel 0.0024) | arm64: expected, reported as "Threads OK" |
 
 On machine 2 the 2.5.3 release, which has no threading code, gives the
 same 8 bins, bit for bit the same cube as the threaded build. On the dev
@@ -66,6 +68,17 @@ by running the same build under glibc 2.39. The check's rule "x86-64
 Linux must match gold" therefore needs the same glibc too. Comparing
 against the release on the same machine is the more robust check.
 
+On the two M4 Pro Macs every threaded cube equals the 1-thread cube,
+and the two Macs give the same cubes, differing from gold in the same
+bins. Four configurations differ from gold: in both `b1_p10`
+configurations whole intervals land in a neighbouring bin (max rel 1),
+the same pattern as on machine 2 but about 100 times as often, and in
+both `b1_p0` configurations one bin differs by 0.24%, which no Linux
+machine showed. The likely cause is the arm64 toolchain (clang fuses
+multiply-adds by default, which changes rounding at bin edges), but the
+2.5.3 release wasn't run on these Macs, so the cause isn't confirmed
+any more than machine 2's is.
+
 ### 2. Block size (`s_blockSize`, now 2048)
 
 Time relative to the best block size, geometric mean over the four
@@ -77,13 +90,17 @@ configurations (`pool_sweep.py`). 1.000 is best; differences under about
 | dev (11800H) | flat 1024–4096 (`sweep2`); 2048 vs 4096 within 1% (`sweep3`) | flat 1024–4096; 8192+ 3–9% slower at 8 threads (L2 1.25 MB) |
 | 1 (165U) | 1.030 / **1.006** / 1.043 / 1.027 | 1.086 / 1.061 / **1.036** / 1.052 |
 | 2 (10750H) | **1.011** / 1.014 / 1.019 / 1.021 | 1.030 / 1.037 / 1.030 / **1.024** |
+| M1 (M4 Pro) | 1.007 / 1.002 / 1.002 / **1.001** | 1.019 / 1.022 / **1.010** / 1.014 |
+| M2 (M4 Pro) | 1.008 / 1.002 / **1.000** / 1.001 | 1.030 / 1.024 / 1.019 / **1.016** |
 
 **So far:** 2048 holds. On the 165U it is the best serial size, and the
 threaded preference for 4096 (2.5% better) is inside the noise. On the
 10750H (256 KB L2) every size is within about 2% of the best at 1 thread
 and 4% pooled over the threaded cases, including at 12 threads where two hyperthreads share each
 L2. A smaller block doesn't win, so machine 4 (i5-8250U), which was only
-needed if machine 2 suggested a smaller block, can be skipped.
+needed if machine 2 suggested a smaller block, can be skipped. The M4
+Pro (16 MB L2 per P-core cluster) is flat: every size within 0.2% at
+1 thread and 3% pooled.
 
 ### 3. Loop schedule
 
@@ -100,16 +117,23 @@ and how many cells beat static.
 | 2 (10750H) | 6 | 0.901 (16/16) | not run |
 | 2 (10750H) | 8 | 0.919 (15/16) | not run |
 | 2 (10750H) | 12 | 0.962 (10/16) | not run |
+| M1 (M4 Pro) | 8 | 0.986 (10/16) | 0.980 (14/16) |
+| M1 (M4 Pro) | 12 | 0.956 (16/16) | 0.949 (16/16) |
+| M2 (M4 Pro) | 8 | 0.978 (12/16) | 0.965 (12/16) |
+| M2 (M4 Pro) | 12 | 0.965 (14/16) | 0.945 (14/16) |
 
 **So far:** `dynamic,64` is 4–6% faster than static at every thread
 count on the hybrid 165U, 4–10% faster on the 10750H, whose cores are all
-the same type (10% at 6 threads, 4% at 12, where hyperthreads share cores), and not slower on the dev machine. The 10750H gains even at
+the same type (10% at 6 threads, 4% at 12, where hyperthreads share cores),
+1–4% faster on the M4 Pro (most at 12 threads, where the E-cores join),
+and not slower on the dev machine. The 10750H gains even at
 6 threads, one per core, so static's loss comes from uneven work between
 blocks, not only from unequal cores. That makes it the clear choice for
 the compiled-in schedule. `guided` is as good at
-8 threads but less consistent above. Neither machine wants a
-different schedule from the other, so a user-facing schedule parameter
-isn't justified yet.
+8 threads but less consistent above on the 165U; on the M4 Pro it is
+1–2% ahead of `dynamic,64` at 12 threads, inside the noise. No machine
+wants a different schedule from the others, so a user-facing schedule
+parameter isn't justified.
 
 ### 4. Thread scaling
 
@@ -131,6 +155,16 @@ Machine 2 (10750H), `dynamic,64`, best block; 6 threads is one per core:
 | b1_p10_z180 | 25.5 s | 4.1× (10.4×) | 4.6× (11.6×) | 5.3× (13.3×) |
 | b0.5_p0_z180 | 27.4 s | 4.1× (10.2×) | 4.6× (11.5×) | 5.0× (12.5×) |
 | b0.5_p10_z180 | 23.1 s | 3.9× (11.2×) | 4.6× (13.0×) | 5.4× (15.3×) |
+
+M4 Pro (M1, `dynamic,64`, best block; M2 within 1–4%); 8 threads is one
+per P-core, 12 adds the 4 E-cores:
+
+| Config | noomp t1 | current t1 | 8 threads | 12 threads |
+|---|---|---|---|---|
+| b1_p0_z180 | 28.1 s | 21.2 s | 7.3× (9.6×) | 8.9× (11.7×) |
+| b1_p10_z180 | 18.5 s | 7.9 s | 7.5× (17.6×) | 8.6× (20.3×) |
+| b0.5_p0_z180 | 25.6 s | 11.2 s | 7.2× (16.5×) | 8.7× (20.1×) |
+| b0.5_p10_z180 | 23.4 s | 7.1 s | 7.7× (25.4×) | 8.9× (29.3×) |
 
 Same cases on both machines (block 2048, static; dev from `reconf-ab`,
 which was the Stage 2 code of 2026-11-23):
@@ -167,6 +201,14 @@ which was the Stage 2 code of 2026-11-23):
   sweep here showed no single-thread gain at all; that was the harness
   timing the installed library for every variant, see the RPATH entry
   under [Setup lessons](#setup-lessons).)
+- M4 Pro: nearly linear to 8 threads (7.2–7.7× on the 8 P-cores), and
+  the 4 E-cores add about 20% more, for 8.6–8.9× at 12 threads: by far
+  the best scaling measured, and 12 threads (every core) is the fastest
+  setting. Guidance: on Apple Silicon use every core.
+- M4 Pro, one thread: `current` is 2.3–3.4× faster than `noomp` except
+  b1_p0 (1.32×), where the old serial code is already fast on this CPU.
+  The full tool, b1_p10_z180 on week 286 at 1 thread, takes 12.4 s,
+  against 26.8 s on the 165U and 48.5 s on the 10750H.
 
 ### 5. Stage 1 at high thread counts
 
@@ -196,6 +238,21 @@ b0.5_p0 round at 53 s, but nothing like the 165U's collapse:
 So the per-region cost shows under WSL on both machines, but the
 collapse needs the 165U's hybrid cores (or its 15 W limit).
 
+The M4 Pro, native macOS with no WSL, doesn't collapse either, but
+stage1 gets slower from 8 to 12 threads in three of the four
+configurations, and b1_p0 at 12 threads is back to `noomp` speed
+(M1; M2 within 2%):
+
+| Config | noomp t1 | stage1 t8 | stage1 t12 |
+|---|---|---|---|
+| b1_p0_z180 | 28.1 s | 18.2 s | 26.2 s |
+| b1_p10_z180 | 18.5 s | 5.1 s | 5.7 s |
+| b0.5_p0_z180 | 25.6 s | 4.8 s | 5.8 s |
+| b0.5_p10_z180 | 23.4 s | 5.3 s | 4.4 s |
+
+So the per-region cost isn't a WSL artefact: a native hybrid machine
+shows it too once the slower cores join.
+
 The cost grows with the number of rows, so it is a per-region cost:
 with every vCPU busy, threads wait at each region's barrier for one that
 Windows has descheduled or put on a slow core (the b1_p0 t14 runs used
@@ -214,7 +271,16 @@ parallel region around a large piece of work, not around each row.
 
 On the 165U the spread above 8 threads is the machine's own behaviour
 (Windows placing vCPUs on P, E and LP-E cores, and the 15 W limit), not
-other load. Compare cases there only through the pooled tables.
+other load.
+
+| Machine | Background (whole machine) | Spread max/min, median (worst): t1 / t8 / t12 |
+|---|---|---|
+| M1 (M4 Pro) | median 0.19, max 3.19 cores; 99 of 384 runs left out | 1.00 (1.01) / 1.04 (1.14) / 1.03 (1.12) |
+| M2 (M4 Pro) | median 0.44, max 2.82 cores; 179 of 384 runs left out | 1.00 (1.02) / 1.05 (1.14) / 1.03 (1.28) |
+
+On macOS the background figure covers the whole machine, not just a
+Linux VM. M2 was busier, but the two Macs agree within 1–4% in almost
+every case, so both sets stand. Compare cases there only through the pooled tables.
 
 ## Per-machine notes
 
@@ -258,6 +324,28 @@ Dell Vostro 7500, 16 GB, Windows 11, WSL 2 (7.6 GB, 12 vCPUs), Ubuntu
   sweep and trials timed the installed library for every variant and
   were discarded (see the RPATH entry under Setup lessons); hence the
   tags `blocksweep2` and `trial-fixed`.
+
+### M1: Jims-MacBook-Pro and M2: gs66-glcorps (Apple M4 Pro)
+
+Two Macs with the same chip (8 P-cores, 4 E-cores, 16 MB L2 per P
+cluster), 24 GB and 48 GB, macOS 26.7.3, run by an external tester
+following [TESTING.md](../TESTING.md). Both built `current` from
+`b08526e3` with a clean tree; `noomp`, `stage1` and `current` loaded
+three different libraries. No `notes.txt`: macOS reports the core
+layout correctly (`physical_cores` 12, 8 performance + 4 efficiency),
+so none was needed.
+
+- Gold check: `--threads 1 2 4 8 12`, about 2½ minutes of `gtltcube`
+  runs; threads all identical, 4 configurations differ from gold
+  because of the platform (see [Exactness](#1-exactness))
+  ([M1](Jims-MacBook-Pro/w286-check.txt), [M2](gs66-glcorps/w286-check.txt)).
+- Trial: one round at 1/60, 16 runs in about 18 s.
+- Sweep: `--threads 1 8 12 --schedules static dynamic,64 guided`, 384
+  runs, about 35 minutes of runs on each
+  ([M1](Jims-MacBook-Pro/blocksweep.txt), [M1 pooled](Jims-MacBook-Pro/blocksweep-pooled.txt),
+  [M2](gs66-glcorps/blocksweep.txt), [M2 pooled](gs66-glcorps/blocksweep-pooled.txt)).
+  `blocksweep-pooled.txt` was made here with `pool_sweep.py` after the
+  results arrived.
 
 ## Setup lessons
 

@@ -1,0 +1,39 @@
+blocksweep: Apple M4 Pro, gs66-glcorps, 1/6 slices, 3 rounds, configs b0.5_p0_z180, b0.5_p10_z180, b1_p0_z180, b1_p10_z180
+
+Block size: time / best block, geometric mean over configurations
+  threads schedule        1024    2048    4096    8192
+  t1      static         1.008   1.002   1.000   1.001
+  t8      dynamic,64     1.006   1.028   1.016   1.031
+  t8      guided         1.021   1.021   1.028   1.014
+  t8      static         1.046   1.030   1.007   1.021
+  t12     dynamic,64     1.019   1.015   1.019   1.014
+  t12     guided         1.017   1.025   1.022   1.012
+  t12     static         1.071   1.025   1.023   1.004
+  pooled, threads > 1     1.030   1.024   1.019   1.016
+
+Schedule: time / static (same configuration, threads, block), geometric mean; cells faster than static
+  t8      dynamic,64    0.978   12/16 faster
+  t8      guided        0.965   12/16 faster
+  t12     dynamic,64    0.965   14/16 faster
+  t12     guided        0.945   14/16 faster
+
+Thread scaling (best block): speed-up over current t1 | over noomp
+  b0.5_p0_z180   t1  11.16 s  t8/dyn 7.15|16.7  t8/gui 7.23|16.9  t8/sta 7.19|16.8  t12/dyn 8.56|20.0  t12/gui 8.66|20.2  t12/sta 8.51|19.9
+  b0.5_p10_z180  t1   7.07 s  t8/dyn 7.57|25.9  t8/gui 7.40|25.3  t8/sta 7.21|24.6  t12/dyn 8.70|29.7  t12/gui 8.76|29.9  t12/sta 8.40|28.7
+  b1_p0_z180     t1  21.27 s  t8/dyn 7.01|9.3  t8/gui 7.50|9.9  t8/sta 7.09|9.4  t12/dyn 8.32|11.0  t12/gui 8.73|11.6  t12/sta 8.12|10.8
+  b1_p10_z180    t1   7.86 s  t8/dyn 7.41|17.5  t8/gui 7.40|17.5  t8/sta 7.15|16.9  t12/dyn 8.50|20.1  t12/gui 8.70|20.5  t12/sta 8.30|19.6
+
+Run-to-run spread (max/min of repeats), median and worst
+  t1      1.00  1.02
+  t8      1.05  1.14
+  t12     1.03  1.28
+
+Other variants: median load() in s
+  noomp    b0.5_p0_z180   t1 26.03
+  noomp    b0.5_p10_z180  t1 24.13
+  noomp    b1_p0_z180     t1 28.17
+  noomp    b1_p10_z180    t1 18.56
+  stage1   b0.5_p0_z180   t1 26.08  t8 4.86  t12 5.85
+  stage1   b0.5_p10_z180  t1 24.05  t8 5.39  t12 4.52
+  stage1   b1_p0_z180     t1 27.37  t8 18.21  t12 25.85
+  stage1   b1_p10_z180    t1 18.63  t8 5.09  t12 5.61
