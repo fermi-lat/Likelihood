@@ -1,0 +1,54 @@
+blocksweep: AMD Ryzen 7 3700X 8-Core Processor (8 cores), Linux-7.0.0-43-generic-x86_64-with-glibc2.39, 1/6 slices, 3 rounds
+background load: median 0.01 cores, max 0.03; 0 of 132 runs above 0.5 cores left out (marked *)
+
+b1_p0_z180 (89518 intervals): load() median, speed-up vs noomp (67.62 s)
+  noomp    t1   bNone   static         67.62 s    1.00x   [67.62, 68.60, 67.05]
+  current  t1   b1024   static         54.31 s    1.25x   +0.0% vs best block   [54.13, 54.31, 54.94]
+  current  t1   b2048   static         55.37 s    1.22x   +2.0% vs best block   [54.58, 55.37, 55.59]
+  current  t1   b4096   static         54.85 s    1.23x   +1.0% vs best block   [54.85, 54.72, 55.48]
+  current  t1   b8192   static         55.59 s    1.22x   +2.4% vs best block   [55.70, 55.05, 55.59]
+  current  t8   b1024   static          9.92 s    6.82x   +4.8% vs best block   [9.92, 9.85, 9.99]
+  current  t8   b2048   static          9.76 s    6.93x   +3.1% vs best block   [9.76, 9.80, 9.67]
+  current  t8   b4096   static          9.69 s    6.98x   +2.4% vs best block   [9.69, 9.71, 9.44]
+  current  t8   b8192   static          9.46 s    7.15x   +0.0% vs best block   [9.46, 9.22, 9.57]
+  stage1   t1   bNone   static         64.25 s    1.05x   [64.38, 63.56, 64.25]
+  stage1   t8   bNone   static         17.65 s    3.83x   [17.67, 17.65, 17.64]
+
+b1_p10_z180 (10800 intervals): load() median, speed-up vs noomp (46.79 s)
+  noomp    t1   bNone   static         46.79 s    1.00x   [46.46, 46.82, 46.79]
+  current  t1   b1024   static         24.34 s    1.92x   +0.1% vs best block   [24.20, 24.34, 24.94]
+  current  t1   b2048   static         24.32 s    1.92x   +0.0% vs best block   [24.21, 24.32, 25.06]
+  current  t1   b4096   static         24.73 s    1.89x   +1.7% vs best block   [24.75, 24.73, 24.46]
+  current  t1   b8192   static         24.34 s    1.92x   +0.1% vs best block   [24.50, 24.27, 24.34]
+  current  t8   b1024   static          3.96 s   11.80x   +4.9% vs best block   [3.97, 3.94, 3.96]
+  current  t8   b2048   static          3.91 s   11.97x   +3.4% vs best block   [3.84, 3.93, 3.91]
+  current  t8   b4096   static          3.81 s   12.28x   +0.8% vs best block   [3.66, 3.88, 3.81]
+  current  t8   b8192   static          3.78 s   12.38x   +0.0% vs best block   [3.78, 3.80, 3.68]
+  stage1   t1   bNone   static         46.56 s    1.01x   [46.36, 46.56, 46.59]
+  stage1   t8   bNone   static          8.16 s    5.73x   [8.13, 8.16, 8.16]
+
+b0.5_p0_z180 (11755 intervals): load() median, speed-up vs noomp (50.27 s)
+  noomp    t1   bNone   static         50.27 s    1.00x   [50.22, 50.27, 50.51]
+  current  t1   b1024   static         29.05 s    1.73x   +0.0% vs best block   [28.95, 29.05, 29.10]
+  current  t1   b2048   static         29.37 s    1.71x   +1.1% vs best block   [29.50, 29.37, 28.82]
+  current  t1   b4096   static         29.38 s    1.71x   +1.2% vs best block   [29.38, 29.47, 28.98]
+  current  t1   b8192   static         29.59 s    1.70x   +1.9% vs best block   [30.05, 29.59, 29.49]
+  current  t8   b1024   static          4.65 s   10.81x   +5.8% vs best block   [4.68, 4.63, 4.65]
+  current  t8   b2048   static          4.40 s   11.42x   +0.1% vs best block   [4.39, 4.61, 4.40]
+  current  t8   b4096   static          4.40 s   11.43x   +0.0% vs best block   [4.47, 4.33, 4.40]
+  current  t8   b8192   static          4.49 s   11.20x   +2.1% vs best block   [4.51, 4.49, 4.47]
+  stage1   t1   bNone   static         49.01 s    1.03x   [49.05, 49.01, 48.72]
+  stage1   t8   bNone   static         13.76 s    3.65x   [13.76, 13.75, 13.76]
+
+b0.5_p10_z180 (2452 intervals): load() median, speed-up vs noomp (45.40 s)
+  noomp    t1   bNone   static         45.40 s    1.00x   [44.54, 45.40, 45.56]
+  current  t1   b1024   static         22.52 s    2.02x   +1.8% vs best block   [22.21, 22.52, 22.55]
+  current  t1   b2048   static         22.62 s    2.01x   +2.3% vs best block   [22.63, 22.62, 22.52]
+  current  t1   b4096   static         22.13 s    2.05x   +0.1% vs best block   [22.13, 22.04, 22.55]
+  current  t1   b8192   static         22.11 s    2.05x   +0.0% vs best block   [22.00, 22.57, 22.11]
+  current  t8   b1024   static          3.44 s   13.21x   +2.4% vs best block   [3.31, 3.56, 3.44]
+  current  t8   b2048   static          3.46 s   13.13x   +3.0% vs best block   [3.46, 3.46, 3.49]
+  current  t8   b4096   static          3.37 s   13.47x   +0.4% vs best block   [3.37, 3.37, 3.26]
+  current  t8   b8192   static          3.36 s   13.52x   +0.0% vs best block   [3.37, 3.34, 3.36]
+  stage1   t1   bNone   static         44.89 s    1.01x   [44.89, 45.16, 44.46]
+  stage1   t8   bNone   static         10.55 s    4.30x   [10.59, 10.55, 10.48]
