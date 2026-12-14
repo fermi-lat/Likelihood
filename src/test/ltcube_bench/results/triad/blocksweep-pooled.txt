@@ -1,0 +1,27 @@
+blocksweep: AMD Ryzen 7 3700X 8-Core Processor, triad, 1/6 slices, 3 rounds, configs b0.5_p0_z180, b0.5_p10_z180, b1_p0_z180, b1_p10_z180
+
+Block size: time / best block, geometric mean over configurations
+  threads schedule        1024    2048    4096    8192
+  t1      static         1.005   1.013   1.010   1.011
+  t8      static         1.045   1.024   1.009   1.005
+  pooled, threads > 1     1.045   1.024   1.009   1.005
+
+Thread scaling (best block): speed-up over current t1 | over noomp
+  b0.5_p0_z180   t1  29.05 s  t8/sta 6.61|11.4
+  b0.5_p10_z180  t1  22.11 s  t8/sta 6.59|13.5
+  b1_p0_z180     t1  54.31 s  t8/sta 5.74|7.1
+  b1_p10_z180    t1  24.32 s  t8/sta 6.43|12.4
+
+Run-to-run spread (max/min of repeats), median and worst
+  t1      1.02  1.04
+  t8      1.03  1.08
+
+Other variants: median load() in s
+  noomp    b0.5_p0_z180   t1 50.27
+  noomp    b0.5_p10_z180  t1 45.40
+  noomp    b1_p0_z180     t1 67.62
+  noomp    b1_p10_z180    t1 46.79
+  stage1   b0.5_p0_z180   t1 49.01  t8 13.76
+  stage1   b0.5_p10_z180  t1 44.89  t8 10.55
+  stage1   b1_p0_z180     t1 64.25  t8 17.65
+  stage1   b1_p10_z180    t1 46.56  t8 8.16
