@@ -1258,7 +1258,7 @@ that caused it.
        row no longer says it isn't parallel.
      - `gtltcube.txt` (fhelp): the `nthreads` text from step 5 is still
        accurate; tuning advice waits for step 11.
-     - Release notes: still to do.
+     - Release notes: done in step 11.
 9. **Get ready for other machines.** Every machine has to run the same
    committed code.
    - Fix `s_blockSize` from this laptop's sweeps.
@@ -1397,8 +1397,10 @@ that caused it.
       `Jims-MacBook-Pro` and `gs66-glcorps`, external tester).** Gold
       check at 1, 2, 4, 8 and 12 threads: every threaded cube identical
       to the 1-thread cube; four configurations differ from gold
-      (arm64/clang; the release wasn't run there). Sweep at 1, 8 and 12
-      threads with three schedules. Block size flat; `dynamic,64` 1–4%
+      (arm64/clang). The 2.5.3 release gives the same cubes as this
+      build there (run 2026-12-15 on `gs66-glcorps`), so the platform
+      causes the difference. Sweep at 1, 8 and 12 threads with three
+      schedules. Block size flat; `dynamic,64` 1–4%
       faster than static; 12 threads (all cores) 8.6–8.9× one thread.
       Stage 1 slows from 8 to 12 threads natively too.
     - **Done 2026-12-14: machine 3 (Ryzen 7 3700X, host `triad`), native
@@ -1437,7 +1439,8 @@ that caused it.
       +35%). The guidance now recommends every logical CPU on your own
       machine (`nthreads=0`): SMT helped on both non-hybrid machines
       with it (+25%, +35%) and never slowed the fill.
-    - Still to do: release notes.
+    - **Release notes done 2026-12-15:** ScienceTools
+      `docs/release-notes/ltcube-threading.md`.
     - **Defaults.** Pick values that are good on every machine tested,
       not the best on one: the block size (the smallest within about 2%
       of the best everywhere, so the row list stays in L2 on small-cache
@@ -1533,12 +1536,11 @@ listed; it is the branch head when this was written.
   the same share of pixels as P-core threads, so the P cores may wait. A
   dynamic or guided schedule can't change the output (each pixel is
   still done by one thread, rows in order); compare them there.
-- **arm64 bit-identity check.** An external tester will run it on an
-  Apple M4 (step 10, `TESTING.md`). Threaded against 1-thread cubes must
-  be identical; against the x86-64 gold standard, small differences
-  would not be a threading bug. If they need explaining, regenerate the
-  week-286 gold on the Mac with the released Fermitools (step 2 showed
-  2.5.3 and master agree on x86-64) and compare against that.
+- **arm64 bit-identity check. Settled 2026-12-15.** On two Apple M4 Pro
+  Macs, threaded and 1-thread cubes are identical, and the 2.5.3 release
+  gives the same cubes as this build. Four configurations differ from
+  the x86-64 gold standard, for both the release and this build (step
+  10, machine M).
 - **Which files to upload.**
   - The 1.5 GB ten-year FT2 file is needed by anyone running the
     harness. It could also be fetched from the data server or rebuilt

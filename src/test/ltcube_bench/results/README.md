@@ -51,9 +51,9 @@ cube is bit-identical to the 1-thread cube. Against the gold cubes:
 identical wherever glibc is 2.39 on x86-64 (dev, 1, 3; Intel and AMD,
 WSL and native). Machine 2 (glibc 2.31) differs in 8 bins, as does the
 unthreaded 2.5.3 release there, so the platform causes it. The Macs
-(arm64, clang) differ in a few hundred bins; the release wasn't run
-there, so that cause is likely but not confirmed. Threading never
-changes the result.
+(arm64, clang) differ in a few hundred bins, and the release gives the
+same cubes there too. So on every machine that differs from gold, the
+platform is the cause. Threading never changes the result.
 
 **Defaults.**
 - **Block size: keep 2048.** It is the best single-thread size on
@@ -107,11 +107,6 @@ in brackets):
 - Even at 1 thread, the new code is 1.25–3.5× faster than `noomp`; the
   gain is smallest for 1° bins without phi binning (`b1_p0`).
 
-**Still open, not blocking:** the 2.5.3 release on a Mac for the four
-configurations that differ from gold. (`dynamic,64` and 16 threads on
-the 3700X were checked with the step-11 build on 2026-12-15; see
-[machine 3](#3-triad-ryzen-7-3700x).)
-
 ## Findings
 
 All times are `LikeExposure::load()` medians from `ab_sweep.py` at the
@@ -149,9 +144,12 @@ bins. Four configurations differ from gold: in both `b1_p10`
 configurations whole intervals land in a neighbouring bin (max rel 1),
 the same pattern as on machine 2 but about 100 times as often, and in
 both `b1_p0` configurations one bin differs by 0.24%, which no Linux
-machine showed. The likely cause is the arm64 toolchain (clang fuses
-multiply-adds by default, which changes rounding at bin edges), but the
-2.5.3 release wasn't run on these Macs, so the cause isn't confirmed.
+machine showed. The 2.5.3 release, run on M2 on 2026-12-15, gives cubes
+identical to the threaded build's in all six configurations
+(`compare_runs.py` against M1's `w286.json`), so the difference comes
+from the platform, not the threading. The likely mechanism is that
+clang fuses multiply-adds by default on arm64, which changes rounding
+at bin edges; that part hasn't been tested.
 
 Machine 3 (AMD, native Linux, glibc 2.39) matches gold bit for bit in
 all six configurations. So with glibc 2.39 the cubes are the same on
@@ -471,6 +469,9 @@ so none was needed.
   runs; threads all identical, 4 configurations differ from gold
   because of the platform (see [Exactness](#1-exactness))
   ([M1](Jims-MacBook-Pro/w286-check.txt), [M2](gs66-glcorps/w286-check.txt)).
+- Release check (M2, 2026-12-15): the packaged Fermitools 2.5.3 on the
+  same six configurations, tag `release-w286-ft253`; every cube
+  identical to the threaded build's.
 - Trial: one round at 1/60, 16 runs in about 18 s.
 - Sweep: `--threads 1 8 12 --schedules static dynamic,64 guided`, 384
   runs, about 35 minutes of runs on each
