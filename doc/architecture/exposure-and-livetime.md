@@ -76,8 +76,9 @@ binning**).
    becomes a `map_tools::Exposure::Interval` carrying
    `LIVETIME × fraction` for the cube and the same times the livetime
    fraction (`LIVETIME/(STOP−START)`) for the second, weighted cube that
-   becomes `WEIGHTED_EXPOSURE`. Every 2048 rows (`LikeExposure::s_blockSize`;
-   `setBlockSize` changes it, for benchmarking only) and at the end, it
+   becomes `WEIGHTED_EXPOSURE`. Every 2048 rows (`LikeExposure::s_blockSize`,
+   chosen in step 11 of the threading plan; `setBlockSize` changes it,
+   for benchmarking only) and at the end, it
    calls `fill_block` on the cube with the weighted cube as its second
    target: one pass over the sky pixels adds every row to every pixel
    whose zenith angle is within [`zmin`, `zmax`], in both cubes. See
@@ -89,7 +90,26 @@ binning**).
    default, `OMP_NUM_THREADS` or every core) sets the thread count of
    both cubes (`LikeExposure::setNumThreads`). The cubes are
    bit-identical for any thread count, and peak memory doesn't change
-   with it.
+   with it. Measured speed-ups of the fill over one thread (step 10 of
+   [the ltcube threading plan](../proposals/ltcube-pixel-threading.md);
+   details in `src/test/ltcube_bench/results/README.md`):
+
+   | Machine | Threads | Speed-up |
+   |---|---|---|
+   | Apple M4 Pro laptop, 8P+4E cores | 12 | 8.6–8.9× |
+   | Ryzen 7 3700X desktop, 8 cores, native Linux | 8 | 5.7–6.6× |
+   | i7-11800H laptop, 8 cores, 45 W, WSL | 8 | 4.8–5.9× |
+   | i7-10750H laptop, 6 cores + SMT, WSL | 12 | 5.0–5.4× |
+   | Core Ultra 7 165U laptop, 12 cores, 15 W, WSL | 12 | 3.5–3.9× |
+
+   Every core (P and E) was fastest on both hybrid CPUs; SMT threads
+   beyond the core count added 25% on the 10750H and nothing on the
+   165U, and never slowed the fill. Low-power laptops can't run every
+   core at full clock, so they scale less than their core count
+   suggests. The block size (2048) and the pixel-loop schedule
+   (`dynamic,64`) are compiled in: no machine gained more than about 3%
+   from another block size, and `dynamic,64` was never slower than the
+   alternatives (map_tools' `doc/architecture/README.md#threading`).
 6. Writes `EXPOSURE`, `WEIGHTED_EXPOSURE`, `CTHETABOUNDS` and `GTI`, from
    `data/LivetimeCubeTemplate`. Header keys: `THETABIN`, `NBRBINS`,
    `PHIBINS`, `TSTART`/`TSTOP`, and the zenith cut.
@@ -265,10 +285,11 @@ challenges.
   same reference members.
 - **`gtltcube` runs on one thread unless asked.** `nthreads` defaults
   to 1 and ignores `OMP_NUM_THREADS`; only `nthreads=0` follows it.
-  Even on one thread the blocked fill is 1.4–3.2× faster than before
-  (measured on an 8-core laptop), and 8 threads gave 6.4–13.7× over the
-  old serial code. A `gtltcube` built without OpenMP runs serially
-  whatever `nthreads` says.
+  Even on one thread the blocked fill is 1.25–3.5× faster than the old
+  serial code (on five CPU designs), and with every core 7–29× faster;
+  see the table under [Writing](#writing-gtltcube--likeexposure),
+  step 5. A `gtltcube` built without OpenMP runs serially whatever
+  `nthreads` says.
 - **`gtltcube` with no matching FT2 rows** warns ("All livetimes will be
   identically zero") and writes an all-zero cube with exit status 0.
 - **Exposure-map consistency checks are partial.** `checkTimeCuts`

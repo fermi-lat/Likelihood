@@ -1,0 +1,422 @@
+[
+ {
+  "round": 0,
+  "config": "b1_p0_z180",
+  "case": "old/static",
+  "nthreads": 8,
+  "load_s": 7.781654547
+ },
+ {
+  "round": 0,
+  "config": "b1_p0_z180",
+  "case": "new/built-in",
+  "nthreads": 8,
+  "load_s": 7.13541153
+ },
+ {
+  "round": 0,
+  "config": "b1_p0_z180",
+  "case": "old/dynamic,64",
+  "nthreads": 8,
+  "load_s": 7.266879093
+ },
+ {
+  "round": 0,
+  "config": "b1_p10_z180",
+  "case": "new/built-in",
+  "nthreads": 8,
+  "load_s": 3.21976605
+ },
+ {
+  "round": 0,
+  "config": "b1_p10_z180",
+  "case": "old/dynamic,64",
+  "nthreads": 8,
+  "load_s": 3.20364878
+ },
+ {
+  "round": 0,
+  "config": "b1_p10_z180",
+  "case": "old/static",
+  "nthreads": 8,
+  "load_s": 3.731799702
+ },
+ {
+  "round": 0,
+  "config": "b0.5_p0_z180",
+  "case": "old/dynamic,64",
+  "nthreads": 8,
+  "load_s": 4.064295262
+ },
+ {
+  "round": 0,
+  "config": "b0.5_p0_z180",
+  "case": "new/built-in",
+  "nthreads": 8,
+  "load_s": 4.456702829
+ },
+ {
+  "round": 0,
+  "config": "b0.5_p0_z180",
+  "case": "old/static",
+  "nthreads": 8,
+  "load_s": 4.256716591
+ },
+ {
+  "round": 0,
+  "config": "b0.5_p10_z180",
+  "case": "old/dynamic,64",
+  "nthreads": 8,
+  "load_s": 3.456438778
+ },
+ {
+  "round": 0,
+  "config": "b0.5_p10_z180",
+  "case": "new/built-in",
+  "nthreads": 8,
+  "load_s": 2.963248286
+ },
+ {
+  "round": 0,
+  "config": "b0.5_p10_z180",
+  "case": "old/static",
+  "nthreads": 8,
+  "load_s": 3.183492391
+ },
+ {
+  "round": 1,
+  "config": "b1_p0_z180",
+  "case": "old/static",
+  "nthreads": 8,
+  "load_s": 8.389999583
+ },
+ {
+  "round": 1,
+  "config": "b1_p0_z180",
+  "case": "new/built-in",
+  "nthreads": 8,
+  "load_s": 8.130971673
+ },
+ {
+  "round": 1,
+  "config": "b1_p0_z180",
+  "case": "old/dynamic,64",
+  "nthreads": 8,
+  "load_s": 8.26460243
+ },
+ {
+  "round": 1,
+  "config": "b1_p10_z180",
+  "case": "new/built-in",
+  "nthreads": 8,
+  "load_s": 3.713436631
+ },
+ {
+  "round": 1,
+  "config": "b1_p10_z180",
+  "case": "old/dynamic,64",
+  "nthreads": 8,
+  "load_s": 3.663527489
+ },
+ {
+  "round": 1,
+  "config": "b1_p10_z180",
+  "case": "old/static",
+  "nthreads": 8,
+  "load_s": 4.001869144
+ },
+ {
+  "round": 1,
+  "config": "b0.5_p0_z180",
+  "case": "old/dynamic,64",
+  "nthreads": 8,
+  "load_s": 4.00728914
+ },
+ {
+  "round": 1,
+  "config": "b0.5_p0_z180",
+  "case": "new/built-in",
+  "nthreads": 8,
+  "load_s": 4.064988382
+ },
+ {
+  "round": 1,
+  "config": "b0.5_p0_z180",
+  "case": "old/static",
+  "nthreads": 8,
+  "load_s": 4.567874182
+ },
+ {
+  "round": 1,
+  "config": "b0.5_p10_z180",
+  "case": "old/static",
+  "nthreads": 8,
+  "load_s": 3.138723976
+ },
+ {
+  "round": 1,
+  "config": "b0.5_p10_z180",
+  "case": "old/dynamic,64",
+  "nthreads": 8,
+  "load_s": 3.073947399
+ },
+ {
+  "round": 1,
+  "config": "b0.5_p10_z180",
+  "case": "new/built-in",
+  "nthreads": 8,
+  "load_s": 3.12984777
+ },
+ {
+  "round": 2,
+  "config": "b1_p0_z180",
+  "case": "old/dynamic,64",
+  "nthreads": 8,
+  "load_s": 8.983656893
+ },
+ {
+  "round": 2,
+  "config": "b1_p0_z180",
+  "case": "old/static",
+  "nthreads": 8,
+  "load_s": 9.112183134
+ },
+ {
+  "round": 2,
+  "config": "b1_p0_z180",
+  "case": "new/built-in",
+  "nthreads": 8,
+  "load_s": 8.580908652
+ },
+ {
+  "round": 2,
+  "config": "b1_p10_z180",
+  "case": "new/built-in",
+  "nthreads": 8,
+  "load_s": 3.644183772
+ },
+ {
+  "round": 2,
+  "config": "b1_p10_z180",
+  "case": "old/dynamic,64",
+  "nthreads": 8,
+  "load_s": 3.482340078
+ },
+ {
+  "round": 2,
+  "config": "b1_p10_z180",
+  "case": "old/static",
+  "nthreads": 8,
+  "load_s": 3.582844579
+ },
+ {
+  "round": 2,
+  "config": "b0.5_p0_z180",
+  "case": "old/static",
+  "nthreads": 8,
+  "load_s": 4.115313468
+ },
+ {
+  "round": 2,
+  "config": "b0.5_p0_z180",
+  "case": "old/dynamic,64",
+  "nthreads": 8,
+  "load_s": 4.033595163
+ },
+ {
+  "round": 2,
+  "config": "b0.5_p0_z180",
+  "case": "new/built-in",
+  "nthreads": 8,
+  "load_s": 4.006534007
+ },
+ {
+  "round": 2,
+  "config": "b0.5_p10_z180",
+  "case": "new/built-in",
+  "nthreads": 8,
+  "load_s": 3.179155803
+ },
+ {
+  "round": 2,
+  "config": "b0.5_p10_z180",
+  "case": "old/dynamic,64",
+  "nthreads": 8,
+  "load_s": 3.11319323
+ },
+ {
+  "round": 2,
+  "config": "b0.5_p10_z180",
+  "case": "old/static",
+  "nthreads": 8,
+  "load_s": 3.060020732
+ },
+ {
+  "round": 3,
+  "config": "b1_p0_z180",
+  "case": "old/static",
+  "nthreads": 8,
+  "load_s": 8.533913264
+ },
+ {
+  "round": 3,
+  "config": "b1_p0_z180",
+  "case": "new/built-in",
+  "nthreads": 8,
+  "load_s": 8.628078119
+ },
+ {
+  "round": 3,
+  "config": "b1_p0_z180",
+  "case": "old/dynamic,64",
+  "nthreads": 8,
+  "load_s": 8.135296404
+ },
+ {
+  "round": 3,
+  "config": "b1_p10_z180",
+  "case": "old/static",
+  "nthreads": 8,
+  "load_s": 3.680893989
+ },
+ {
+  "round": 3,
+  "config": "b1_p10_z180",
+  "case": "old/dynamic,64",
+  "nthreads": 8,
+  "load_s": 3.452210576
+ },
+ {
+  "round": 3,
+  "config": "b1_p10_z180",
+  "case": "new/built-in",
+  "nthreads": 8,
+  "load_s": 3.496554128
+ },
+ {
+  "round": 3,
+  "config": "b0.5_p0_z180",
+  "case": "new/built-in",
+  "nthreads": 8,
+  "load_s": 3.944665857
+ },
+ {
+  "round": 3,
+  "config": "b0.5_p0_z180",
+  "case": "old/dynamic,64",
+  "nthreads": 8,
+  "load_s": 4.037389279
+ },
+ {
+  "round": 3,
+  "config": "b0.5_p0_z180",
+  "case": "old/static",
+  "nthreads": 8,
+  "load_s": 4.203978198
+ },
+ {
+  "round": 3,
+  "config": "b0.5_p10_z180",
+  "case": "new/built-in",
+  "nthreads": 8,
+  "load_s": 3.135542928
+ },
+ {
+  "round": 3,
+  "config": "b0.5_p10_z180",
+  "case": "old/dynamic,64",
+  "nthreads": 8,
+  "load_s": 3.098419177
+ },
+ {
+  "round": 3,
+  "config": "b0.5_p10_z180",
+  "case": "old/static",
+  "nthreads": 8,
+  "load_s": 3.18313284
+ },
+ {
+  "round": 4,
+  "config": "b1_p0_z180",
+  "case": "old/static",
+  "nthreads": 8,
+  "load_s": 9.028303221
+ },
+ {
+  "round": 4,
+  "config": "b1_p0_z180",
+  "case": "old/dynamic,64",
+  "nthreads": 8,
+  "load_s": 8.279225977
+ },
+ {
+  "round": 4,
+  "config": "b1_p0_z180",
+  "case": "new/built-in",
+  "nthreads": 8,
+  "load_s": 8.090039778
+ },
+ {
+  "round": 4,
+  "config": "b1_p10_z180",
+  "case": "old/dynamic,64",
+  "nthreads": 8,
+  "load_s": 3.649513704
+ },
+ {
+  "round": 4,
+  "config": "b1_p10_z180",
+  "case": "new/built-in",
+  "nthreads": 8,
+  "load_s": 3.46176642
+ },
+ {
+  "round": 4,
+  "config": "b1_p10_z180",
+  "case": "old/static",
+  "nthreads": 8,
+  "load_s": 3.562833051
+ },
+ {
+  "round": 4,
+  "config": "b0.5_p0_z180",
+  "case": "old/static",
+  "nthreads": 8,
+  "load_s": 4.141473129
+ },
+ {
+  "round": 4,
+  "config": "b0.5_p0_z180",
+  "case": "old/dynamic,64",
+  "nthreads": 8,
+  "load_s": 4.137796688
+ },
+ {
+  "round": 4,
+  "config": "b0.5_p0_z180",
+  "case": "new/built-in",
+  "nthreads": 8,
+  "load_s": 3.991331505
+ },
+ {
+  "round": 4,
+  "config": "b0.5_p10_z180",
+  "case": "new/built-in",
+  "nthreads": 8,
+  "load_s": 3.069892521
+ },
+ {
+  "round": 4,
+  "config": "b0.5_p10_z180",
+  "case": "old/dynamic,64",
+  "nthreads": 8,
+  "load_s": 3.092987442
+ },
+ {
+  "round": 4,
+  "config": "b0.5_p10_z180",
+  "case": "old/static",
+  "nthreads": 8,
+  "load_s": 3.703268422
+ }
+]

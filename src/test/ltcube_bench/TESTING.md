@@ -14,8 +14,9 @@ machines. Your run answers two questions for a different kind of CPU:
 
 1. **Is the output still exact?** A cube made with several threads must
    be bit-for-bit identical to the one made with one thread.
-2. **Which settings are fastest here?** The block size, and how the work
-   is split between performance and efficiency cores (the "schedule").
+2. **Which settings are fastest here?** Mainly the block size. (Step 10
+   also compared ways of splitting the work between cores, the
+   "schedule"; that is now fixed in the code.)
 
 You will commit your results (small text and JSON files) to the
 repository and push them (step 12). Anything large, such as build logs,
@@ -244,9 +245,12 @@ than working around it.
 ## 10. The full run (3–4 hours, unattended)
 
 ```
-python ab_sweep.py run --tag blocksweep --scfile ~/ltcube_work/data/ft2_w286-w291.fits \
-    --schedules static dynamic,64 guided
+python ab_sweep.py run --tag blocksweep --scfile ~/ltcube_work/data/ft2_w286-w291.fits
 ```
+
+(Step 10 runs added `--schedules static dynamic,64 guided`. The schedule
+is now compiled in, so leave it out; `ab_sweep.py` ignores it with a
+warning.)
 
 It prints one line per run and saves its results after each one. If it is
 interrupted (the Mac slept, a crash, Ctrl-C), run the same command again
@@ -354,9 +358,7 @@ The same steps work on Linux (and WSL) with these differences:
   send the results, and include the glibc version.
   Under WSL, also quit Windows programs: the scripts can't see their CPU
   use. The scripts keep Windows from going into standby while they run.
-- Step 10: add `--schedules static dynamic,64 guided` only on CPUs with
-  performance and efficiency cores (Intel 12th generation and later, Core
-  Ultra); otherwise leave it out.
+- Step 10: no `--schedules`; the schedule is compiled in since step 11.
 - Under WSL, `lscpu` shows the virtual CPUs as pairs of SMT threads
   ("7 cores, 2 threads per core" on a 12-core, 14-thread Core Ultra 7
   165U), so the scripts' default thread counts are wrong. Get the real

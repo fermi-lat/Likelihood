@@ -1393,7 +1393,41 @@ that caused it.
       RPATH beats `LD_LIBRARY_PATH`); `ab_sweep.py` now preloads each
       variant's library and checks it, and the sweep was rerun. Details
       in the results README.
+    - **Done 2026-12-14: machine M (two Apple M4 Pro Macs, hosts
+      `Jims-MacBook-Pro` and `gs66-glcorps`, external tester).** Gold
+      check at 1, 2, 4, 8 and 12 threads: every threaded cube identical
+      to the 1-thread cube; four configurations differ from gold
+      (arm64/clang; the release wasn't run there). Sweep at 1, 8 and 12
+      threads with three schedules. Block size flat; `dynamic,64` 1–4%
+      faster than static; 12 threads (all cores) 8.6–8.9× one thread.
+      Stage 1 slows from 8 to 12 threads natively too.
+    - **Done 2026-12-14: machine 3 (Ryzen 7 3700X, host `triad`), native
+      Ubuntu 24.04.** Gold check at 1, 2, 4 and 8 threads: identical to
+      gold. Sweep at 1 and 8 threads, static only. Block size flat; 8
+      threads 5.7–6.6× one thread. Machines 4–6 skipped: the machines
+      agree.
 11. **Decide from the other machines: defaults, and tuning guidance.**
+    Decisions (2026-12-14), from the conclusions in the results README:
+    block size stays 2048 and internal; `fill_block` compiles in
+    `schedule(dynamic,64)` and `MAP_TOOLS_EXPOSURE_SCHEDULE` is removed
+    (the per-row `parallel_fill` keeps `schedule(static)`); no new
+    parameters; `nthreads` stays 1 by default, with guidance (cores
+    including E-cores; SMT optional; measured speed-ups by machine class)
+    in `gtltcube.txt` and `../architecture/exposure-and-livetime.md`.
+    - **Checked on this laptop (2026-12-15):** `test_map_tools` OK,
+      `test_Likelihood` OK (47 tests), regression suite all 16 pass
+      (`test_ltcube` 52.0 s, `test_ltcube_threaded` 14.7 s). Week 286
+      (`step11-w286`) at 1, 2 and 8 threads: all 8 configurations
+      identical to each other and to the gold cubes. Interleaved A/B at
+      8 threads (`step11-ab`, 5 rounds) against the previous build with
+      the runtime schedule: cubes identical; the compiled-in build is
+      as fast as the runtime `dynamic,64` (geometric mean 0.998) and
+      3.9% faster than the runtime `static`, the old default. The
+      expected gain from dropping the runtime selection itself didn't
+      show beyond the run-to-run noise (about ±10% between rounds).
+    - Still to do: the same checks on the Ryzen with 16 threads (guide
+      in `~/ltcube_ab/handoff/ryzen-step11-guide.md` on the development
+      laptop), release notes.
     - **Defaults.** Pick values that are good on every machine tested,
       not the best on one: the block size (the smallest within about 2%
       of the best everywhere, so the row list stays in L2 on small-cache

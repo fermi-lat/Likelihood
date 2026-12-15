@@ -87,10 +87,12 @@ ab_sweep.py report results/<host>/blocksweep.json
   WSL restarts, run the same command with `--resume`. Output cubes are
   deleted after each run.
 - `--schedules static dynamic,64 guided` also times the threaded cases
-  with each OpenMP loop schedule, through `MAP_TOOLS_EXPOSURE_SCHEDULE`
-  (read by `map_tools::Exposure`; unset means `static`). The schedule
-  can't change the output. It matters on hybrid CPUs, where a static
-  split gives E-core threads as many pixels as P-core threads.
+  with each OpenMP loop schedule, through `MAP_TOOLS_EXPOSURE_SCHEDULE`.
+  Only Stage 2 builds from before step 11 read that variable (unset
+  means `static`); since step 11 the schedule is compiled in
+  (`dynamic,64` in `fill_block`), and threaded runs of builds that don't
+  read the variable are recorded with schedule `built-in`. The schedule
+  can't change the output.
 - Each run records `background_cores`: the CPU used by everything else
   during the run (machine busy time from `/proc/stat` minus the run's own
   CPU time). `report` leaves out runs above `--busy` cores (default 0.5)

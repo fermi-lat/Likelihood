@@ -323,13 +323,23 @@ def cmd_run(args):
             raise SystemExit(f"{v}: bench_ltcube would load {got}, not {want}; "
                              f"the variants would all time the same library")
         variants[v] = (supports_blocksize(exe, workdir / v), reads_schedule(workdir / v))
+    if args.schedules != ["static"] and not any(s for _, s in variants.values()):
+        print("warning: no variant reads MAP_TOOLS_EXPOSURE_SCHEDULE (the schedule "
+              "is compiled in since step 11); --schedules is ignored", file=sys.stderr)
     cases = []
     for v, (blocks_ok, sched_ok) in variants.items():
         for t in ([1] if v == "noomp" else threads):
             for b in (args.blocks if blocks_ok and args.blocks else [None]):
-                # The schedule does nothing on one thread, or in a build
-                # that doesn't read the variable.
-                scheds = args.schedules if sched_ok and t > 1 else ["static"]
+                # The schedule does nothing on one thread. A build that
+                # doesn't read the variable runs its compiled-in schedule,
+                # recorded as "built-in" (static for stage1, dynamic,64
+                # for current since step 11).
+                if t == 1:
+                    scheds = ["static"]
+                elif sched_ok:
+                    scheds = args.schedules
+                else:
+                    scheds = ["built-in"]
                 for sch in scheds:
                     cases.append((v, t, b, sch))
     path = Path(args.results) if args.results else lc.results_dir() / f"{args.tag}.json"
@@ -367,7 +377,8 @@ def cmd_run(args):
                     if b is not None:
                         cmd.append(f"blocksize={b}")
                     env = lc.variant_env(workdir / v)
-                    env["MAP_TOOLS_EXPOSURE_SCHEDULE"] = sch
+                    if sch != "built-in":
+                        env["MAP_TOOLS_EXPOSURE_SCHEDULE"] = sch
                     errfile = outdir / "stderr.txt"
                     busy0 = busy_cpu_seconds()
                     t0 = time.time()
@@ -493,8 +504,8 @@ def main():
                    help="block sizes for variants that take blocksize= (default %(default)s)")
     r.add_argument("--schedules", nargs="+", default=["static"],
                    help="loop schedules for builds that read MAP_TOOLS_EXPOSURE_SCHEDULE "
-                        "(e.g. static dynamic,64 guided); threaded cases only "
-                        "(default %(default)s)")
+                        "(Stage 2 builds before step 11, e.g. static dynamic,64 guided); "
+                        "threaded cases only (default %(default)s)")
     r.add_argument("--rounds", type=int, default=3)
     r.add_argument("--fraction", type=float, default=6,
                    help="use 1/FRACTION of each speed-up slice (default %(default)s)")
