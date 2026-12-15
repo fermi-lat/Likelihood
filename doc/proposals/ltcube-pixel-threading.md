@@ -1405,7 +1405,7 @@ that caused it.
       Ubuntu 24.04.** Gold check at 1, 2, 4 and 8 threads: identical to
       gold. Sweep at 1 and 8 threads, static only. Block size flat; 8
       threads 5.7–6.6× one thread. Machines 4–6 skipped: the machines
-      agree.
+      agree. `dynamic,64` and 16 threads were checked in step 11.
 11. **Decide from the other machines: defaults, and tuning guidance.**
     Decisions (2026-12-14), from the conclusions in the results README:
     block size stays 2048 and internal; `fill_block` compiles in
@@ -1425,9 +1425,19 @@ that caused it.
       3.9% faster than the runtime `static`, the old default. The
       expected gain from dropping the runtime selection itself didn't
       show beyond the run-to-run noise (about ±10% between rounds).
-    - Still to do: the same checks on the Ryzen with 16 threads (guide
-      in `~/ltcube_ab/handoff/ryzen-step11-guide.md` on the development
-      laptop), release notes.
+    - **Checked on machine 3, the Ryzen (2026-12-15)**, from a fresh
+      clone of ScienceTools `e12c4f63` (`triad/step11-*`): week 286 at
+      1, 2, 4, 8 and 16 threads identical to each other and to gold.
+      Interleaved A/B at 8 and 16 threads (5 rounds): cubes identical;
+      compiled-in / runtime `dynamic,64` 1.000 at 8 threads and 1.008 at
+      16; runtime `static` 1.138 and 1.112, the largest static penalty
+      measured, which confirms `dynamic,64` on AMD without P/E cores.
+      Sweep at 1, 8 and 16 threads: block size flat (within 1.5%, so
+      2048 stays); 8 threads 7.5×, 16 threads 9.5–10.8× one thread (SMT
+      +35%). The guidance now recommends every logical CPU on your own
+      machine (`nthreads=0`): SMT helped on both non-hybrid machines
+      with it (+25%, +35%) and never slowed the fill.
+    - Still to do: release notes.
     - **Defaults.** Pick values that are good on every machine tested,
       not the best on one: the block size (the smallest within about 2%
       of the best everywhere, so the row list stays in L2 on small-cache

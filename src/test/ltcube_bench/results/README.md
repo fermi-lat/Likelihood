@@ -31,7 +31,7 @@ Step 10 order. "Gold" is the week-286 exactness check (`gold_check.py`).
 | dev | i7-11800H, 8 cores, 45 W, WSL | [gs66-fafnir](gs66-fafnir/) | 2026-11 | gold source | `sweep2`, `sweep3`, `schedcheck`, `reconf-ab` | development machine; see the plan's step 7–9 |
 | 1 | Core Ultra 7 165U, 2P+8E+2LP-E, 15 W, WSL | [CS-D-3003133](CS-D-3003133/) | 2026-12-03 | pass (0) | done: 1/8/12/14 threads, 3 schedules | done |
 | 2 | i7-10750H, 6 cores, 256 KB L2, WSL | [Lossend](Lossend/) | 2026-12-04 | threads pass; gold differs in 2 of 6 (glibc 2.31, see below) | done: 1/6/8/12 threads, 2 schedules (rerun after a harness fix) | done |
-| 3 | Ryzen 7 3700X, 8 cores / 16 threads, native Ubuntu 24.04 | [triad](triad/) | 2026-12-14 | pass (identical) | done: 1/8 threads, static only | done |
+| 3 | Ryzen 7 3700X, 8 cores / 16 threads, native Ubuntu 24.04 | [triad](triad/) | 2026-12-14, step 11 rerun 2026-12-15 | pass (identical, to 16 threads) | done: 1/8 threads, static only; step 11: 1/8/16 threads, compiled-in `dynamic,64` | done |
 | 4 | i5-8250U, 4 cores, 6 MB L3, WSL | | | | | skipped: machine 2 didn't want a smaller block |
 | 5 | i9-14900KF, 8P+16E, WSL | | | | | skipped: `nthreads` stays 1 by default |
 | 6 | i9 9th/10th gen | | | | | skipped: same design as machine 2 |
@@ -63,12 +63,16 @@ changes the result.
   more than about 3% from another size, so **no block-size parameter**.
 - **Schedule: compile in `schedule(dynamic,64)` and drop
   `MAP_TOOLS_EXPOSURE_SCHEDULE`.** It was faster than static on every
-  machine where both were run (by 1–10%, 4–10% on 165U and 10750H) and
+  machine where both were run (by 1–12%: 4–10% on the 165U and 10750H,
+  10–12% on the 3700X) and
   never slower on average; dropping the runtime selection removes its own cost
   (up to about 6%, step 7) as well. `guided` is no better outside the
   noise, and no machine wants a different schedule, so **no schedule
-  parameter**. Machine 3 wasn't measured with `dynamic,64`; check it
-  there when the compiled-in schedule is tested.
+  parameter**. Checked on machine 3 with the step-11 build (2026-12-15):
+  static is 14% slower than `dynamic,64` at 8 threads and 11% at 16
+  (27% on b1_p0 at 8), the largest gap measured, and the compiled-in
+  schedule is as fast as the runtime `dynamic,64` (geometric mean 1.000
+  at 8 threads, 1.008 at 16) with identical cubes.
 - **`nthreads` stays 1 by default**, per the plan; the guidance below
   says what to set.
 
@@ -79,7 +83,7 @@ in brackets):
 | Machine class | Measured on | Threads | Speed-up |
 |---|---|---|---|
 | Apple silicon laptop, 12 cores (8P+4E) | M4 Pro | 12 (all cores) | 8.6–8.9× (12–29×) |
-| Desktop, 8 cores | Ryzen 7 3700X, native Linux | 8 | 5.7–6.6× (7–13×) |
+| Desktop, 8 cores + SMT | Ryzen 7 3700X, native Linux | 16 (all logical CPUs) | 9.5–10.8× (12–21×) |
 | Laptop, 8 cores, 45 W | i7-11800H, WSL | 8 | 4.8–5.9× |
 | Laptop, 6 cores + SMT | i7-10750H, WSL | 12 (all logical CPUs) | 5.0–5.4× (8–15×) |
 | Laptop, 15 W hybrid (2P+8E+2LP) | Core Ultra 7 165U, WSL | 12 (one per core) | 3.5–3.9× (10–12×) |
@@ -87,9 +91,12 @@ in brackets):
 - Ask for as many threads as the machine has cores, counting P- and
   E-cores: on both hybrid machines every core beat 8 threads (+20% on
   the M4 Pro, +10–20% on the 165U).
-- SMT threads beyond the core count help a little or not at all: +25%
-  on the 10750H, nothing on the 165U. They never made the blocked loop
-  slower.
+- SMT threads beyond the core count help on machines whose cores are
+  all the same type: +25% on the 10750H, +35% on the 3700X (16 against
+  8 threads). On the hybrid 165U (SMT on its 2 P-cores only) they add
+  nothing. They never made the blocked loop slower, so on your own
+  machine every logical CPU (`nthreads=0`) was fastest or tied on
+  every machine where it was run (the dev machine wasn't run above 8).
 - Low-power laptops scale less than their core count suggests (15 W:
   about 3.5× on 12 cores); Apple silicon scales nearly linearly on its
   P-cores.
@@ -101,8 +108,9 @@ in brackets):
   gain is smallest for 1° bins without phi binning (`b1_p0`).
 
 **Still open, not blocking:** the 2.5.3 release on a Mac for the four
-configurations that differ from gold; `dynamic,64` and 16 threads on
-the 3700X (both can be checked with the compiled-in schedule).
+configurations that differ from gold. (`dynamic,64` and 16 threads on
+the 3700X were checked with the step-11 build on 2026-12-15; see
+[machine 3](#3-triad-ryzen-7-3700x).)
 
 ## Findings
 
@@ -121,7 +129,7 @@ build; on x86-64 Linux, also to the gold standard.
 |---|---|---|---|---|
 | 1 (165U) | 1, 2, 8, 14 | all 6 configurations | identical | 0 |
 | 2 (10750H) | 1, 2, 6, 8, 12 | all 6 configurations | 4 identical; b1_p10_z180 and b1_p10_z105 differ in 8 bins | 1 |
-| 3 (3700X) | 1, 2, 4, 8 | all 6 configurations | identical | 0 |
+| 3 (3700X) | 1, 2, 4, 8; step 11: 1, 2, 4, 8, 16 | all 6 configurations | identical | 0 |
 | M1, M2 (M4 Pro) | 1, 2, 4, 8, 12 | all 6 configurations | b0.5 identical; b1_p10_z180/z105 differ in 808/702 bins (max rel 1); b1_p0_z180/z105 in 1 bin (max rel 0.0024) | arm64: expected, reported as "Threads OK" |
 
 On machine 2 the 2.5.3 release, which has no threading code, gives the
@@ -164,6 +172,7 @@ configurations (`pool_sweep.py`). 1.000 is best; differences under about
 | M1 (M4 Pro) | 1.007 / 1.002 / 1.002 / **1.001** | 1.019 / 1.022 / **1.010** / 1.014 |
 | M2 (M4 Pro) | 1.008 / 1.002 / **1.000** / 1.001 | 1.030 / 1.024 / 1.019 / **1.016** |
 | 3 (3700X) | **1.005** / 1.013 / 1.010 / 1.011 | 8 threads: 1.045 / 1.024 / 1.009 / **1.005** |
+| 3 (3700X), step 11 | 1.005 / **1.004** / 1.010 / 1.006 | 8 and 16 threads, `dynamic,64`: 1.009 / 1.012 / 1.011 / **1.004** |
 | geometric mean, machines 1–3 and M | 1.012 / **1.007** / 1.015 / 1.012 | 1.042 / 1.033 / **1.021** / 1.022 |
 
 **So far:** 2048 holds. On the 165U it is the best serial size, and the
@@ -174,7 +183,9 @@ L2. A smaller block doesn't win, so machine 4 (i5-8250U), which was only
 needed if machine 2 suggested a smaller block, can be skipped. The M4
 Pro (16 MB L2 per P-core cluster) is flat: every size within 0.2% at
 1 thread and 3% pooled. The 3700X (512 KB L2 per core) is within 1.3%
-at 1 thread and 2.4% at 8 threads.
+at 1 thread and 2.4% at 8 threads; with the step-11 build
+(`dynamic,64`, up to 16 threads, two threads per L2) every size is
+within 1.5%. The geometric-mean row uses the step-10 sweeps.
 
 ### 3. Loop schedule
 
@@ -195,13 +206,18 @@ and how many cells beat static.
 | M1 (M4 Pro) | 12 | 0.956 (16/16) | 0.949 (16/16) |
 | M2 (M4 Pro) | 8 | 0.978 (12/16) | 0.965 (12/16) |
 | M2 (M4 Pro) | 12 | 0.965 (14/16) | 0.945 (14/16) |
+| 3 (3700X), step 11 A/B | 8 | 0.879 (4/4; static 1.138×) | not run |
+| 3 (3700X), step 11 A/B | 16 | 0.899 (4/4; static 1.112×) | not run |
 
 **So far:** `dynamic,64` is 4–6% faster than static at every thread
 count on the hybrid 165U, 4–10% faster on the 10750H, whose cores are all
 the same type (10% at 6 threads, 4% at 12, where hyperthreads share cores),
 1–4% faster on the M4 Pro (most at 12 threads, where the E-cores join),
-and not slower on the dev machine. Machine 3 ran `static` only, as the
-plan asks for machines without P/E cores, so it has no row here. The 10750H gains even at
+and not slower on the dev machine. Machine 3 ran `static` only in
+step 10; its rows come from the step-11 A/B (`step11-ab.txt`: block
+2048, 4 configurations, 5 interleaved rounds, the previous build with
+the runtime schedule against the compiled-in one), where `dynamic,64`
+wins by 10–12%, 27% on b1_p0 at 8 threads, the most of any machine. The 10750H gains even at
 6 threads, one per core, so static's loss comes from uneven work between
 blocks, not only from unequal cores. That makes it the clear choice for
 the compiled-in schedule. `guided` is as good at
@@ -241,8 +257,8 @@ per P-core, 12 adds the 4 E-cores:
 | b0.5_p0_z180 | 25.6 s | 11.2 s | 7.2× (16.5×) | 8.7× (20.1×) |
 | b0.5_p10_z180 | 23.4 s | 7.1 s | 7.7× (25.4×) | 8.9× (29.3×) |
 
-Ryzen 7 3700X (machine 3, `static`, best block), native Linux; 8
-threads is one per core (16 wasn't run):
+Ryzen 7 3700X (machine 3, step 10: `static`, best block), native
+Linux; 8 threads is one per core (16 wasn't run):
 
 | Config | noomp t1 | current t1 | 8 threads |
 |---|---|---|---|
@@ -250,6 +266,16 @@ threads is one per core (16 wasn't run):
 | b1_p10_z180 | 46.8 s | 24.3 s | 6.4× (12.4×) |
 | b0.5_p0_z180 | 50.3 s | 29.1 s | 6.6× (11.4×) |
 | b0.5_p10_z180 | 45.4 s | 22.1 s | 6.6× (13.5×) |
+
+The same machine with the step-11 build (`step11-sweep`, compiled-in
+`dynamic,64`, best block); 16 threads is every logical CPU:
+
+| Config | noomp t1 | current t1 | 8 threads | 16 threads |
+|---|---|---|---|---|
+| b1_p0_z180 | 69.7 s | 55.6 s | 7.5× (9.3×) | 9.5× (11.9×) |
+| b1_p10_z180 | 48.6 s | 25.2 s | 7.5× (14.5×) | 10.5× (20.3×) |
+| b0.5_p0_z180 | 51.6 s | 29.3 s | 7.5× (13.2×) | 9.6× (16.9×) |
+| b0.5_p10_z180 | 45.4 s | 23.0 s | 7.5× (14.7×) | 10.8× (21.3×) |
 
 Same cases on both machines (block 2048, static; dev from `reconf-ab`,
 which was the Stage 2 code of 2026-11-23):
@@ -295,13 +321,16 @@ which was the Stage 2 code of 2026-11-23):
   The full tool, b1_p10_z180 on week 286 at 1 thread, takes 12.4 s,
   against 26.8 s on the 165U and 48.5 s on the 10750H.
 - 3700X: 8 identical cores without Windows underneath give 5.7–6.6×
-  over one thread, between the 10750H (4.1× at 6 cores) and the M4
-  Pro's P-cores (7.2–7.7×). At one thread it gains least from the
+  over one thread with `static` (step 10) and 7.5× with `dynamic,64`
+  (step 11), as good as the M4 Pro's P-cores (7.2–7.7×). SMT adds 27–45%
+  (16 threads: 9.5–10.8×, 12–21× over `noomp`), the best result on any
+  machine with SMT. At one thread it gains least from the
   blocked loop of any machine: 1.25× (b1_p0) to 2.05× over `noomp`,
   where the others gain 1.3–3.5×. Every block size gives the same
   time, so it isn't the block falling out of L2; the per-core speed is
   simply low on this loop. The full tool, b1_p10_z180 on week 286 at
-  1 thread, takes 41.6 s, and 7.3 s at 8 threads.
+  1 thread, takes 41.6 s, and 7.3 s at 8 threads (step 10, static);
+  with the step-11 build 41.1 s, 6.8 s at 8 and 5.3 s at 16 threads.
 
 ### 5. Stage 1 at high thread counts
 
@@ -348,9 +377,11 @@ shows it too once the slower cores join.
 
 On the 3700X at 8 threads (one per core) stage1 takes 17.7, 8.2, 13.8
 and 10.6 s for the four configurations, 1.9–3.1× slower than
-`current`, like the 10750H. It wasn't run above 8 threads, so whether a
-native machine with identical cores slows down with SMT threads stays
-open; it doesn't affect the shipped code.
+`current` with `static`, like the 10750H. The step-11 sweep ran it at
+16 threads too: 13.5, 7.5, 14.6 and 9.5 s, against 17.6, 8.4, 14.5 and
+10.6 s at 8. So on a native machine with identical cores, SMT threads
+don't slow stage1 down; it just stays 2.5–4.7× slower than `current`
+at 16 threads.
 
 The cost grows with the number of rows, so it is a per-region cost:
 with every vCPU busy, threads wait at each region's barrier for one that
@@ -377,6 +408,7 @@ other load.
 | M1 (M4 Pro) | median 0.19, max 3.19 cores; 99 of 384 runs left out | 1.00 (1.01) / 1.04 (1.14) / 1.03 (1.12) |
 | M2 (M4 Pro) | median 0.44, max 2.82 cores; 179 of 384 runs left out | 1.00 (1.02) / 1.05 (1.14) / 1.03 (1.28) |
 | 3 (3700X) | median 0.01, max 0.03 cores; none left out (Docker containers paused) | 1.02 (1.04) / 1.03 (1.08) / – |
+| 3 (3700X), step 11 | median 0.17, max 1.00 cores; 12 of 192 runs left out (containers paused, mail server running) | t1 / t8 / t16: 1.02 (1.03) / 1.01 (1.04) / 1.02 (1.04) |
 
 On macOS the background figure covers the whole machine, not just a
 Linux VM. M2 was busier, but the two Macs agree within 1–4% in almost
@@ -462,6 +494,29 @@ the sweep. Details in [notes.txt](triad/notes.txt).
   [blocksweep-pooled.txt](triad/blocksweep-pooled.txt)). Native Linux
   reports the cores correctly, so the defaults left out 16 threads;
   pass `--threads` explicitly to include the SMT count.
+
+Step 11 rerun, 2026-12-15, from a fresh clone of ScienceTools
+`e12c4f63` (map_tools `9933a0c`, Likelihood `fd808e99`), following the
+step-11 guide; 20 containers paused and 3 Minecraft servers stopped,
+the mail server left running
+([step11-notes.txt](triad/step11-notes.txt)).
+
+- Gold check at 1, 2, 4, 8 and 16 threads: every cube identical to the
+  1-thread cube and to gold; peak RSS the same at every thread count
+  ([step11-w286-check.txt](triad/step11-w286-check.txt)).
+- Schedule A/B at 8 and 16 threads, 5 interleaved rounds, block 2048:
+  the previous build with `MAP_TOOLS_EXPOSURE_SCHEDULE=dynamic,64`
+  and with `static`, against the compiled-in build. Cubes identical in
+  all 16 comparisons. Compiled-in / runtime `dynamic,64`: geometric
+  mean 1.000 at 8 threads and 1.008 at 16 (each configuration within
+  4%); runtime `static` 1.138 and 1.112 ([step11-ab.txt](triad/step11-ab.txt)).
+  As on the dev machine, removing the runtime selection gave no
+  measurable gain of its own.
+- Trial: one round at 1/60 ([step11-trial.txt](triad/step11-trial.txt)).
+- Sweep: `--threads 1 8 16`, 192 runs
+  ([step11-sweep.txt](triad/step11-sweep.txt),
+  [step11-sweep-pooled.txt](triad/step11-sweep-pooled.txt)). Block
+  size flat (within 1.5%); 16 threads fastest in every configuration.
 
 ## Setup lessons
 
