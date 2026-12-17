@@ -1,0 +1,13 @@
+keep-awake: holding a Windows power request (screen stays on)
+Reading /home/tstephen/miniconda3/envs/fermidev/share/fermitools/data/Likelihood/outref/lat_spacecraft_weekly_w286_p310_v001.fits ...
+8 run(s) x 1 repeat(s), runner gtltcube, env FT-2.5.3, slice 406685155.6320159 - 407288508.0853061
+  b1_p0_z105     t=None repeat 0:     17.92 s      49.2 MB
+  b1_p0_z180     t=None repeat 0:     18.70 s      49.0 MB
+  b0.5_p0_z105   t=None repeat 0:    100.75 s     138.2 MB
+  b0.5_p0_z180   t=None repeat 0:    101.87 s     138.1 MB
+  b1_p10_z105    t=None repeat 0:    128.59 s     274.3 MB
+  b1_p10_z180    t=None repeat 0:    132.80 s     274.1 MB
+  b0.5_p10_z180  t=None repeat 0:    375.74 s    1038.2 MB
+  b0.5_p10_z105  t=None repeat 0:    401.90 s    1038.2 MB
+
+results: /home/tstephen/ST/current/ScienceTools/src/Likelihood/src/test/ltcube_bench/results/gs66-fafnir/release-w286-ft253.json

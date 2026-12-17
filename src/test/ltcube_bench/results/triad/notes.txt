@@ -1,0 +1,7 @@
+ldd (Ubuntu GLIBC 2.39-0ubuntu8.13) 2.39
+Native Linux (Ubuntu 24.04), not WSL. AMD Ryzen 7 3700X, 8 cores / 16 threads.
+Server running 24 Docker containers. They were left running for the gold check
+(step 8) and paused (docker pause) for the trial and full runs (steps 9-10);
+background load during the timed runs was median 0.01 cores, max 0.04.
+Default thread counts used (1 and 8); no --schedules (no P/E cores).
+Trial: current t1 is 1.96x noomp, below the 2.5-3.5x seen on other machines.

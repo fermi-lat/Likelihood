@@ -1,0 +1,15 @@
+trial: AMD Ryzen 7 3700X 8-Core Processor (8 cores), Linux-7.0.0-43-generic-x86_64-with-glibc2.39, 1/60 slices, 1 rounds
+background load: median 0.01 cores, max 0.04; 0 of 11 runs above 0.5 cores left out (marked *)
+
+b1_p10_z180 (970 intervals): load() median, speed-up vs noomp (4.28 s)
+  noomp    t1   bNone   static          4.28 s    1.00x   [4.28]
+  current  t1   b1024   static          2.29 s    1.87x   +4.9% vs best block   [2.29]
+  current  t1   b2048   static          2.18 s    1.96x   +0.0% vs best block   [2.18]
+  current  t1   b4096   static          2.32 s    1.84x   +6.3% vs best block   [2.32]
+  current  t1   b8192   static          2.31 s    1.85x   +6.0% vs best block   [2.31]
+  current  t8   b1024   static          0.37 s   11.67x  +15.3% vs best block   [0.37]
+  current  t8   b2048   static          0.37 s   11.45x  +17.5% vs best block   [0.37]
+  current  t8   b4096   static          0.37 s   11.59x  +16.2% vs best block   [0.37]
+  current  t8   b8192   static          0.32 s   13.46x   +0.0% vs best block   [0.32]
+  stage1   t1   bNone   static          4.21 s    1.02x   [4.21]
+  stage1   t8   bNone   static          0.75 s    5.69x   [0.75]

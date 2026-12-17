@@ -153,6 +153,11 @@ else()
   target_compile_definitions(test_Likelihood PRIVATE TRAP_FPE)
 endif()
 
+# gtltcube benchmark driver (doc/proposals/ltcube-pixel-threading.md).
+# Built in the development tree only; deliberately not installed.
+add_executable(bench_ltcube src/test/bench_ltcube.cxx)
+target_link_libraries(bench_ltcube PRIVATE Likelihood st_facilities)
+
 ###############################################################
 # Installation
 ###############################################################

@@ -1,0 +1,37 @@
+keep-awake: holding a Windows power request (screen stays on)
+Reading /home/tstephen/miniconda3/envs/fermidev/share/fermitools/data/Likelihood/outref/lat_spacecraft_weekly_w286_p310_v001.fits ...
+32 run(s) x 1 repeat(s), runner gtltcube, env fermidev, slice 406685155.6320159 - 407288508.0853061
+  b1_p0_z180     t=1    repeat 0:     11.93 s      48.9 MB
+  b1_p0_z180     t=2    repeat 0:      7.32 s      48.8 MB
+  b1_p0_z180     t=4    repeat 0:      4.16 s      49.0 MB
+  b1_p0_z180     t=8    repeat 0:      3.46 s      48.9 MB
+  b1_p0_z105     t=1    repeat 0:     10.61 s      49.0 MB
+  b1_p0_z105     t=2    repeat 0:      6.46 s      49.2 MB
+  b1_p0_z105     t=4    repeat 0:      3.86 s      48.9 MB
+  b1_p0_z105     t=8    repeat 0:      3.41 s      48.9 MB
+  b1_p10_z180    t=1    repeat 0:     86.06 s     274.1 MB
+  b1_p10_z180    t=2    repeat 0:     54.32 s     273.9 MB
+  b1_p10_z180    t=4    repeat 0:     30.21 s     274.1 MB
+  b1_p10_z180    t=8    repeat 0:     25.50 s     274.0 MB
+  b1_p10_z105    t=1    repeat 0:     63.50 s     274.3 MB
+  b1_p10_z105    t=2    repeat 0:     40.97 s     274.1 MB
+  b1_p10_z105    t=4    repeat 0:     24.89 s     273.9 MB
+  b1_p10_z105    t=8    repeat 0:     24.51 s     274.1 MB
+  b0.5_p0_z180   t=1    repeat 0:     76.55 s     137.8 MB
+  b0.5_p0_z180   t=2    repeat 0:     56.43 s     138.0 MB
+  b0.5_p0_z180   t=4    repeat 0:     37.60 s     138.0 MB
+  b0.5_p0_z180   t=8    repeat 0:     33.02 s     137.9 MB
+  b0.5_p0_z105   t=1    repeat 0:     72.29 s     138.0 MB
+  b0.5_p0_z105   t=2    repeat 0:     49.34 s     137.7 MB
+  b0.5_p0_z105   t=4    repeat 0:     32.61 s     137.6 MB
+  b0.5_p0_z105   t=8    repeat 0:     28.60 s     137.9 MB
+  b0.5_p10_z180  t=1    repeat 0:    383.70 s    1037.7 MB
+  b0.5_p10_z180  t=2    repeat 0:    264.77 s    1037.9 MB
+  b0.5_p10_z180  t=4    repeat 0:    168.46 s    1038.0 MB
+  b0.5_p10_z180  t=8    repeat 0:    133.49 s    1037.9 MB
+  b0.5_p10_z105  t=1    repeat 0:    323.60 s    1037.9 MB
+  b0.5_p10_z105  t=2    repeat 0:    221.33 s    1037.8 MB
+  b0.5_p10_z105  t=4    repeat 0:    140.33 s    1037.8 MB
+  b0.5_p10_z105  t=8    repeat 0:    123.77 s    1037.9 MB
+
+results: /home/tstephen/ST/current/ScienceTools/src/Likelihood/src/test/ltcube_bench/results/gs66-fafnir/stage1-w286.json

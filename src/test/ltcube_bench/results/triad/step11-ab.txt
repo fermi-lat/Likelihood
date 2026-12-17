@@ -1,0 +1,148 @@
+r0 b1_p0_z180     t8   old/static          9.71 s
+r0 b1_p0_z180     t16  old/static          7.03 s
+r0 b1_p0_z180     t16  new/built-in        5.92 s
+r0 b1_p0_z180     t8   old/dynamic,64      7.47 s
+r0 b1_p0_z180     t8   new/built-in        7.38 s
+r0 b1_p0_z180     t16  old/dynamic,64      5.98 s
+r0 b1_p10_z180    t8   old/dynamic,64      3.34 s
+r0 b1_p10_z180    t16  old/dynamic,64      2.33 s
+r0 b1_p10_z180    t8   old/static          3.87 s
+r0 b1_p10_z180    t8   new/built-in        3.41 s
+r0 b1_p10_z180    t16  new/built-in        2.41 s
+r0 b1_p10_z180    t16  old/static          2.62 s
+r0 b0.5_p0_z180   t8   old/static          4.32 s
+r0 b0.5_p0_z180   t16  new/built-in        3.08 s
+r0 b0.5_p0_z180   t8   new/built-in        3.96 s
+r0 b0.5_p0_z180   t16  old/static          3.38 s
+r0 b0.5_p0_z180   t8   old/dynamic,64      3.98 s
+r0 b0.5_p0_z180   t16  old/dynamic,64      3.11 s
+r0 b0.5_p10_z180  t16  new/built-in        2.17 s
+r0 b0.5_p10_z180  t16  old/dynamic,64      2.15 s
+r0 b0.5_p10_z180  t8   old/static          3.45 s
+r0 b0.5_p10_z180  t8   old/dynamic,64      3.07 s
+r0 b0.5_p10_z180  t8   new/built-in        3.11 s
+r0 b0.5_p10_z180  t16  old/static          2.26 s
+r1 b1_p0_z180     t16  new/built-in        6.02 s
+r1 b1_p0_z180     t16  old/static          6.94 s
+r1 b1_p0_z180     t8   new/built-in        7.44 s
+r1 b1_p0_z180     t8   old/dynamic,64      7.52 s
+r1 b1_p0_z180     t16  old/dynamic,64      6.01 s
+r1 b1_p0_z180     t8   old/static          9.49 s
+r1 b1_p10_z180    t8   old/static          3.89 s
+r1 b1_p10_z180    t16  old/static          2.70 s
+r1 b1_p10_z180    t16  old/dynamic,64      2.38 s
+r1 b1_p10_z180    t8   new/built-in        3.40 s
+r1 b1_p10_z180    t16  new/built-in        2.41 s
+r1 b1_p10_z180    t8   old/dynamic,64      3.40 s
+r1 b0.5_p0_z180   t8   new/built-in        3.94 s
+r1 b0.5_p0_z180   t8   old/static          4.24 s
+r1 b0.5_p0_z180   t16  new/built-in        3.06 s
+r1 b0.5_p0_z180   t16  old/dynamic,64      3.12 s
+r1 b0.5_p0_z180   t8   old/dynamic,64      3.97 s
+r1 b0.5_p0_z180   t16  old/static          3.33 s
+r1 b0.5_p10_z180  t16  new/built-in        2.16 s
+r1 b0.5_p10_z180  t16  old/static          2.42 s
+r1 b0.5_p10_z180  t8   old/dynamic,64      3.10 s
+r1 b0.5_p10_z180  t8   old/static          3.32 s
+r1 b0.5_p10_z180  t16  old/dynamic,64      2.09 s
+r1 b0.5_p10_z180  t8   new/built-in        3.10 s
+r2 b1_p0_z180     t8   new/built-in        7.51 s
+r2 b1_p0_z180     t16  new/built-in        5.86 s
+r2 b1_p0_z180     t16  old/dynamic,64      6.02 s
+r2 b1_p0_z180     t8   old/dynamic,64      7.54 s
+r2 b1_p0_z180     t8   old/static          9.49 s
+r2 b1_p0_z180     t16  old/static          7.20 s
+r2 b1_p10_z180    t16  old/static          2.50 s
+r2 b1_p10_z180    t16  new/built-in        2.41 s
+r2 b1_p10_z180    t8   new/built-in        3.42 s
+r2 b1_p10_z180    t8   old/dynamic,64      3.43 s
+r2 b1_p10_z180    t8   old/static          3.75 s
+r2 b1_p10_z180    t16  old/dynamic,64      2.37 s
+r2 b0.5_p0_z180   t16  old/dynamic,64      3.13 s
+r2 b0.5_p0_z180   t8   old/dynamic,64      3.98 s
+r2 b0.5_p0_z180   t8   old/static          4.42 s
+r2 b0.5_p0_z180   t16  old/static          3.35 s
+r2 b0.5_p0_z180   t8   new/built-in        3.89 s
+r2 b0.5_p0_z180   t16  new/built-in        3.05 s
+r2 b0.5_p10_z180  t8   old/dynamic,64      3.08 s
+r2 b0.5_p10_z180  t16  old/dynamic,64      2.08 s
+r2 b0.5_p10_z180  t8   new/built-in        3.04 s
+r2 b0.5_p10_z180  t16  old/static          2.38 s
+r2 b0.5_p10_z180  t16  new/built-in        2.17 s
+r2 b0.5_p10_z180  t8   old/static          3.45 s
+r3 b1_p0_z180     t8   old/static          9.98 s
+r3 b1_p0_z180     t16  old/dynamic,64      6.05 s
+r3 b1_p0_z180     t16  new/built-in        5.90 s
+r3 b1_p0_z180     t16  old/static          6.90 s
+r3 b1_p0_z180     t8   old/dynamic,64      7.50 s
+r3 b1_p0_z180     t8   new/built-in        7.45 s
+r3 b1_p10_z180    t8   old/dynamic,64      3.33 s
+r3 b1_p10_z180    t8   new/built-in        3.41 s
+r3 b1_p10_z180    t16  new/built-in        2.42 s
+r3 b1_p10_z180    t8   old/static          3.75 s
+r3 b1_p10_z180    t16  old/dynamic,64      2.35 s
+r3 b1_p10_z180    t16  old/static          2.63 s
+r3 b0.5_p0_z180   t8   old/static          4.34 s
+r3 b0.5_p0_z180   t16  old/dynamic,64      3.12 s
+r3 b0.5_p0_z180   t8   new/built-in        3.91 s
+r3 b0.5_p0_z180   t16  new/built-in        3.09 s
+r3 b0.5_p0_z180   t16  old/static          3.32 s
+r3 b0.5_p0_z180   t8   old/dynamic,64      3.96 s
+r3 b0.5_p10_z180  t16  new/built-in        2.19 s
+r3 b0.5_p10_z180  t8   new/built-in        3.10 s
+r3 b0.5_p10_z180  t16  old/dynamic,64      2.13 s
+r3 b0.5_p10_z180  t8   old/dynamic,64      3.07 s
+r3 b0.5_p10_z180  t16  old/static          2.31 s
+r3 b0.5_p10_z180  t8   old/static          3.31 s
+r4 b1_p0_z180     t16  old/dynamic,64      6.06 s
+r4 b1_p0_z180     t8   old/dynamic,64      7.49 s
+r4 b1_p0_z180     t16  new/built-in        5.91 s
+r4 b1_p0_z180     t16  old/static          7.02 s
+r4 b1_p0_z180     t8   new/built-in        7.50 s
+r4 b1_p0_z180     t8   old/static          9.23 s
+r4 b1_p10_z180    t16  old/static          2.57 s
+r4 b1_p10_z180    t8   old/static          3.71 s
+r4 b1_p10_z180    t8   old/dynamic,64      3.38 s
+r4 b1_p10_z180    t16  new/built-in        2.41 s
+r4 b1_p10_z180    t8   new/built-in        3.41 s
+r4 b1_p10_z180    t16  old/dynamic,64      2.36 s
+r4 b0.5_p0_z180   t8   old/dynamic,64      3.97 s
+r4 b0.5_p0_z180   t8   old/static          4.43 s
+r4 b0.5_p0_z180   t16  old/static          3.26 s
+r4 b0.5_p0_z180   t16  old/dynamic,64      3.10 s
+r4 b0.5_p0_z180   t16  new/built-in        3.08 s
+r4 b0.5_p0_z180   t8   new/built-in        3.93 s
+r4 b0.5_p10_z180  t16  new/built-in        2.17 s
+r4 b0.5_p10_z180  t8   old/dynamic,64      3.05 s
+r4 b0.5_p10_z180  t16  old/dynamic,64      2.09 s
+r4 b0.5_p10_z180  t16  old/static          2.23 s
+r4 b0.5_p10_z180  t8   old/static          3.36 s
+r4 b0.5_p10_z180  t8   new/built-in        3.10 s
+
+exactness (round 0 cubes, compare_ltcubes.py --data-only)
+  b1_p0_z180     t8   new = old/dynamic,64 identical
+  b1_p0_z180     t8   new = old/static     identical
+  b1_p0_z180     t16  new = old/dynamic,64 identical
+  b1_p0_z180     t16  new = old/static     identical
+  b0.5_p0_z180   t8   new = old/dynamic,64 identical
+  b0.5_p0_z180   t8   new = old/static     identical
+  b0.5_p0_z180   t16  new = old/dynamic,64 identical
+  b0.5_p0_z180   t16  new = old/static     identical
+  b1_p10_z180    t8   new = old/dynamic,64 identical
+  b1_p10_z180    t8   new = old/static     identical
+  b1_p10_z180    t16  new = old/dynamic,64 identical
+  b1_p10_z180    t16  new = old/static     identical
+  b0.5_p10_z180  t8   new = old/dynamic,64 identical
+  b0.5_p10_z180  t8   new = old/static     identical
+  b0.5_p10_z180  t16  new = old/dynamic,64 identical
+  b0.5_p10_z180  t16  new = old/static     identical
+
+median load() and ratio to old/dynamic,64
+t8   b1_p0_z180     old/dynamic,64   7.50 (1.000)  old/static   9.49 (1.266)  new/built-in   7.45 (0.993)
+t8   b0.5_p0_z180   old/dynamic,64   3.97 (1.000)  old/static   4.34 (1.091)  new/built-in   3.93 (0.989)
+t8   b1_p10_z180    old/dynamic,64   3.38 (1.000)  old/static   3.75 (1.111)  new/built-in   3.41 (1.009)
+t8   b0.5_p10_z180  old/dynamic,64   3.07 (1.000)  old/static   3.36 (1.094)  new/built-in   3.10 (1.009)
+t16  b1_p0_z180     old/dynamic,64   6.02 (1.000)  old/static   7.02 (1.167)  new/built-in   5.91 (0.983)
+t16  b0.5_p0_z180   old/dynamic,64   3.12 (1.000)  old/static   3.33 (1.068)  new/built-in   3.08 (0.988)
+t16  b1_p10_z180    old/dynamic,64   2.36 (1.000)  old/static   2.62 (1.113)  new/built-in   2.41 (1.023)
+t16  b0.5_p10_z180  old/dynamic,64   2.09 (1.000)  old/static   2.31 (1.102)  new/built-in   2.17 (1.038)

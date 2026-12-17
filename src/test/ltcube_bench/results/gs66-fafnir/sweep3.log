@@ -1,0 +1,19 @@
+sweep3: 11th Gen Intel(R) Core(TM) i7-11800H @ 2.30GHz (8 cores), Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.39, 1/6 slices, 4 rounds
+
+b1_p0_z180 (89518 intervals): load() median, speed-up vs noomp (60.51 s)
+  noomp    t1   bNone   static         60.51 s    1.00x   [60.45, 58.73, 61.07, 60.57]
+  stage1   t1   bNone   static         58.97 s    1.03x   [57.08, 59.20, 58.74, 60.76]
+  stage1   t8   bNone   static         22.17 s    2.73x   [24.94, 22.98, 17.91, 21.37]
+  stage2   t1   b2048   static         39.52 s    1.53x   +1.0% vs best block   [39.95, 39.09, 38.49, 40.98]
+  stage2   t1   b4096   static         39.11 s    1.55x   +0.0% vs best block   [39.30, 38.92, 38.79, 39.55]
+  stage2   t8   b2048   static          7.69 s    7.87x   +0.0% vs best block   [7.58, 7.68, 8.09, 7.70]
+  stage2   t8   b4096   static          7.96 s    7.60x   +3.5% vs best block   [10.39, 8.02, 7.57, 7.90]
+
+b1_p10_z180 (10800 intervals): load() median, speed-up vs noomp (55.12 s)
+  noomp    t1   bNone   static         55.12 s    1.00x   [57.48, 54.44, 55.80, 54.08]
+  stage1   t1   bNone   static         55.39 s    1.00x   [54.73, 56.05, 52.48, 56.22]
+  stage1   t8   bNone   static         17.02 s    3.24x   [21.16, 15.91, 18.13, 15.40]
+  stage2   t1   b2048   static         19.53 s    2.82x   +0.5% vs best block   [19.91, 19.64, 19.41, 19.05]
+  stage2   t1   b4096   static         19.43 s    2.84x   +0.0% vs best block   [19.09, 19.58, 19.28, 19.63]
+  stage2   t8   b2048   static          3.62 s   15.23x   +4.2% vs best block   [4.07, 3.40, 3.69, 3.54]
+  stage2   t8   b4096   static          3.47 s   15.87x   +0.0% vs best block   [3.66, 3.75, 3.25, 3.29]

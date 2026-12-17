@@ -1,0 +1,282 @@
+{
+  "tag": "w286",
+  "environment": {
+    "host": "CS-D-3003133",
+    "cpu": "Intel(R) Core(TM) Ultra 7 165U",
+    "ncpu": 14,
+    "physical_cores": 7,
+    "core_types": null,
+    "machine": "x86_64",
+    "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "conda_env": "fermidev",
+    "conda_prefix": "/home/tstephen/anaconda3/envs/fermidev",
+    "gtltcube": "/home/tstephen/anaconda3/envs/fermidev/bin/gtltcube",
+    "omp_num_threads": null,
+    "git_head": "a9656a38d1b930dc7e629ebc2f7f60784275964d+dirty",
+    "date": "2026-12-03T14:21:40-0700"
+  },
+  "scfile": "/home/tstephen/ltcube_work/data/lat_spacecraft_weekly_w286_p310_v001.fits",
+  "gold": "/home/tstephen/ltcube_work/data/ltcube_w286",
+  "gold_must_match": true,
+  "threads": [
+    1,
+    2,
+    8,
+    14
+  ],
+  "configs": {
+    "b1_p0_z180": {
+      "threads": {
+        "2": true,
+        "8": true,
+        "14": true
+      },
+      "gold": {
+        "identical": true,
+        "hdus": {
+          "EXPOSURE": {
+            "shape_a": [
+              49152,
+              40
+            ],
+            "shape_b": [
+              49152,
+              40
+            ],
+            "n_bins": 1966080,
+            "n_diff": 0,
+            "max_abs": 0.0,
+            "max_rel": 0.0,
+            "first_diff_row": null
+          },
+          "WEIGHTED_EXPOSURE": {
+            "shape_a": [
+              49152,
+              40
+            ],
+            "shape_b": [
+              49152,
+              40
+            ],
+            "n_bins": 1966080,
+            "n_diff": 0,
+            "max_abs": 0.0,
+            "max_rel": 0.0,
+            "first_diff_row": null
+          }
+        }
+      }
+    },
+    "b1_p0_z105": {
+      "threads": {
+        "2": true,
+        "8": true,
+        "14": true
+      },
+      "gold": {
+        "identical": true,
+        "hdus": {
+          "EXPOSURE": {
+            "shape_a": [
+              49152,
+              40
+            ],
+            "shape_b": [
+              49152,
+              40
+            ],
+            "n_bins": 1966080,
+            "n_diff": 0,
+            "max_abs": 0.0,
+            "max_rel": 0.0,
+            "first_diff_row": null
+          },
+          "WEIGHTED_EXPOSURE": {
+            "shape_a": [
+              49152,
+              40
+            ],
+            "shape_b": [
+              49152,
+              40
+            ],
+            "n_bins": 1966080,
+            "n_diff": 0,
+            "max_abs": 0.0,
+            "max_rel": 0.0,
+            "first_diff_row": null
+          }
+        }
+      }
+    },
+    "b1_p10_z180": {
+      "threads": {
+        "2": true,
+        "8": true,
+        "14": true
+      },
+      "gold": {
+        "identical": true,
+        "hdus": {
+          "EXPOSURE": {
+            "shape_a": [
+              49152,
+              440
+            ],
+            "shape_b": [
+              49152,
+              440
+            ],
+            "n_bins": 21626880,
+            "n_diff": 0,
+            "max_abs": 0.0,
+            "max_rel": 0.0,
+            "first_diff_row": null
+          },
+          "WEIGHTED_EXPOSURE": {
+            "shape_a": [
+              49152,
+              440
+            ],
+            "shape_b": [
+              49152,
+              440
+            ],
+            "n_bins": 21626880,
+            "n_diff": 0,
+            "max_abs": 0.0,
+            "max_rel": 0.0,
+            "first_diff_row": null
+          }
+        }
+      }
+    },
+    "b1_p10_z105": {
+      "threads": {
+        "2": true,
+        "8": true,
+        "14": true
+      },
+      "gold": {
+        "identical": true,
+        "hdus": {
+          "EXPOSURE": {
+            "shape_a": [
+              49152,
+              440
+            ],
+            "shape_b": [
+              49152,
+              440
+            ],
+            "n_bins": 21626880,
+            "n_diff": 0,
+            "max_abs": 0.0,
+            "max_rel": 0.0,
+            "first_diff_row": null
+          },
+          "WEIGHTED_EXPOSURE": {
+            "shape_a": [
+              49152,
+              440
+            ],
+            "shape_b": [
+              49152,
+              440
+            ],
+            "n_bins": 21626880,
+            "n_diff": 0,
+            "max_abs": 0.0,
+            "max_rel": 0.0,
+            "first_diff_row": null
+          }
+        }
+      }
+    },
+    "b0.5_p0_z180": {
+      "threads": {
+        "2": true,
+        "8": true,
+        "14": true
+      },
+      "gold": {
+        "identical": true,
+        "hdus": {
+          "EXPOSURE": {
+            "shape_a": [
+              196608,
+              40
+            ],
+            "shape_b": [
+              196608,
+              40
+            ],
+            "n_bins": 7864320,
+            "n_diff": 0,
+            "max_abs": 0.0,
+            "max_rel": 0.0,
+            "first_diff_row": null
+          },
+          "WEIGHTED_EXPOSURE": {
+            "shape_a": [
+              196608,
+              40
+            ],
+            "shape_b": [
+              196608,
+              40
+            ],
+            "n_bins": 7864320,
+            "n_diff": 0,
+            "max_abs": 0.0,
+            "max_rel": 0.0,
+            "first_diff_row": null
+          }
+        }
+      }
+    },
+    "b0.5_p0_z105": {
+      "threads": {
+        "2": true,
+        "8": true,
+        "14": true
+      },
+      "gold": {
+        "identical": true,
+        "hdus": {
+          "EXPOSURE": {
+            "shape_a": [
+              196608,
+              40
+            ],
+            "shape_b": [
+              196608,
+              40
+            ],
+            "n_bins": 7864320,
+            "n_diff": 0,
+            "max_abs": 0.0,
+            "max_rel": 0.0,
+            "first_diff_row": null
+          },
+          "WEIGHTED_EXPOSURE": {
+            "shape_a": [
+              196608,
+              40
+            ],
+            "shape_b": [
+              196608,
+              40
+            ],
+            "n_bins": 7864320,
+            "n_diff": 0,
+            "max_abs": 0.0,
+            "max_rel": 0.0,
+            "first_diff_row": null
+          }
+        }
+      }
+    }
+  },
+  "status": 0
+}

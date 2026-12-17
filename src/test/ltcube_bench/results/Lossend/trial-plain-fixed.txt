@@ -1,0 +1,20 @@
+trial-plain-fixed: Intel(R) Core(TM) i7-10750H CPU @ 2.60GHz (6 cores), Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.31, 1/60 slices, 1 rounds
+background load: median 0.04 cores, max 0.06; 0 of 16 runs above 0.5 cores left out (marked *); WSL: Windows-side load isn't visible
+
+b1_p10_z180 (970 intervals): load() median, speed-up vs noomp (6.25 s)
+  noomp    t1   bNone   static          6.25 s    1.00x   [6.25]
+  current  t1   b1024   static          2.37 s    2.64x   +6.2% vs best block   [2.37]
+  current  t1   b2048   static          2.34 s    2.66x   +5.0% vs best block   [2.34]
+  current  t1   b4096   static          2.23 s    2.80x   +0.0% vs best block   [2.23]
+  current  t1   b8192   static          2.36 s    2.65x   +5.7% vs best block   [2.36]
+  current  t6   b1024   static          0.76 s    8.23x  +47.9% vs best block   [0.76]
+  current  t6   b2048   static          0.64 s    9.81x  +24.0% vs best block   [0.64]
+  current  t6   b4096   static          0.51 s   12.17x   +0.0% vs best block   [0.51]
+  current  t6   b8192   static          0.63 s    9.94x  +22.4% vs best block   [0.63]
+  current  t12  b1024   static          0.42 s   14.99x   +0.0% vs best block   [0.42]
+  current  t12  b2048   static          0.42 s   14.99x   +0.0% vs best block   [0.42]
+  current  t12  b4096   static          0.44 s   14.15x   +5.9% vs best block   [0.44]
+  current  t12  b8192   static          0.45 s   14.00x   +7.1% vs best block   [0.45]
+  stage1   t1   bNone   static          6.53 s    0.96x   [6.53]
+  stage1   t6   bNone   static          2.33 s    2.68x   [2.33]
+  stage1   t12  bNone   static          1.46 s    4.28x   [1.46]

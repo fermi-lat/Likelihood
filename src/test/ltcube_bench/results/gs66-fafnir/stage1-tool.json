@@ -1,0 +1,3017 @@
+{
+  "tag": "stage1-tool",
+  "environment": {
+    "host": "gs66-fafnir",
+    "cpu": "11th Gen Intel(R) Core(TM) i7-11800H @ 2.30GHz",
+    "ncpu": 8,
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "conda_env": "fermidev",
+    "conda_prefix": "/home/tstephen/miniconda3/envs/fermidev",
+    "gtltcube": "/home/tstephen/miniconda3/envs/fermidev/bin/gtltcube",
+    "omp_num_threads": null,
+    "git_head": "90828b9ceac1aa3b5636b32ca8446ec0a35632ea+dirty",
+    "date": "2026-11-19T23:51:44-0700",
+    "keep_awake": true,
+    "runner": "gtltcube",
+    "tool": "/home/tstephen/miniconda3/envs/fermidev/bin/gtltcube"
+  },
+  "input": {
+    "path": "/home/tstephen/miniconda3/envs/fermidev/share/fermitools/data/Likelihood/outref/ft2_weekly_w009-w552_p310.fits",
+    "size_bytes": 1509744960,
+    "nrows": 9205651,
+    "tstart": 239557417.49417615,
+    "tstop": 568167907.0851974,
+    "row_seconds_median": 30.0,
+    "row_seconds_min": 0.014654994010925293,
+    "row_seconds_max": 387.50168937444687,
+    "rows_with_zero_livetime": 712,
+    "span_days": 3803.362148044228,
+    "sha256": "a09c93016148d10342b08c47500409768d684e6ee42ce1726ca66a6c12e07fa9"
+  },
+  "tmin": null,
+  "tmax": null,
+  "slices": "speedup",
+  "slice_start": 406685155.6320159,
+  "repeats": 3,
+  "timed": true,
+  "complete": true,
+  "runs": [
+    {
+      "config": {
+        "binsz": 1.0,
+        "phibins": 0,
+        "zmax": 180.0,
+        "zmin": 0.0,
+        "dcostheta": 0.025,
+        "name": "b1_p0_z180"
+      },
+      "nthreads": 1,
+      "tmin": 406685155.6320159,
+      "tmax": 425693155.6320159,
+      "command": [
+        "gtltcube",
+        "scfile=/home/tstephen/miniconda3/envs/fermidev/share/fermitools/data/Likelihood/outref/ft2_weekly_w009-w552_p310.fits",
+        "outfile=/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b1_p0_z180_t1.fits",
+        "tmin=406685155.6320159",
+        "tmax=425693155.6320159",
+        "binsz=1",
+        "dcostheta=0.025",
+        "phibins=0",
+        "zmin=0",
+        "zmax=180",
+        "chatter=1",
+        "clobber=yes",
+        "mode=h",
+        "nthreads=1"
+      ],
+      "outfile": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b1_p0_z180_t1.fits",
+      "repeats": [
+        {
+          "returncode": 0,
+          "wall_s": 384.9509249430048,
+          "user_s": 384.00939,
+          "sys_s": 0.868292,
+          "maxrss_mb": 141.57421875,
+          "loadavg_1m_before": 7.75390625,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b1_p0_z180_t1.r0.log"
+        },
+        {
+          "returncode": 0,
+          "wall_s": 367.25602977900417,
+          "user_s": 366.411123,
+          "sys_s": 0.764165,
+          "maxrss_mb": 141.4375,
+          "loadavg_1m_before": 1.12841796875,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b1_p0_z180_t1.r1.log"
+        },
+        {
+          "returncode": 0,
+          "wall_s": 375.2185174059996,
+          "user_s": 374.459794,
+          "sys_s": 0.796084,
+          "maxrss_mb": 141.68359375,
+          "loadavg_1m_before": 1.3408203125,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b1_p0_z180_t1.r2.log"
+        }
+      ],
+      "wall_s": {
+        "median": 375.2185174059996,
+        "min": 367.25602977900417,
+        "max": 384.9509249430048,
+        "spread": 17.694895164000627,
+        "n": 3
+      },
+      "maxrss_mb": {
+        "median": 141.57421875,
+        "min": 141.4375,
+        "max": 141.68359375,
+        "spread": 0.24609375,
+        "n": 3
+      },
+      "digest": {
+        "EXPOSURE": {
+          "sha256": "169c4af98f4005fe4dad9200e3d5c994035d2e68bd00623ec81034609b595d1f",
+          "sum": 357599004940.19,
+          "shape": [
+            49152,
+            40
+          ]
+        },
+        "WEIGHTED_EXPOSURE": {
+          "sha256": "0524e98121580ef8a77affcd969bce1fc428d543ce72a906d1e99095ddaad09c",
+          "sum": 325732747436.6861,
+          "shape": [
+            49152,
+            40
+          ]
+        }
+      },
+      "repeats_identical": true,
+      "creator": "gtltcube Fermitools-2.4.0"
+    },
+    {
+      "config": {
+        "binsz": 1.0,
+        "phibins": 0,
+        "zmax": 180.0,
+        "zmin": 0.0,
+        "dcostheta": 0.025,
+        "name": "b1_p0_z180"
+      },
+      "nthreads": 2,
+      "tmin": 406685155.6320159,
+      "tmax": 425693155.6320159,
+      "command": [
+        "gtltcube",
+        "scfile=/home/tstephen/miniconda3/envs/fermidev/share/fermitools/data/Likelihood/outref/ft2_weekly_w009-w552_p310.fits",
+        "outfile=/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b1_p0_z180_t2.fits",
+        "tmin=406685155.6320159",
+        "tmax=425693155.6320159",
+        "binsz=1",
+        "dcostheta=0.025",
+        "phibins=0",
+        "zmin=0",
+        "zmax=180",
+        "chatter=1",
+        "clobber=yes",
+        "mode=h",
+        "nthreads=2"
+      ],
+      "outfile": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b1_p0_z180_t2.fits",
+      "repeats": [
+        {
+          "returncode": 0,
+          "wall_s": 217.89483304299938,
+          "user_s": 434.289708,
+          "sys_s": 0.864664,
+          "maxrss_mb": 141.61328125,
+          "loadavg_1m_before": 1.04248046875,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b1_p0_z180_t2.r0.log"
+        },
+        {
+          "returncode": 0,
+          "wall_s": 216.30534608899325,
+          "user_s": 430.981069,
+          "sys_s": 0.9518249999999999,
+          "maxrss_mb": 141.55078125,
+          "loadavg_1m_before": 2.0966796875,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b1_p0_z180_t2.r1.log"
+        },
+        {
+          "returncode": 0,
+          "wall_s": 213.32024588800414,
+          "user_s": 425.042449,
+          "sys_s": 1.036103,
+          "maxrss_mb": 141.57421875,
+          "loadavg_1m_before": 2.0,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b1_p0_z180_t2.r2.log"
+        }
+      ],
+      "wall_s": {
+        "median": 216.30534608899325,
+        "min": 213.32024588800414,
+        "max": 217.89483304299938,
+        "spread": 4.574587154995243,
+        "n": 3
+      },
+      "maxrss_mb": {
+        "median": 141.57421875,
+        "min": 141.55078125,
+        "max": 141.61328125,
+        "spread": 0.0625,
+        "n": 3
+      },
+      "digest": {
+        "EXPOSURE": {
+          "sha256": "169c4af98f4005fe4dad9200e3d5c994035d2e68bd00623ec81034609b595d1f",
+          "sum": 357599004940.19,
+          "shape": [
+            49152,
+            40
+          ]
+        },
+        "WEIGHTED_EXPOSURE": {
+          "sha256": "0524e98121580ef8a77affcd969bce1fc428d543ce72a906d1e99095ddaad09c",
+          "sum": 325732747436.6861,
+          "shape": [
+            49152,
+            40
+          ]
+        }
+      },
+      "repeats_identical": true,
+      "creator": "gtltcube Fermitools-2.4.0"
+    },
+    {
+      "config": {
+        "binsz": 1.0,
+        "phibins": 0,
+        "zmax": 180.0,
+        "zmin": 0.0,
+        "dcostheta": 0.025,
+        "name": "b1_p0_z180"
+      },
+      "nthreads": 4,
+      "tmin": 406685155.6320159,
+      "tmax": 425693155.6320159,
+      "command": [
+        "gtltcube",
+        "scfile=/home/tstephen/miniconda3/envs/fermidev/share/fermitools/data/Likelihood/outref/ft2_weekly_w009-w552_p310.fits",
+        "outfile=/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b1_p0_z180_t4.fits",
+        "tmin=406685155.6320159",
+        "tmax=425693155.6320159",
+        "binsz=1",
+        "dcostheta=0.025",
+        "phibins=0",
+        "zmin=0",
+        "zmax=180",
+        "chatter=1",
+        "clobber=yes",
+        "mode=h",
+        "nthreads=4"
+      ],
+      "outfile": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b1_p0_z180_t4.fits",
+      "repeats": [
+        {
+          "returncode": 0,
+          "wall_s": 124.37574247500015,
+          "user_s": 494.707902,
+          "sys_s": 1.048067,
+          "maxrss_mb": 141.68359375,
+          "loadavg_1m_before": 2.1513671875,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b1_p0_z180_t4.r0.log"
+        },
+        {
+          "returncode": 0,
+          "wall_s": 124.89900189599575,
+          "user_s": 495.995219,
+          "sys_s": 1.095812,
+          "maxrss_mb": 141.58203125,
+          "loadavg_1m_before": 3.99755859375,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b1_p0_z180_t4.r1.log"
+        },
+        {
+          "returncode": 0,
+          "wall_s": 124.52012538100098,
+          "user_s": 495.221957,
+          "sys_s": 0.9520029999999999,
+          "maxrss_mb": 141.58984375,
+          "loadavg_1m_before": 4.01513671875,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b1_p0_z180_t4.r2.log"
+        }
+      ],
+      "wall_s": {
+        "median": 124.52012538100098,
+        "min": 124.37574247500015,
+        "max": 124.89900189599575,
+        "spread": 0.5232594209956005,
+        "n": 3
+      },
+      "maxrss_mb": {
+        "median": 141.58984375,
+        "min": 141.58203125,
+        "max": 141.68359375,
+        "spread": 0.1015625,
+        "n": 3
+      },
+      "digest": {
+        "EXPOSURE": {
+          "sha256": "169c4af98f4005fe4dad9200e3d5c994035d2e68bd00623ec81034609b595d1f",
+          "sum": 357599004940.19,
+          "shape": [
+            49152,
+            40
+          ]
+        },
+        "WEIGHTED_EXPOSURE": {
+          "sha256": "0524e98121580ef8a77affcd969bce1fc428d543ce72a906d1e99095ddaad09c",
+          "sum": 325732747436.6861,
+          "shape": [
+            49152,
+            40
+          ]
+        }
+      },
+      "repeats_identical": true,
+      "creator": "gtltcube Fermitools-2.4.0"
+    },
+    {
+      "config": {
+        "binsz": 1.0,
+        "phibins": 0,
+        "zmax": 180.0,
+        "zmin": 0.0,
+        "dcostheta": 0.025,
+        "name": "b1_p0_z180"
+      },
+      "nthreads": 8,
+      "tmin": 406685155.6320159,
+      "tmax": 425693155.6320159,
+      "command": [
+        "gtltcube",
+        "scfile=/home/tstephen/miniconda3/envs/fermidev/share/fermitools/data/Likelihood/outref/ft2_weekly_w009-w552_p310.fits",
+        "outfile=/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b1_p0_z180_t8.fits",
+        "tmin=406685155.6320159",
+        "tmax=425693155.6320159",
+        "binsz=1",
+        "dcostheta=0.025",
+        "phibins=0",
+        "zmin=0",
+        "zmax=180",
+        "chatter=1",
+        "clobber=yes",
+        "mode=h",
+        "nthreads=8"
+      ],
+      "outfile": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b1_p0_z180_t8.fits",
+      "repeats": [
+        {
+          "returncode": 0,
+          "wall_s": 115.63006371200026,
+          "user_s": 910.498641,
+          "sys_s": 2.491011,
+          "maxrss_mb": 141.5390625,
+          "loadavg_1m_before": 4.1044921875,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b1_p0_z180_t8.r0.log"
+        },
+        {
+          "returncode": 0,
+          "wall_s": 109.7205973329983,
+          "user_s": 864.521101,
+          "sys_s": 2.255345,
+          "maxrss_mb": 141.57421875,
+          "loadavg_1m_before": 7.7822265625,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b1_p0_z180_t8.r1.log"
+        },
+        {
+          "returncode": 0,
+          "wall_s": 112.81028769400291,
+          "user_s": 888.009067,
+          "sys_s": 2.697883,
+          "maxrss_mb": 141.4921875,
+          "loadavg_1m_before": 8.11767578125,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b1_p0_z180_t8.r2.log"
+        }
+      ],
+      "wall_s": {
+        "median": 112.81028769400291,
+        "min": 109.7205973329983,
+        "max": 115.63006371200026,
+        "spread": 5.9094663790019695,
+        "n": 3
+      },
+      "maxrss_mb": {
+        "median": 141.5390625,
+        "min": 141.4921875,
+        "max": 141.57421875,
+        "spread": 0.08203125,
+        "n": 3
+      },
+      "digest": {
+        "EXPOSURE": {
+          "sha256": "169c4af98f4005fe4dad9200e3d5c994035d2e68bd00623ec81034609b595d1f",
+          "sum": 357599004940.19,
+          "shape": [
+            49152,
+            40
+          ]
+        },
+        "WEIGHTED_EXPOSURE": {
+          "sha256": "0524e98121580ef8a77affcd969bce1fc428d543ce72a906d1e99095ddaad09c",
+          "sum": 325732747436.6861,
+          "shape": [
+            49152,
+            40
+          ]
+        }
+      },
+      "repeats_identical": true,
+      "creator": "gtltcube Fermitools-2.4.0"
+    },
+    {
+      "config": {
+        "binsz": 1.0,
+        "phibins": 0,
+        "zmax": 105.0,
+        "zmin": 0.0,
+        "dcostheta": 0.025,
+        "name": "b1_p0_z105"
+      },
+      "nthreads": 1,
+      "tmin": 406685155.6320159,
+      "tmax": 425693155.6320159,
+      "command": [
+        "gtltcube",
+        "scfile=/home/tstephen/miniconda3/envs/fermidev/share/fermitools/data/Likelihood/outref/ft2_weekly_w009-w552_p310.fits",
+        "outfile=/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b1_p0_z105_t1.fits",
+        "tmin=406685155.6320159",
+        "tmax=425693155.6320159",
+        "binsz=1",
+        "dcostheta=0.025",
+        "phibins=0",
+        "zmin=0",
+        "zmax=105",
+        "chatter=1",
+        "clobber=yes",
+        "mode=h",
+        "nthreads=1"
+      ],
+      "outfile": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b1_p0_z105_t1.fits",
+      "repeats": [
+        {
+          "returncode": 0,
+          "wall_s": 332.42440908199933,
+          "user_s": 331.635136,
+          "sys_s": 0.784026,
+          "maxrss_mb": 141.484375,
+          "loadavg_1m_before": 8.12353515625,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b1_p0_z105_t1.r0.log"
+        },
+        {
+          "returncode": 0,
+          "wall_s": 346.5287703970025,
+          "user_s": 345.733174,
+          "sys_s": 0.768358,
+          "maxrss_mb": 141.58984375,
+          "loadavg_1m_before": 1.0458984375,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b1_p0_z105_t1.r1.log"
+        },
+        {
+          "returncode": 0,
+          "wall_s": 335.30861224199907,
+          "user_s": 334.326626,
+          "sys_s": 0.847803,
+          "maxrss_mb": 141.58984375,
+          "loadavg_1m_before": 1.13623046875,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b1_p0_z105_t1.r2.log"
+        }
+      ],
+      "wall_s": {
+        "median": 335.30861224199907,
+        "min": 332.42440908199933,
+        "max": 346.5287703970025,
+        "spread": 14.104361315003189,
+        "n": 3
+      },
+      "maxrss_mb": {
+        "median": 141.58984375,
+        "min": 141.484375,
+        "max": 141.58984375,
+        "spread": 0.10546875,
+        "n": 3
+      },
+      "digest": {
+        "EXPOSURE": {
+          "sha256": "5e209ad82034a943594a33ce9e36be1d00198ba3677eba096197b29f2933c48b",
+          "sum": 303056113821.2819,
+          "shape": [
+            49152,
+            40
+          ]
+        },
+        "WEIGHTED_EXPOSURE": {
+          "sha256": "70d65e934fa80560076e44c75d6814f7efc1b1bd3332ee2d46505a9598398510",
+          "sum": 276094201217.9638,
+          "shape": [
+            49152,
+            40
+          ]
+        }
+      },
+      "repeats_identical": true,
+      "creator": "gtltcube Fermitools-2.4.0"
+    },
+    {
+      "config": {
+        "binsz": 1.0,
+        "phibins": 0,
+        "zmax": 105.0,
+        "zmin": 0.0,
+        "dcostheta": 0.025,
+        "name": "b1_p0_z105"
+      },
+      "nthreads": 2,
+      "tmin": 406685155.6320159,
+      "tmax": 425693155.6320159,
+      "command": [
+        "gtltcube",
+        "scfile=/home/tstephen/miniconda3/envs/fermidev/share/fermitools/data/Likelihood/outref/ft2_weekly_w009-w552_p310.fits",
+        "outfile=/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b1_p0_z105_t2.fits",
+        "tmin=406685155.6320159",
+        "tmax=425693155.6320159",
+        "binsz=1",
+        "dcostheta=0.025",
+        "phibins=0",
+        "zmin=0",
+        "zmax=105",
+        "chatter=1",
+        "clobber=yes",
+        "mode=h",
+        "nthreads=2"
+      ],
+      "outfile": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b1_p0_z105_t2.fits",
+      "repeats": [
+        {
+          "returncode": 0,
+          "wall_s": 200.6284331650022,
+          "user_s": 399.619659,
+          "sys_s": 0.9727389999999999,
+          "maxrss_mb": 141.54296875,
+          "loadavg_1m_before": 1.11865234375,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b1_p0_z105_t2.r0.log"
+        },
+        {
+          "returncode": 0,
+          "wall_s": 193.73697104000166,
+          "user_s": 385.923663,
+          "sys_s": 0.9439599999999999,
+          "maxrss_mb": 141.53125,
+          "loadavg_1m_before": 1.98779296875,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b1_p0_z105_t2.r1.log"
+        },
+        {
+          "returncode": 0,
+          "wall_s": 194.0704049019987,
+          "user_s": 386.58854,
+          "sys_s": 0.9360299999999999,
+          "maxrss_mb": 141.53515625,
+          "loadavg_1m_before": 2.10986328125,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b1_p0_z105_t2.r2.log"
+        }
+      ],
+      "wall_s": {
+        "median": 194.0704049019987,
+        "min": 193.73697104000166,
+        "max": 200.6284331650022,
+        "spread": 6.891462125000544,
+        "n": 3
+      },
+      "maxrss_mb": {
+        "median": 141.53515625,
+        "min": 141.53125,
+        "max": 141.54296875,
+        "spread": 0.01171875,
+        "n": 3
+      },
+      "digest": {
+        "EXPOSURE": {
+          "sha256": "5e209ad82034a943594a33ce9e36be1d00198ba3677eba096197b29f2933c48b",
+          "sum": 303056113821.2819,
+          "shape": [
+            49152,
+            40
+          ]
+        },
+        "WEIGHTED_EXPOSURE": {
+          "sha256": "70d65e934fa80560076e44c75d6814f7efc1b1bd3332ee2d46505a9598398510",
+          "sum": 276094201217.9638,
+          "shape": [
+            49152,
+            40
+          ]
+        }
+      },
+      "repeats_identical": true,
+      "creator": "gtltcube Fermitools-2.4.0"
+    },
+    {
+      "config": {
+        "binsz": 1.0,
+        "phibins": 0,
+        "zmax": 105.0,
+        "zmin": 0.0,
+        "dcostheta": 0.025,
+        "name": "b1_p0_z105"
+      },
+      "nthreads": 4,
+      "tmin": 406685155.6320159,
+      "tmax": 425693155.6320159,
+      "command": [
+        "gtltcube",
+        "scfile=/home/tstephen/miniconda3/envs/fermidev/share/fermitools/data/Likelihood/outref/ft2_weekly_w009-w552_p310.fits",
+        "outfile=/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b1_p0_z105_t4.fits",
+        "tmin=406685155.6320159",
+        "tmax=425693155.6320159",
+        "binsz=1",
+        "dcostheta=0.025",
+        "phibins=0",
+        "zmin=0",
+        "zmax=105",
+        "chatter=1",
+        "clobber=yes",
+        "mode=h",
+        "nthreads=4"
+      ],
+      "outfile": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b1_p0_z105_t4.fits",
+      "repeats": [
+        {
+          "returncode": 0,
+          "wall_s": 116.63189985400095,
+          "user_s": 463.88127,
+          "sys_s": 1.020592,
+          "maxrss_mb": 141.6015625,
+          "loadavg_1m_before": 2.064453125,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b1_p0_z105_t4.r0.log"
+        },
+        {
+          "returncode": 0,
+          "wall_s": 119.90711535500304,
+          "user_s": 476.546653,
+          "sys_s": 1.179273,
+          "maxrss_mb": 141.59375,
+          "loadavg_1m_before": 3.80126953125,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b1_p0_z105_t4.r1.log"
+        },
+        {
+          "returncode": 0,
+          "wall_s": 117.86819735899917,
+          "user_s": 468.597985,
+          "sys_s": 0.891706,
+          "maxrss_mb": 141.5546875,
+          "loadavg_1m_before": 4.17236328125,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b1_p0_z105_t4.r2.log"
+        }
+      ],
+      "wall_s": {
+        "median": 117.86819735899917,
+        "min": 116.63189985400095,
+        "max": 119.90711535500304,
+        "spread": 3.2752155010020942,
+        "n": 3
+      },
+      "maxrss_mb": {
+        "median": 141.59375,
+        "min": 141.5546875,
+        "max": 141.6015625,
+        "spread": 0.046875,
+        "n": 3
+      },
+      "digest": {
+        "EXPOSURE": {
+          "sha256": "5e209ad82034a943594a33ce9e36be1d00198ba3677eba096197b29f2933c48b",
+          "sum": 303056113821.2819,
+          "shape": [
+            49152,
+            40
+          ]
+        },
+        "WEIGHTED_EXPOSURE": {
+          "sha256": "70d65e934fa80560076e44c75d6814f7efc1b1bd3332ee2d46505a9598398510",
+          "sum": 276094201217.9638,
+          "shape": [
+            49152,
+            40
+          ]
+        }
+      },
+      "repeats_identical": true,
+      "creator": "gtltcube Fermitools-2.4.0"
+    },
+    {
+      "config": {
+        "binsz": 1.0,
+        "phibins": 0,
+        "zmax": 105.0,
+        "zmin": 0.0,
+        "dcostheta": 0.025,
+        "name": "b1_p0_z105"
+      },
+      "nthreads": 8,
+      "tmin": 406685155.6320159,
+      "tmax": 425693155.6320159,
+      "command": [
+        "gtltcube",
+        "scfile=/home/tstephen/miniconda3/envs/fermidev/share/fermitools/data/Likelihood/outref/ft2_weekly_w009-w552_p310.fits",
+        "outfile=/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b1_p0_z105_t8.fits",
+        "tmin=406685155.6320159",
+        "tmax=425693155.6320159",
+        "binsz=1",
+        "dcostheta=0.025",
+        "phibins=0",
+        "zmin=0",
+        "zmax=105",
+        "chatter=1",
+        "clobber=yes",
+        "mode=h",
+        "nthreads=8"
+      ],
+      "outfile": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b1_p0_z105_t8.fits",
+      "repeats": [
+        {
+          "returncode": 0,
+          "wall_s": 106.3990679089984,
+          "user_s": 838.299469,
+          "sys_s": 2.087002,
+          "maxrss_mb": 141.4921875,
+          "loadavg_1m_before": 4.0224609375,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b1_p0_z105_t8.r0.log"
+        },
+        {
+          "returncode": 0,
+          "wall_s": 105.85286003899819,
+          "user_s": 833.278443,
+          "sys_s": 2.130962,
+          "maxrss_mb": 141.4296875,
+          "loadavg_1m_before": 6.83935546875,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b1_p0_z105_t8.r1.log"
+        },
+        {
+          "returncode": 0,
+          "wall_s": 108.2937723340001,
+          "user_s": 852.27346,
+          "sys_s": 2.086485,
+          "maxrss_mb": 141.50390625,
+          "loadavg_1m_before": 7.826171875,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b1_p0_z105_t8.r2.log"
+        }
+      ],
+      "wall_s": {
+        "median": 106.3990679089984,
+        "min": 105.85286003899819,
+        "max": 108.2937723340001,
+        "spread": 2.440912295001908,
+        "n": 3
+      },
+      "maxrss_mb": {
+        "median": 141.4921875,
+        "min": 141.4296875,
+        "max": 141.50390625,
+        "spread": 0.07421875,
+        "n": 3
+      },
+      "digest": {
+        "EXPOSURE": {
+          "sha256": "5e209ad82034a943594a33ce9e36be1d00198ba3677eba096197b29f2933c48b",
+          "sum": 303056113821.2819,
+          "shape": [
+            49152,
+            40
+          ]
+        },
+        "WEIGHTED_EXPOSURE": {
+          "sha256": "70d65e934fa80560076e44c75d6814f7efc1b1bd3332ee2d46505a9598398510",
+          "sum": 276094201217.9638,
+          "shape": [
+            49152,
+            40
+          ]
+        }
+      },
+      "repeats_identical": true,
+      "creator": "gtltcube Fermitools-2.4.0"
+    },
+    {
+      "config": {
+        "binsz": 1.0,
+        "phibins": 10,
+        "zmax": 180.0,
+        "zmin": 0.0,
+        "dcostheta": 0.025,
+        "name": "b1_p10_z180"
+      },
+      "nthreads": 1,
+      "tmin": 406685155.6320159,
+      "tmax": 409017955.6320159,
+      "command": [
+        "gtltcube",
+        "scfile=/home/tstephen/miniconda3/envs/fermidev/share/fermitools/data/Likelihood/outref/ft2_weekly_w009-w552_p310.fits",
+        "outfile=/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b1_p10_z180_t1.fits",
+        "tmin=406685155.6320159",
+        "tmax=409017955.6320159",
+        "binsz=1",
+        "dcostheta=0.025",
+        "phibins=10",
+        "zmin=0",
+        "zmax=180",
+        "chatter=1",
+        "clobber=yes",
+        "mode=h",
+        "nthreads=1"
+      ],
+      "outfile": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b1_p10_z180_t1.fits",
+      "repeats": [
+        {
+          "returncode": 0,
+          "wall_s": 316.23952783599816,
+          "user_s": 315.483577,
+          "sys_s": 0.756344,
+          "maxrss_mb": 274.08203125,
+          "loadavg_1m_before": 8.03759765625,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b1_p10_z180_t1.r0.log"
+        },
+        {
+          "returncode": 0,
+          "wall_s": 327.38358717899973,
+          "user_s": 326.505456,
+          "sys_s": 0.8319219999999999,
+          "maxrss_mb": 273.9921875,
+          "loadavg_1m_before": 1.16455078125,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b1_p10_z180_t1.r1.log"
+        },
+        {
+          "returncode": 0,
+          "wall_s": 324.59282880599494,
+          "user_s": 323.773842,
+          "sys_s": 0.7924249999999999,
+          "maxrss_mb": 274.13671875,
+          "loadavg_1m_before": 1.109375,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b1_p10_z180_t1.r2.log"
+        }
+      ],
+      "wall_s": {
+        "median": 324.59282880599494,
+        "min": 316.23952783599816,
+        "max": 327.38358717899973,
+        "spread": 11.144059343001572,
+        "n": 3
+      },
+      "maxrss_mb": {
+        "median": 274.08203125,
+        "min": 273.9921875,
+        "max": 274.13671875,
+        "spread": 0.14453125,
+        "n": 3
+      },
+      "digest": {
+        "EXPOSURE": {
+          "sha256": "abfaf798e384234d3061ea6ff4daa46a1146588cc9634b9637b12e087c9a2ef8",
+          "sum": 87766342352.00833,
+          "shape": [
+            49152,
+            440
+          ]
+        },
+        "WEIGHTED_EXPOSURE": {
+          "sha256": "5eeb42d4827df468274f2c1f38223f866d44723802b7bf9d696bdddbb16d19ff",
+          "sum": 79893759554.70958,
+          "shape": [
+            49152,
+            440
+          ]
+        }
+      },
+      "repeats_identical": true,
+      "creator": "gtltcube Fermitools-2.4.0"
+    },
+    {
+      "config": {
+        "binsz": 1.0,
+        "phibins": 10,
+        "zmax": 180.0,
+        "zmin": 0.0,
+        "dcostheta": 0.025,
+        "name": "b1_p10_z180"
+      },
+      "nthreads": 2,
+      "tmin": 406685155.6320159,
+      "tmax": 409017955.6320159,
+      "command": [
+        "gtltcube",
+        "scfile=/home/tstephen/miniconda3/envs/fermidev/share/fermitools/data/Likelihood/outref/ft2_weekly_w009-w552_p310.fits",
+        "outfile=/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b1_p10_z180_t2.fits",
+        "tmin=406685155.6320159",
+        "tmax=409017955.6320159",
+        "binsz=1",
+        "dcostheta=0.025",
+        "phibins=10",
+        "zmin=0",
+        "zmax=180",
+        "chatter=1",
+        "clobber=yes",
+        "mode=h",
+        "nthreads=2"
+      ],
+      "outfile": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b1_p10_z180_t2.fits",
+      "repeats": [
+        {
+          "returncode": 0,
+          "wall_s": 204.77566724899953,
+          "user_s": 407.505181,
+          "sys_s": 0.856178,
+          "maxrss_mb": 274.0625,
+          "loadavg_1m_before": 1.220703125,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b1_p10_z180_t2.r0.log"
+        },
+        {
+          "returncode": 0,
+          "wall_s": 205.78332105900336,
+          "user_s": 409.397046,
+          "sys_s": 0.852618,
+          "maxrss_mb": 274.08203125,
+          "loadavg_1m_before": 2.080078125,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b1_p10_z180_t2.r1.log"
+        },
+        {
+          "returncode": 0,
+          "wall_s": 203.25858260899986,
+          "user_s": 404.236562,
+          "sys_s": 0.943973,
+          "maxrss_mb": 274.08203125,
+          "loadavg_1m_before": 2.1533203125,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b1_p10_z180_t2.r2.log"
+        }
+      ],
+      "wall_s": {
+        "median": 204.77566724899953,
+        "min": 203.25858260899986,
+        "max": 205.78332105900336,
+        "spread": 2.524738450003497,
+        "n": 3
+      },
+      "maxrss_mb": {
+        "median": 274.08203125,
+        "min": 274.0625,
+        "max": 274.08203125,
+        "spread": 0.01953125,
+        "n": 3
+      },
+      "digest": {
+        "EXPOSURE": {
+          "sha256": "abfaf798e384234d3061ea6ff4daa46a1146588cc9634b9637b12e087c9a2ef8",
+          "sum": 87766342352.00833,
+          "shape": [
+            49152,
+            440
+          ]
+        },
+        "WEIGHTED_EXPOSURE": {
+          "sha256": "5eeb42d4827df468274f2c1f38223f866d44723802b7bf9d696bdddbb16d19ff",
+          "sum": 79893759554.70958,
+          "shape": [
+            49152,
+            440
+          ]
+        }
+      },
+      "repeats_identical": true,
+      "creator": "gtltcube Fermitools-2.4.0"
+    },
+    {
+      "config": {
+        "binsz": 1.0,
+        "phibins": 10,
+        "zmax": 180.0,
+        "zmin": 0.0,
+        "dcostheta": 0.025,
+        "name": "b1_p10_z180"
+      },
+      "nthreads": 4,
+      "tmin": 406685155.6320159,
+      "tmax": 409017955.6320159,
+      "command": [
+        "gtltcube",
+        "scfile=/home/tstephen/miniconda3/envs/fermidev/share/fermitools/data/Likelihood/outref/ft2_weekly_w009-w552_p310.fits",
+        "outfile=/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b1_p10_z180_t4.fits",
+        "tmin=406685155.6320159",
+        "tmax=409017955.6320159",
+        "binsz=1",
+        "dcostheta=0.025",
+        "phibins=10",
+        "zmin=0",
+        "zmax=180",
+        "chatter=1",
+        "clobber=yes",
+        "mode=h",
+        "nthreads=4"
+      ],
+      "outfile": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b1_p10_z180_t4.fits",
+      "repeats": [
+        {
+          "returncode": 0,
+          "wall_s": 112.15540406799846,
+          "user_s": 444.16263,
+          "sys_s": 1.000591,
+          "maxrss_mb": 274.18359375,
+          "loadavg_1m_before": 2.00244140625,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b1_p10_z180_t4.r0.log"
+        },
+        {
+          "returncode": 0,
+          "wall_s": 112.2282878900005,
+          "user_s": 443.838792,
+          "sys_s": 0.9154359999999999,
+          "maxrss_mb": 274.1015625,
+          "loadavg_1m_before": 3.68408203125,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b1_p10_z180_t4.r1.log"
+        },
+        {
+          "returncode": 0,
+          "wall_s": 113.76170725299744,
+          "user_s": 450.429711,
+          "sys_s": 1.039409,
+          "maxrss_mb": 274.00390625,
+          "loadavg_1m_before": 3.83984375,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b1_p10_z180_t4.r2.log"
+        }
+      ],
+      "wall_s": {
+        "median": 112.2282878900005,
+        "min": 112.15540406799846,
+        "max": 113.76170725299744,
+        "spread": 1.6063031849989784,
+        "n": 3
+      },
+      "maxrss_mb": {
+        "median": 274.1015625,
+        "min": 274.00390625,
+        "max": 274.18359375,
+        "spread": 0.1796875,
+        "n": 3
+      },
+      "digest": {
+        "EXPOSURE": {
+          "sha256": "abfaf798e384234d3061ea6ff4daa46a1146588cc9634b9637b12e087c9a2ef8",
+          "sum": 87766342352.00833,
+          "shape": [
+            49152,
+            440
+          ]
+        },
+        "WEIGHTED_EXPOSURE": {
+          "sha256": "5eeb42d4827df468274f2c1f38223f866d44723802b7bf9d696bdddbb16d19ff",
+          "sum": 79893759554.70958,
+          "shape": [
+            49152,
+            440
+          ]
+        }
+      },
+      "repeats_identical": true,
+      "creator": "gtltcube Fermitools-2.4.0"
+    },
+    {
+      "config": {
+        "binsz": 1.0,
+        "phibins": 10,
+        "zmax": 180.0,
+        "zmin": 0.0,
+        "dcostheta": 0.025,
+        "name": "b1_p10_z180"
+      },
+      "nthreads": 8,
+      "tmin": 406685155.6320159,
+      "tmax": 409017955.6320159,
+      "command": [
+        "gtltcube",
+        "scfile=/home/tstephen/miniconda3/envs/fermidev/share/fermitools/data/Likelihood/outref/ft2_weekly_w009-w552_p310.fits",
+        "outfile=/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b1_p10_z180_t8.fits",
+        "tmin=406685155.6320159",
+        "tmax=409017955.6320159",
+        "binsz=1",
+        "dcostheta=0.025",
+        "phibins=10",
+        "zmin=0",
+        "zmax=180",
+        "chatter=1",
+        "clobber=yes",
+        "mode=h",
+        "nthreads=8"
+      ],
+      "outfile": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b1_p10_z180_t8.fits",
+      "repeats": [
+        {
+          "returncode": 0,
+          "wall_s": 89.90566693599976,
+          "user_s": 701.850973,
+          "sys_s": 1.8455249999999999,
+          "maxrss_mb": 274.14453125,
+          "loadavg_1m_before": 3.9775390625,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b1_p10_z180_t8.r0.log"
+        },
+        {
+          "returncode": 0,
+          "wall_s": 86.4272433340011,
+          "user_s": 674.418967,
+          "sys_s": 1.7168,
+          "maxrss_mb": 274.0625,
+          "loadavg_1m_before": 7.3427734375,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b1_p10_z180_t8.r1.log"
+        },
+        {
+          "returncode": 0,
+          "wall_s": 86.66535902200121,
+          "user_s": 676.811186,
+          "sys_s": 1.806407,
+          "maxrss_mb": 274.171875,
+          "loadavg_1m_before": 7.72021484375,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b1_p10_z180_t8.r2.log"
+        }
+      ],
+      "wall_s": {
+        "median": 86.66535902200121,
+        "min": 86.4272433340011,
+        "max": 89.90566693599976,
+        "spread": 3.4784236019986565,
+        "n": 3
+      },
+      "maxrss_mb": {
+        "median": 274.14453125,
+        "min": 274.0625,
+        "max": 274.171875,
+        "spread": 0.109375,
+        "n": 3
+      },
+      "digest": {
+        "EXPOSURE": {
+          "sha256": "abfaf798e384234d3061ea6ff4daa46a1146588cc9634b9637b12e087c9a2ef8",
+          "sum": 87766342352.00833,
+          "shape": [
+            49152,
+            440
+          ]
+        },
+        "WEIGHTED_EXPOSURE": {
+          "sha256": "5eeb42d4827df468274f2c1f38223f866d44723802b7bf9d696bdddbb16d19ff",
+          "sum": 79893759554.70958,
+          "shape": [
+            49152,
+            440
+          ]
+        }
+      },
+      "repeats_identical": true,
+      "creator": "gtltcube Fermitools-2.4.0"
+    },
+    {
+      "config": {
+        "binsz": 1.0,
+        "phibins": 10,
+        "zmax": 105.0,
+        "zmin": 0.0,
+        "dcostheta": 0.025,
+        "name": "b1_p10_z105"
+      },
+      "nthreads": 1,
+      "tmin": 406685155.6320159,
+      "tmax": 409968355.6320159,
+      "command": [
+        "gtltcube",
+        "scfile=/home/tstephen/miniconda3/envs/fermidev/share/fermitools/data/Likelihood/outref/ft2_weekly_w009-w552_p310.fits",
+        "outfile=/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b1_p10_z105_t1.fits",
+        "tmin=406685155.6320159",
+        "tmax=409968355.6320159",
+        "binsz=1",
+        "dcostheta=0.025",
+        "phibins=10",
+        "zmin=0",
+        "zmax=105",
+        "chatter=1",
+        "clobber=yes",
+        "mode=h",
+        "nthreads=1"
+      ],
+      "outfile": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b1_p10_z105_t1.fits",
+      "repeats": [
+        {
+          "returncode": 0,
+          "wall_s": 343.27127939800266,
+          "user_s": 342.34614,
+          "sys_s": 0.91638,
+          "maxrss_mb": 274.05078125,
+          "loadavg_1m_before": 7.9345703125,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b1_p10_z105_t1.r0.log"
+        },
+        {
+          "returncode": 0,
+          "wall_s": 343.5852520970002,
+          "user_s": 342.660845,
+          "sys_s": 0.839815,
+          "maxrss_mb": 274.12890625,
+          "loadavg_1m_before": 1.1015625,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b1_p10_z105_t1.r1.log"
+        },
+        {
+          "returncode": 0,
+          "wall_s": 349.1033547830011,
+          "user_s": 348.226706,
+          "sys_s": 0.840305,
+          "maxrss_mb": 274.15234375,
+          "loadavg_1m_before": 1.47216796875,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b1_p10_z105_t1.r2.log"
+        }
+      ],
+      "wall_s": {
+        "median": 343.5852520970002,
+        "min": 343.27127939800266,
+        "max": 349.1033547830011,
+        "spread": 5.832075384998461,
+        "n": 3
+      },
+      "maxrss_mb": {
+        "median": 274.12890625,
+        "min": 274.05078125,
+        "max": 274.15234375,
+        "spread": 0.1015625,
+        "n": 3
+      },
+      "digest": {
+        "EXPOSURE": {
+          "sha256": "a059e6e86a599f3b36f468936a5cd54c5ab3c1e4de30d74fc305e705b62b605d",
+          "sum": 104933350301.98135,
+          "shape": [
+            49152,
+            440
+          ]
+        },
+        "WEIGHTED_EXPOSURE": {
+          "sha256": "3f395a50c3a26204c971f8871fb5076a6656f6a90713cfe3edfe438f25956df1",
+          "sum": 95518134851.84695,
+          "shape": [
+            49152,
+            440
+          ]
+        }
+      },
+      "repeats_identical": true,
+      "creator": "gtltcube Fermitools-2.4.0"
+    },
+    {
+      "config": {
+        "binsz": 1.0,
+        "phibins": 10,
+        "zmax": 105.0,
+        "zmin": 0.0,
+        "dcostheta": 0.025,
+        "name": "b1_p10_z105"
+      },
+      "nthreads": 2,
+      "tmin": 406685155.6320159,
+      "tmax": 409968355.6320159,
+      "command": [
+        "gtltcube",
+        "scfile=/home/tstephen/miniconda3/envs/fermidev/share/fermitools/data/Likelihood/outref/ft2_weekly_w009-w552_p310.fits",
+        "outfile=/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b1_p10_z105_t2.fits",
+        "tmin=406685155.6320159",
+        "tmax=409968355.6320159",
+        "binsz=1",
+        "dcostheta=0.025",
+        "phibins=10",
+        "zmin=0",
+        "zmax=105",
+        "chatter=1",
+        "clobber=yes",
+        "mode=h",
+        "nthreads=2"
+      ],
+      "outfile": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b1_p10_z105_t2.fits",
+      "repeats": [
+        {
+          "returncode": 0,
+          "wall_s": 211.41088517699973,
+          "user_s": 420.661922,
+          "sys_s": 0.952185,
+          "maxrss_mb": 273.92578125,
+          "loadavg_1m_before": 1.1279296875,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b1_p10_z105_t2.r0.log"
+        },
+        {
+          "returncode": 0,
+          "wall_s": 212.9188945180067,
+          "user_s": 423.568902,
+          "sys_s": 0.887809,
+          "maxrss_mb": 273.984375,
+          "loadavg_1m_before": 1.9052734375,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b1_p10_z105_t2.r1.log"
+        },
+        {
+          "returncode": 0,
+          "wall_s": 215.7502898150051,
+          "user_s": 429.321169,
+          "sys_s": 0.940747,
+          "maxrss_mb": 274.00390625,
+          "loadavg_1m_before": 2.0458984375,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b1_p10_z105_t2.r2.log"
+        }
+      ],
+      "wall_s": {
+        "median": 212.9188945180067,
+        "min": 211.41088517699973,
+        "max": 215.7502898150051,
+        "spread": 4.339404638005362,
+        "n": 3
+      },
+      "maxrss_mb": {
+        "median": 273.984375,
+        "min": 273.92578125,
+        "max": 274.00390625,
+        "spread": 0.078125,
+        "n": 3
+      },
+      "digest": {
+        "EXPOSURE": {
+          "sha256": "a059e6e86a599f3b36f468936a5cd54c5ab3c1e4de30d74fc305e705b62b605d",
+          "sum": 104933350301.98135,
+          "shape": [
+            49152,
+            440
+          ]
+        },
+        "WEIGHTED_EXPOSURE": {
+          "sha256": "3f395a50c3a26204c971f8871fb5076a6656f6a90713cfe3edfe438f25956df1",
+          "sum": 95518134851.84695,
+          "shape": [
+            49152,
+            440
+          ]
+        }
+      },
+      "repeats_identical": true,
+      "creator": "gtltcube Fermitools-2.4.0"
+    },
+    {
+      "config": {
+        "binsz": 1.0,
+        "phibins": 10,
+        "zmax": 105.0,
+        "zmin": 0.0,
+        "dcostheta": 0.025,
+        "name": "b1_p10_z105"
+      },
+      "nthreads": 4,
+      "tmin": 406685155.6320159,
+      "tmax": 409968355.6320159,
+      "command": [
+        "gtltcube",
+        "scfile=/home/tstephen/miniconda3/envs/fermidev/share/fermitools/data/Likelihood/outref/ft2_weekly_w009-w552_p310.fits",
+        "outfile=/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b1_p10_z105_t4.fits",
+        "tmin=406685155.6320159",
+        "tmax=409968355.6320159",
+        "binsz=1",
+        "dcostheta=0.025",
+        "phibins=10",
+        "zmin=0",
+        "zmax=105",
+        "chatter=1",
+        "clobber=yes",
+        "mode=h",
+        "nthreads=4"
+      ],
+      "outfile": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b1_p10_z105_t4.fits",
+      "repeats": [
+        {
+          "returncode": 0,
+          "wall_s": 125.03109327600396,
+          "user_s": 495.420724,
+          "sys_s": 1.044659,
+          "maxrss_mb": 274.2421875,
+          "loadavg_1m_before": 2.03564453125,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b1_p10_z105_t4.r0.log"
+        },
+        {
+          "returncode": 0,
+          "wall_s": 125.62980668099772,
+          "user_s": 497.628226,
+          "sys_s": 1.092149,
+          "maxrss_mb": 274.20703125,
+          "loadavg_1m_before": 3.9814453125,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b1_p10_z105_t4.r1.log"
+        },
+        {
+          "returncode": 0,
+          "wall_s": 125.15247669100063,
+          "user_s": 495.77607,
+          "sys_s": 0.923828,
+          "maxrss_mb": 274.12109375,
+          "loadavg_1m_before": 4.078125,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b1_p10_z105_t4.r2.log"
+        }
+      ],
+      "wall_s": {
+        "median": 125.15247669100063,
+        "min": 125.03109327600396,
+        "max": 125.62980668099772,
+        "spread": 0.5987134049937595,
+        "n": 3
+      },
+      "maxrss_mb": {
+        "median": 274.20703125,
+        "min": 274.12109375,
+        "max": 274.2421875,
+        "spread": 0.12109375,
+        "n": 3
+      },
+      "digest": {
+        "EXPOSURE": {
+          "sha256": "a059e6e86a599f3b36f468936a5cd54c5ab3c1e4de30d74fc305e705b62b605d",
+          "sum": 104933350301.98135,
+          "shape": [
+            49152,
+            440
+          ]
+        },
+        "WEIGHTED_EXPOSURE": {
+          "sha256": "3f395a50c3a26204c971f8871fb5076a6656f6a90713cfe3edfe438f25956df1",
+          "sum": 95518134851.84695,
+          "shape": [
+            49152,
+            440
+          ]
+        }
+      },
+      "repeats_identical": true,
+      "creator": "gtltcube Fermitools-2.4.0"
+    },
+    {
+      "config": {
+        "binsz": 1.0,
+        "phibins": 10,
+        "zmax": 105.0,
+        "zmin": 0.0,
+        "dcostheta": 0.025,
+        "name": "b1_p10_z105"
+      },
+      "nthreads": 8,
+      "tmin": 406685155.6320159,
+      "tmax": 409968355.6320159,
+      "command": [
+        "gtltcube",
+        "scfile=/home/tstephen/miniconda3/envs/fermidev/share/fermitools/data/Likelihood/outref/ft2_weekly_w009-w552_p310.fits",
+        "outfile=/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b1_p10_z105_t8.fits",
+        "tmin=406685155.6320159",
+        "tmax=409968355.6320159",
+        "binsz=1",
+        "dcostheta=0.025",
+        "phibins=10",
+        "zmin=0",
+        "zmax=105",
+        "chatter=1",
+        "clobber=yes",
+        "mode=h",
+        "nthreads=8"
+      ],
+      "outfile": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b1_p10_z105_t8.fits",
+      "repeats": [
+        {
+          "returncode": 0,
+          "wall_s": 109.63567669999611,
+          "user_s": 857.397648,
+          "sys_s": 2.320388,
+          "maxrss_mb": 274.0390625,
+          "loadavg_1m_before": 4.0595703125,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b1_p10_z105_t8.r0.log"
+        },
+        {
+          "returncode": 0,
+          "wall_s": 109.03681535799842,
+          "user_s": 853.79284,
+          "sys_s": 2.065205,
+          "maxrss_mb": 273.9921875,
+          "loadavg_1m_before": 7.31787109375,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b1_p10_z105_t8.r1.log"
+        },
+        {
+          "returncode": 0,
+          "wall_s": 103.00790812199557,
+          "user_s": 806.754731,
+          "sys_s": 1.9174959999999999,
+          "maxrss_mb": 274.15234375,
+          "loadavg_1m_before": 7.8916015625,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b1_p10_z105_t8.r2.log"
+        }
+      ],
+      "wall_s": {
+        "median": 109.03681535799842,
+        "min": 103.00790812199557,
+        "max": 109.63567669999611,
+        "spread": 6.627768578000541,
+        "n": 3
+      },
+      "maxrss_mb": {
+        "median": 274.0390625,
+        "min": 273.9921875,
+        "max": 274.15234375,
+        "spread": 0.16015625,
+        "n": 3
+      },
+      "digest": {
+        "EXPOSURE": {
+          "sha256": "a059e6e86a599f3b36f468936a5cd54c5ab3c1e4de30d74fc305e705b62b605d",
+          "sum": 104933350301.98135,
+          "shape": [
+            49152,
+            440
+          ]
+        },
+        "WEIGHTED_EXPOSURE": {
+          "sha256": "3f395a50c3a26204c971f8871fb5076a6656f6a90713cfe3edfe438f25956df1",
+          "sum": 95518134851.84695,
+          "shape": [
+            49152,
+            440
+          ]
+        }
+      },
+      "repeats_identical": true,
+      "creator": "gtltcube Fermitools-2.4.0"
+    },
+    {
+      "config": {
+        "binsz": 0.5,
+        "phibins": 0,
+        "zmax": 180.0,
+        "zmin": 0.0,
+        "dcostheta": 0.025,
+        "name": "b0.5_p0_z180"
+      },
+      "nthreads": 1,
+      "tmin": 406685155.6320159,
+      "tmax": 409190755.6320159,
+      "command": [
+        "gtltcube",
+        "scfile=/home/tstephen/miniconda3/envs/fermidev/share/fermitools/data/Likelihood/outref/ft2_weekly_w009-w552_p310.fits",
+        "outfile=/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b0.5_p0_z180_t1.fits",
+        "tmin=406685155.6320159",
+        "tmax=409190755.6320159",
+        "binsz=0.5",
+        "dcostheta=0.025",
+        "phibins=0",
+        "zmin=0",
+        "zmax=180",
+        "chatter=1",
+        "clobber=yes",
+        "mode=h",
+        "nthreads=1"
+      ],
+      "outfile": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b0.5_p0_z180_t1.fits",
+      "repeats": [
+        {
+          "returncode": 0,
+          "wall_s": 351.6243089580021,
+          "user_s": 350.989543,
+          "sys_s": 0.600262,
+          "maxrss_mb": 137.8359375,
+          "loadavg_1m_before": 8.201171875,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b0.5_p0_z180_t1.r0.log"
+        },
+        {
+          "returncode": 0,
+          "wall_s": 332.8530768079945,
+          "user_s": 332.289447,
+          "sys_s": 0.568022,
+          "maxrss_mb": 137.88671875,
+          "loadavg_1m_before": 1.03466796875,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b0.5_p0_z180_t1.r1.log"
+        },
+        {
+          "returncode": 0,
+          "wall_s": 346.4808791999967,
+          "user_s": 345.878374,
+          "sys_s": 0.512145,
+          "maxrss_mb": 137.85546875,
+          "loadavg_1m_before": 1.0107421875,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b0.5_p0_z180_t1.r2.log"
+        }
+      ],
+      "wall_s": {
+        "median": 346.4808791999967,
+        "min": 332.8530768079945,
+        "max": 351.6243089580021,
+        "spread": 18.771232150007563,
+        "n": 3
+      },
+      "maxrss_mb": {
+        "median": 137.85546875,
+        "min": 137.8359375,
+        "max": 137.88671875,
+        "spread": 0.05078125,
+        "n": 3
+      },
+      "digest": {
+        "EXPOSURE": {
+          "sha256": "cf19ee5eae5032741abed044adc0a24cbef5ff9153abb453ca5ac5bca71ecf2c",
+          "sum": 188555438524.70853,
+          "shape": [
+            196608,
+            40
+          ]
+        },
+        "WEIGHTED_EXPOSURE": {
+          "sha256": "0b8965826cf04b8dd5021b3bd1e7f7e3d0e49f87f61abcf99c2819a7e6606f92",
+          "sum": 171645199017.67072,
+          "shape": [
+            196608,
+            40
+          ]
+        }
+      },
+      "repeats_identical": true,
+      "creator": "gtltcube Fermitools-2.4.0"
+    },
+    {
+      "config": {
+        "binsz": 0.5,
+        "phibins": 0,
+        "zmax": 180.0,
+        "zmin": 0.0,
+        "dcostheta": 0.025,
+        "name": "b0.5_p0_z180"
+      },
+      "nthreads": 2,
+      "tmin": 406685155.6320159,
+      "tmax": 409190755.6320159,
+      "command": [
+        "gtltcube",
+        "scfile=/home/tstephen/miniconda3/envs/fermidev/share/fermitools/data/Likelihood/outref/ft2_weekly_w009-w552_p310.fits",
+        "outfile=/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b0.5_p0_z180_t2.fits",
+        "tmin=406685155.6320159",
+        "tmax=409190755.6320159",
+        "binsz=0.5",
+        "dcostheta=0.025",
+        "phibins=0",
+        "zmin=0",
+        "zmax=180",
+        "chatter=1",
+        "clobber=yes",
+        "mode=h",
+        "nthreads=2"
+      ],
+      "outfile": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b0.5_p0_z180_t2.fits",
+      "repeats": [
+        {
+          "returncode": 0,
+          "wall_s": 240.56894264800212,
+          "user_s": 479.654067,
+          "sys_s": 0.660145,
+          "maxrss_mb": 137.890625,
+          "loadavg_1m_before": 1.05615234375,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b0.5_p0_z180_t2.r0.log"
+        },
+        {
+          "returncode": 0,
+          "wall_s": 235.1915240399976,
+          "user_s": 468.740553,
+          "sys_s": 0.719976,
+          "maxrss_mb": 137.90625,
+          "loadavg_1m_before": 2.14404296875,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b0.5_p0_z180_t2.r1.log"
+        },
+        {
+          "returncode": 0,
+          "wall_s": 238.3015743309952,
+          "user_s": 475.046393,
+          "sys_s": 0.588468,
+          "maxrss_mb": 137.84375,
+          "loadavg_1m_before": 2.1083984375,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b0.5_p0_z180_t2.r2.log"
+        }
+      ],
+      "wall_s": {
+        "median": 238.3015743309952,
+        "min": 235.1915240399976,
+        "max": 240.56894264800212,
+        "spread": 5.377418608004518,
+        "n": 3
+      },
+      "maxrss_mb": {
+        "median": 137.890625,
+        "min": 137.84375,
+        "max": 137.90625,
+        "spread": 0.0625,
+        "n": 3
+      },
+      "digest": {
+        "EXPOSURE": {
+          "sha256": "cf19ee5eae5032741abed044adc0a24cbef5ff9153abb453ca5ac5bca71ecf2c",
+          "sum": 188555438524.70853,
+          "shape": [
+            196608,
+            40
+          ]
+        },
+        "WEIGHTED_EXPOSURE": {
+          "sha256": "0b8965826cf04b8dd5021b3bd1e7f7e3d0e49f87f61abcf99c2819a7e6606f92",
+          "sum": 171645199017.67072,
+          "shape": [
+            196608,
+            40
+          ]
+        }
+      },
+      "repeats_identical": true,
+      "creator": "gtltcube Fermitools-2.4.0"
+    },
+    {
+      "config": {
+        "binsz": 0.5,
+        "phibins": 0,
+        "zmax": 180.0,
+        "zmin": 0.0,
+        "dcostheta": 0.025,
+        "name": "b0.5_p0_z180"
+      },
+      "nthreads": 4,
+      "tmin": 406685155.6320159,
+      "tmax": 409190755.6320159,
+      "command": [
+        "gtltcube",
+        "scfile=/home/tstephen/miniconda3/envs/fermidev/share/fermitools/data/Likelihood/outref/ft2_weekly_w009-w552_p310.fits",
+        "outfile=/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b0.5_p0_z180_t4.fits",
+        "tmin=406685155.6320159",
+        "tmax=409190755.6320159",
+        "binsz=0.5",
+        "dcostheta=0.025",
+        "phibins=0",
+        "zmin=0",
+        "zmax=180",
+        "chatter=1",
+        "clobber=yes",
+        "mode=h",
+        "nthreads=4"
+      ],
+      "outfile": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b0.5_p0_z180_t4.fits",
+      "repeats": [
+        {
+          "returncode": 0,
+          "wall_s": 153.93111513100303,
+          "user_s": 612.257736,
+          "sys_s": 0.7120949999999999,
+          "maxrss_mb": 137.83984375,
+          "loadavg_1m_before": 2.02294921875,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b0.5_p0_z180_t4.r0.log"
+        },
+        {
+          "returncode": 0,
+          "wall_s": 155.72096269400208,
+          "user_s": 619.682579,
+          "sys_s": 0.6402289999999999,
+          "maxrss_mb": 137.8828125,
+          "loadavg_1m_before": 3.91259765625,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b0.5_p0_z180_t4.r1.log"
+        },
+        {
+          "returncode": 0,
+          "wall_s": 155.3532553230034,
+          "user_s": 617.873124,
+          "sys_s": 0.7736989999999999,
+          "maxrss_mb": 137.64453125,
+          "loadavg_1m_before": 4.26806640625,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b0.5_p0_z180_t4.r2.log"
+        }
+      ],
+      "wall_s": {
+        "median": 155.3532553230034,
+        "min": 153.93111513100303,
+        "max": 155.72096269400208,
+        "spread": 1.7898475629990571,
+        "n": 3
+      },
+      "maxrss_mb": {
+        "median": 137.83984375,
+        "min": 137.64453125,
+        "max": 137.8828125,
+        "spread": 0.23828125,
+        "n": 3
+      },
+      "digest": {
+        "EXPOSURE": {
+          "sha256": "cf19ee5eae5032741abed044adc0a24cbef5ff9153abb453ca5ac5bca71ecf2c",
+          "sum": 188555438524.70853,
+          "shape": [
+            196608,
+            40
+          ]
+        },
+        "WEIGHTED_EXPOSURE": {
+          "sha256": "0b8965826cf04b8dd5021b3bd1e7f7e3d0e49f87f61abcf99c2819a7e6606f92",
+          "sum": 171645199017.67072,
+          "shape": [
+            196608,
+            40
+          ]
+        }
+      },
+      "repeats_identical": true,
+      "creator": "gtltcube Fermitools-2.4.0"
+    },
+    {
+      "config": {
+        "binsz": 0.5,
+        "phibins": 0,
+        "zmax": 180.0,
+        "zmin": 0.0,
+        "dcostheta": 0.025,
+        "name": "b0.5_p0_z180"
+      },
+      "nthreads": 8,
+      "tmin": 406685155.6320159,
+      "tmax": 409190755.6320159,
+      "command": [
+        "gtltcube",
+        "scfile=/home/tstephen/miniconda3/envs/fermidev/share/fermitools/data/Likelihood/outref/ft2_weekly_w009-w552_p310.fits",
+        "outfile=/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b0.5_p0_z180_t8.fits",
+        "tmin=406685155.6320159",
+        "tmax=409190755.6320159",
+        "binsz=0.5",
+        "dcostheta=0.025",
+        "phibins=0",
+        "zmin=0",
+        "zmax=180",
+        "chatter=1",
+        "clobber=yes",
+        "mode=h",
+        "nthreads=8"
+      ],
+      "outfile": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b0.5_p0_z180_t8.fits",
+      "repeats": [
+        {
+          "returncode": 0,
+          "wall_s": 139.67173672599893,
+          "user_s": 1098.43116,
+          "sys_s": 2.239236,
+          "maxrss_mb": 137.82421875,
+          "loadavg_1m_before": 4.4208984375,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b0.5_p0_z180_t8.r0.log"
+        },
+        {
+          "returncode": 0,
+          "wall_s": 137.47937563400774,
+          "user_s": 1081.9612,
+          "sys_s": 1.900453,
+          "maxrss_mb": 137.8515625,
+          "loadavg_1m_before": 7.900390625,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b0.5_p0_z180_t8.r1.log"
+        },
+        {
+          "returncode": 0,
+          "wall_s": 146.5177449079929,
+          "user_s": 1153.684689,
+          "sys_s": 2.25336,
+          "maxrss_mb": 137.9375,
+          "loadavg_1m_before": 8.09521484375,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b0.5_p0_z180_t8.r2.log"
+        }
+      ],
+      "wall_s": {
+        "median": 139.67173672599893,
+        "min": 137.47937563400774,
+        "max": 146.5177449079929,
+        "spread": 9.038369273985154,
+        "n": 3
+      },
+      "maxrss_mb": {
+        "median": 137.8515625,
+        "min": 137.82421875,
+        "max": 137.9375,
+        "spread": 0.11328125,
+        "n": 3
+      },
+      "digest": {
+        "EXPOSURE": {
+          "sha256": "cf19ee5eae5032741abed044adc0a24cbef5ff9153abb453ca5ac5bca71ecf2c",
+          "sum": 188555438524.70853,
+          "shape": [
+            196608,
+            40
+          ]
+        },
+        "WEIGHTED_EXPOSURE": {
+          "sha256": "0b8965826cf04b8dd5021b3bd1e7f7e3d0e49f87f61abcf99c2819a7e6606f92",
+          "sum": 171645199017.67072,
+          "shape": [
+            196608,
+            40
+          ]
+        }
+      },
+      "repeats_identical": true,
+      "creator": "gtltcube Fermitools-2.4.0"
+    },
+    {
+      "config": {
+        "binsz": 0.5,
+        "phibins": 0,
+        "zmax": 105.0,
+        "zmin": 0.0,
+        "dcostheta": 0.025,
+        "name": "b0.5_p0_z105"
+      },
+      "nthreads": 1,
+      "tmin": 406685155.6320159,
+      "tmax": 409363555.6320159,
+      "command": [
+        "gtltcube",
+        "scfile=/home/tstephen/miniconda3/envs/fermidev/share/fermitools/data/Likelihood/outref/ft2_weekly_w009-w552_p310.fits",
+        "outfile=/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b0.5_p0_z105_t1.fits",
+        "tmin=406685155.6320159",
+        "tmax=409363555.6320159",
+        "binsz=0.5",
+        "dcostheta=0.025",
+        "phibins=0",
+        "zmin=0",
+        "zmax=105",
+        "chatter=1",
+        "clobber=yes",
+        "mode=h",
+        "nthreads=1"
+      ],
+      "outfile": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b0.5_p0_z105_t1.fits",
+      "repeats": [
+        {
+          "returncode": 0,
+          "wall_s": 335.7384468779928,
+          "user_s": 335.160184,
+          "sys_s": 0.508188,
+          "maxrss_mb": 137.89453125,
+          "loadavg_1m_before": 8.17578125,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b0.5_p0_z105_t1.r0.log"
+        },
+        {
+          "returncode": 0,
+          "wall_s": 335.6072959000012,
+          "user_s": 335.13944,
+          "sys_s": 0.492093,
+          "maxrss_mb": 137.86328125,
+          "loadavg_1m_before": 1.07763671875,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b0.5_p0_z105_t1.r1.log"
+        },
+        {
+          "returncode": 0,
+          "wall_s": 337.3951789249986,
+          "user_s": 336.73324,
+          "sys_s": 0.564082,
+          "maxrss_mb": 137.85546875,
+          "loadavg_1m_before": 1.07666015625,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b0.5_p0_z105_t1.r2.log"
+        }
+      ],
+      "wall_s": {
+        "median": 335.7384468779928,
+        "min": 335.6072959000012,
+        "max": 337.3951789249986,
+        "spread": 1.7878830249974271,
+        "n": 3
+      },
+      "maxrss_mb": {
+        "median": 137.86328125,
+        "min": 137.85546875,
+        "max": 137.89453125,
+        "spread": 0.0390625,
+        "n": 3
+      },
+      "digest": {
+        "EXPOSURE": {
+          "sha256": "2b8d80610340cd48bb5ed94cae78080a184b30be48af7cb8677803e49500fb10",
+          "sum": 171185372348.1006,
+          "shape": [
+            196608,
+            40
+          ]
+        },
+        "WEIGHTED_EXPOSURE": {
+          "sha256": "d9a4edf9393d8678ad28296952295f368c4d447c643c6f03f3d99d77117876b1",
+          "sum": 155857708900.58588,
+          "shape": [
+            196608,
+            40
+          ]
+        }
+      },
+      "repeats_identical": true,
+      "creator": "gtltcube Fermitools-2.4.0"
+    },
+    {
+      "config": {
+        "binsz": 0.5,
+        "phibins": 0,
+        "zmax": 105.0,
+        "zmin": 0.0,
+        "dcostheta": 0.025,
+        "name": "b0.5_p0_z105"
+      },
+      "nthreads": 2,
+      "tmin": 406685155.6320159,
+      "tmax": 409363555.6320159,
+      "command": [
+        "gtltcube",
+        "scfile=/home/tstephen/miniconda3/envs/fermidev/share/fermitools/data/Likelihood/outref/ft2_weekly_w009-w552_p310.fits",
+        "outfile=/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b0.5_p0_z105_t2.fits",
+        "tmin=406685155.6320159",
+        "tmax=409363555.6320159",
+        "binsz=0.5",
+        "dcostheta=0.025",
+        "phibins=0",
+        "zmin=0",
+        "zmax=105",
+        "chatter=1",
+        "clobber=yes",
+        "mode=h",
+        "nthreads=2"
+      ],
+      "outfile": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b0.5_p0_z105_t2.fits",
+      "repeats": [
+        {
+          "returncode": 0,
+          "wall_s": 217.85671934600396,
+          "user_s": 434.144997,
+          "sys_s": 0.664105,
+          "maxrss_mb": 137.74609375,
+          "loadavg_1m_before": 1.00830078125,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b0.5_p0_z105_t2.r0.log"
+        },
+        {
+          "returncode": 0,
+          "wall_s": 225.9967891289998,
+          "user_s": 450.191926,
+          "sys_s": 0.8088759999999999,
+          "maxrss_mb": 138.17578125,
+          "loadavg_1m_before": 2.05126953125,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b0.5_p0_z105_t2.r1.log"
+        },
+        {
+          "returncode": 0,
+          "wall_s": 223.9994374349917,
+          "user_s": 446.259775,
+          "sys_s": 0.8120649999999999,
+          "maxrss_mb": 137.9296875,
+          "loadavg_1m_before": 2.0029296875,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b0.5_p0_z105_t2.r2.log"
+        }
+      ],
+      "wall_s": {
+        "median": 223.9994374349917,
+        "min": 217.85671934600396,
+        "max": 225.9967891289998,
+        "spread": 8.140069782995852,
+        "n": 3
+      },
+      "maxrss_mb": {
+        "median": 137.9296875,
+        "min": 137.74609375,
+        "max": 138.17578125,
+        "spread": 0.4296875,
+        "n": 3
+      },
+      "digest": {
+        "EXPOSURE": {
+          "sha256": "2b8d80610340cd48bb5ed94cae78080a184b30be48af7cb8677803e49500fb10",
+          "sum": 171185372348.1006,
+          "shape": [
+            196608,
+            40
+          ]
+        },
+        "WEIGHTED_EXPOSURE": {
+          "sha256": "d9a4edf9393d8678ad28296952295f368c4d447c643c6f03f3d99d77117876b1",
+          "sum": 155857708900.58588,
+          "shape": [
+            196608,
+            40
+          ]
+        }
+      },
+      "repeats_identical": true,
+      "creator": "gtltcube Fermitools-2.4.0"
+    },
+    {
+      "config": {
+        "binsz": 0.5,
+        "phibins": 0,
+        "zmax": 105.0,
+        "zmin": 0.0,
+        "dcostheta": 0.025,
+        "name": "b0.5_p0_z105"
+      },
+      "nthreads": 4,
+      "tmin": 406685155.6320159,
+      "tmax": 409363555.6320159,
+      "command": [
+        "gtltcube",
+        "scfile=/home/tstephen/miniconda3/envs/fermidev/share/fermitools/data/Likelihood/outref/ft2_weekly_w009-w552_p310.fits",
+        "outfile=/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b0.5_p0_z105_t4.fits",
+        "tmin=406685155.6320159",
+        "tmax=409363555.6320159",
+        "binsz=0.5",
+        "dcostheta=0.025",
+        "phibins=0",
+        "zmin=0",
+        "zmax=105",
+        "chatter=1",
+        "clobber=yes",
+        "mode=h",
+        "nthreads=4"
+      ],
+      "outfile": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b0.5_p0_z105_t4.fits",
+      "repeats": [
+        {
+          "returncode": 0,
+          "wall_s": 144.92207352200057,
+          "user_s": 575.938313,
+          "sys_s": 0.7558499999999999,
+          "maxrss_mb": 137.859375,
+          "loadavg_1m_before": 2.5693359375,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b0.5_p0_z105_t4.r0.log"
+        },
+        {
+          "returncode": 0,
+          "wall_s": 143.46837226999924,
+          "user_s": 570.540618,
+          "sys_s": 0.761945,
+          "maxrss_mb": 137.9296875,
+          "loadavg_1m_before": 3.69775390625,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b0.5_p0_z105_t4.r1.log"
+        },
+        {
+          "returncode": 0,
+          "wall_s": 142.47199588999501,
+          "user_s": 565.858072,
+          "sys_s": 0.843573,
+          "maxrss_mb": 137.87109375,
+          "loadavg_1m_before": 4.056640625,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b0.5_p0_z105_t4.r2.log"
+        }
+      ],
+      "wall_s": {
+        "median": 143.46837226999924,
+        "min": 142.47199588999501,
+        "max": 144.92207352200057,
+        "spread": 2.4500776320055593,
+        "n": 3
+      },
+      "maxrss_mb": {
+        "median": 137.87109375,
+        "min": 137.859375,
+        "max": 137.9296875,
+        "spread": 0.0703125,
+        "n": 3
+      },
+      "digest": {
+        "EXPOSURE": {
+          "sha256": "2b8d80610340cd48bb5ed94cae78080a184b30be48af7cb8677803e49500fb10",
+          "sum": 171185372348.1006,
+          "shape": [
+            196608,
+            40
+          ]
+        },
+        "WEIGHTED_EXPOSURE": {
+          "sha256": "d9a4edf9393d8678ad28296952295f368c4d447c643c6f03f3d99d77117876b1",
+          "sum": 155857708900.58588,
+          "shape": [
+            196608,
+            40
+          ]
+        }
+      },
+      "repeats_identical": true,
+      "creator": "gtltcube Fermitools-2.4.0"
+    },
+    {
+      "config": {
+        "binsz": 0.5,
+        "phibins": 0,
+        "zmax": 105.0,
+        "zmin": 0.0,
+        "dcostheta": 0.025,
+        "name": "b0.5_p0_z105"
+      },
+      "nthreads": 8,
+      "tmin": 406685155.6320159,
+      "tmax": 409363555.6320159,
+      "command": [
+        "gtltcube",
+        "scfile=/home/tstephen/miniconda3/envs/fermidev/share/fermitools/data/Likelihood/outref/ft2_weekly_w009-w552_p310.fits",
+        "outfile=/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b0.5_p0_z105_t8.fits",
+        "tmin=406685155.6320159",
+        "tmax=409363555.6320159",
+        "binsz=0.5",
+        "dcostheta=0.025",
+        "phibins=0",
+        "zmin=0",
+        "zmax=105",
+        "chatter=1",
+        "clobber=yes",
+        "mode=h",
+        "nthreads=8"
+      ],
+      "outfile": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b0.5_p0_z105_t8.fits",
+      "repeats": [
+        {
+          "returncode": 0,
+          "wall_s": 130.44865118799498,
+          "user_s": 1026.160438,
+          "sys_s": 2.017021,
+          "maxrss_mb": 137.78125,
+          "loadavg_1m_before": 4.0888671875,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b0.5_p0_z105_t8.r0.log"
+        },
+        {
+          "returncode": 0,
+          "wall_s": 129.0151394620043,
+          "user_s": 1014.642623,
+          "sys_s": 1.844369,
+          "maxrss_mb": 137.9140625,
+          "loadavg_1m_before": 7.90576171875,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b0.5_p0_z105_t8.r1.log"
+        },
+        {
+          "returncode": 0,
+          "wall_s": 132.44388228400203,
+          "user_s": 1041.449312,
+          "sys_s": 2.148549,
+          "maxrss_mb": 137.93359375,
+          "loadavg_1m_before": 8.15625,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b0.5_p0_z105_t8.r2.log"
+        }
+      ],
+      "wall_s": {
+        "median": 130.44865118799498,
+        "min": 129.0151394620043,
+        "max": 132.44388228400203,
+        "spread": 3.42874282199773,
+        "n": 3
+      },
+      "maxrss_mb": {
+        "median": 137.9140625,
+        "min": 137.78125,
+        "max": 137.93359375,
+        "spread": 0.15234375,
+        "n": 3
+      },
+      "digest": {
+        "EXPOSURE": {
+          "sha256": "2b8d80610340cd48bb5ed94cae78080a184b30be48af7cb8677803e49500fb10",
+          "sum": 171185372348.1006,
+          "shape": [
+            196608,
+            40
+          ]
+        },
+        "WEIGHTED_EXPOSURE": {
+          "sha256": "d9a4edf9393d8678ad28296952295f368c4d447c643c6f03f3d99d77117876b1",
+          "sum": 155857708900.58588,
+          "shape": [
+            196608,
+            40
+          ]
+        }
+      },
+      "repeats_identical": true,
+      "creator": "gtltcube Fermitools-2.4.0"
+    },
+    {
+      "config": {
+        "binsz": 0.5,
+        "phibins": 10,
+        "zmax": 180.0,
+        "zmin": 0.0,
+        "dcostheta": 0.025,
+        "name": "b0.5_p10_z180"
+      },
+      "nthreads": 1,
+      "tmin": 406685155.6320159,
+      "tmax": 407203555.6320159,
+      "command": [
+        "gtltcube",
+        "scfile=/home/tstephen/miniconda3/envs/fermidev/share/fermitools/data/Likelihood/outref/ft2_weekly_w009-w552_p310.fits",
+        "outfile=/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b0.5_p10_z180_t1.fits",
+        "tmin=406685155.6320159",
+        "tmax=407203555.6320159",
+        "binsz=0.5",
+        "dcostheta=0.025",
+        "phibins=10",
+        "zmin=0",
+        "zmax=180",
+        "chatter=1",
+        "clobber=yes",
+        "mode=h",
+        "nthreads=1"
+      ],
+      "outfile": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b0.5_p10_z180_t1.fits",
+      "repeats": [
+        {
+          "returncode": 0,
+          "wall_s": 328.89566345700587,
+          "user_s": 326.365269,
+          "sys_s": 2.532258,
+          "maxrss_mb": 1037.94140625,
+          "loadavg_1m_before": 8.318359375,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b0.5_p10_z180_t1.r0.log"
+        },
+        {
+          "returncode": 0,
+          "wall_s": 328.8087927549932,
+          "user_s": 326.52913,
+          "sys_s": 2.261254,
+          "maxrss_mb": 1037.8984375,
+          "loadavg_1m_before": 1.0712890625,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b0.5_p10_z180_t1.r1.log"
+        },
+        {
+          "returncode": 0,
+          "wall_s": 327.85638788600045,
+          "user_s": 325.131842,
+          "sys_s": 2.62332,
+          "maxrss_mb": 1037.828125,
+          "loadavg_1m_before": 1.23095703125,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b0.5_p10_z180_t1.r2.log"
+        }
+      ],
+      "wall_s": {
+        "median": 328.8087927549932,
+        "min": 327.85638788600045,
+        "max": 328.89566345700587,
+        "spread": 1.039275571005419,
+        "n": 3
+      },
+      "maxrss_mb": {
+        "median": 1037.8984375,
+        "min": 1037.828125,
+        "max": 1037.94140625,
+        "spread": 0.11328125,
+        "n": 3
+      },
+      "digest": {
+        "EXPOSURE": {
+          "sha256": "0d73e3b361770279ead9828993f950308a6864550a94ad7377eea660c0f46d1e",
+          "sum": 78061892430.2695,
+          "shape": [
+            196608,
+            440
+          ]
+        },
+        "WEIGHTED_EXPOSURE": {
+          "sha256": "731a37b648995b1dfe946ee598bd173a1852e1aa9e2da376ce33d9866ebf290e",
+          "sum": 71003787970.52853,
+          "shape": [
+            196608,
+            440
+          ]
+        }
+      },
+      "repeats_identical": true,
+      "creator": "gtltcube Fermitools-2.4.0"
+    },
+    {
+      "config": {
+        "binsz": 0.5,
+        "phibins": 10,
+        "zmax": 180.0,
+        "zmin": 0.0,
+        "dcostheta": 0.025,
+        "name": "b0.5_p10_z180"
+      },
+      "nthreads": 2,
+      "tmin": 406685155.6320159,
+      "tmax": 407203555.6320159,
+      "command": [
+        "gtltcube",
+        "scfile=/home/tstephen/miniconda3/envs/fermidev/share/fermitools/data/Likelihood/outref/ft2_weekly_w009-w552_p310.fits",
+        "outfile=/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b0.5_p10_z180_t2.fits",
+        "tmin=406685155.6320159",
+        "tmax=407203555.6320159",
+        "binsz=0.5",
+        "dcostheta=0.025",
+        "phibins=10",
+        "zmin=0",
+        "zmax=180",
+        "chatter=1",
+        "clobber=yes",
+        "mode=h",
+        "nthreads=2"
+      ],
+      "outfile": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b0.5_p10_z180_t2.fits",
+      "repeats": [
+        {
+          "returncode": 0,
+          "wall_s": 226.6325432339945,
+          "user_s": 446.201669,
+          "sys_s": 2.718252,
+          "maxrss_mb": 1037.98828125,
+          "loadavg_1m_before": 1.05126953125,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b0.5_p10_z180_t2.r0.log"
+        },
+        {
+          "returncode": 0,
+          "wall_s": 245.97204351698747,
+          "user_s": 485.670114,
+          "sys_s": 2.36436,
+          "maxrss_mb": 1037.9375,
+          "loadavg_1m_before": 2.076171875,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b0.5_p10_z180_t2.r1.log"
+        },
+        {
+          "returncode": 0,
+          "wall_s": 242.5200341190066,
+          "user_s": 478.599537,
+          "sys_s": 2.34733,
+          "maxrss_mb": 1038.015625,
+          "loadavg_1m_before": 2.30126953125,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b0.5_p10_z180_t2.r2.log"
+        }
+      ],
+      "wall_s": {
+        "median": 242.5200341190066,
+        "min": 226.6325432339945,
+        "max": 245.97204351698747,
+        "spread": 19.339500282992958,
+        "n": 3
+      },
+      "maxrss_mb": {
+        "median": 1037.98828125,
+        "min": 1037.9375,
+        "max": 1038.015625,
+        "spread": 0.078125,
+        "n": 3
+      },
+      "digest": {
+        "EXPOSURE": {
+          "sha256": "0d73e3b361770279ead9828993f950308a6864550a94ad7377eea660c0f46d1e",
+          "sum": 78061892430.2695,
+          "shape": [
+            196608,
+            440
+          ]
+        },
+        "WEIGHTED_EXPOSURE": {
+          "sha256": "731a37b648995b1dfe946ee598bd173a1852e1aa9e2da376ce33d9866ebf290e",
+          "sum": 71003787970.52853,
+          "shape": [
+            196608,
+            440
+          ]
+        }
+      },
+      "repeats_identical": true,
+      "creator": "gtltcube Fermitools-2.4.0"
+    },
+    {
+      "config": {
+        "binsz": 0.5,
+        "phibins": 10,
+        "zmax": 180.0,
+        "zmin": 0.0,
+        "dcostheta": 0.025,
+        "name": "b0.5_p10_z180"
+      },
+      "nthreads": 4,
+      "tmin": 406685155.6320159,
+      "tmax": 407203555.6320159,
+      "command": [
+        "gtltcube",
+        "scfile=/home/tstephen/miniconda3/envs/fermidev/share/fermitools/data/Likelihood/outref/ft2_weekly_w009-w552_p310.fits",
+        "outfile=/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b0.5_p10_z180_t4.fits",
+        "tmin=406685155.6320159",
+        "tmax=407203555.6320159",
+        "binsz=0.5",
+        "dcostheta=0.025",
+        "phibins=10",
+        "zmin=0",
+        "zmax=180",
+        "chatter=1",
+        "clobber=yes",
+        "mode=h",
+        "nthreads=4"
+      ],
+      "outfile": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b0.5_p10_z180_t4.fits",
+      "repeats": [
+        {
+          "returncode": 0,
+          "wall_s": 152.93852971700835,
+          "user_s": 596.940528,
+          "sys_s": 2.58126,
+          "maxrss_mb": 1037.828125,
+          "loadavg_1m_before": 2.0048828125,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b0.5_p10_z180_t4.r0.log"
+        },
+        {
+          "returncode": 0,
+          "wall_s": 157.13370040801237,
+          "user_s": 614.86472,
+          "sys_s": 2.353258,
+          "maxrss_mb": 1037.8984375,
+          "loadavg_1m_before": 4.12109375,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b0.5_p10_z180_t4.r1.log"
+        },
+        {
+          "returncode": 0,
+          "wall_s": 158.2328026460018,
+          "user_s": 619.040508,
+          "sys_s": 2.276619,
+          "maxrss_mb": 1037.76171875,
+          "loadavg_1m_before": 3.75244140625,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b0.5_p10_z180_t4.r2.log"
+        }
+      ],
+      "wall_s": {
+        "median": 157.13370040801237,
+        "min": 152.93852971700835,
+        "max": 158.2328026460018,
+        "spread": 5.2942729289934505,
+        "n": 3
+      },
+      "maxrss_mb": {
+        "median": 1037.828125,
+        "min": 1037.76171875,
+        "max": 1037.8984375,
+        "spread": 0.13671875,
+        "n": 3
+      },
+      "digest": {
+        "EXPOSURE": {
+          "sha256": "0d73e3b361770279ead9828993f950308a6864550a94ad7377eea660c0f46d1e",
+          "sum": 78061892430.2695,
+          "shape": [
+            196608,
+            440
+          ]
+        },
+        "WEIGHTED_EXPOSURE": {
+          "sha256": "731a37b648995b1dfe946ee598bd173a1852e1aa9e2da376ce33d9866ebf290e",
+          "sum": 71003787970.52853,
+          "shape": [
+            196608,
+            440
+          ]
+        }
+      },
+      "repeats_identical": true,
+      "creator": "gtltcube Fermitools-2.4.0"
+    },
+    {
+      "config": {
+        "binsz": 0.5,
+        "phibins": 10,
+        "zmax": 180.0,
+        "zmin": 0.0,
+        "dcostheta": 0.025,
+        "name": "b0.5_p10_z180"
+      },
+      "nthreads": 8,
+      "tmin": 406685155.6320159,
+      "tmax": 407203555.6320159,
+      "command": [
+        "gtltcube",
+        "scfile=/home/tstephen/miniconda3/envs/fermidev/share/fermitools/data/Likelihood/outref/ft2_weekly_w009-w552_p310.fits",
+        "outfile=/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b0.5_p10_z180_t8.fits",
+        "tmin=406685155.6320159",
+        "tmax=407203555.6320159",
+        "binsz=0.5",
+        "dcostheta=0.025",
+        "phibins=10",
+        "zmin=0",
+        "zmax=180",
+        "chatter=1",
+        "clobber=yes",
+        "mode=h",
+        "nthreads=8"
+      ],
+      "outfile": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b0.5_p10_z180_t8.fits",
+      "repeats": [
+        {
+          "returncode": 0,
+          "wall_s": 117.40494371800742,
+          "user_s": 896.756405,
+          "sys_s": 3.587987,
+          "maxrss_mb": 1037.87109375,
+          "loadavg_1m_before": 3.77978515625,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b0.5_p10_z180_t8.r0.log"
+        },
+        {
+          "returncode": 0,
+          "wall_s": 120.83429852699919,
+          "user_s": 928.052786,
+          "sys_s": 3.394132,
+          "maxrss_mb": 1038.0078125,
+          "loadavg_1m_before": 7.50439453125,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b0.5_p10_z180_t8.r1.log"
+        },
+        {
+          "returncode": 0,
+          "wall_s": 116.92183655498957,
+          "user_s": 898.043039,
+          "sys_s": 3.2630689999999998,
+          "maxrss_mb": 1037.9609375,
+          "loadavg_1m_before": 7.37744140625,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b0.5_p10_z180_t8.r2.log"
+        }
+      ],
+      "wall_s": {
+        "median": 117.40494371800742,
+        "min": 116.92183655498957,
+        "max": 120.83429852699919,
+        "spread": 3.9124619720096234,
+        "n": 3
+      },
+      "maxrss_mb": {
+        "median": 1037.9609375,
+        "min": 1037.87109375,
+        "max": 1038.0078125,
+        "spread": 0.13671875,
+        "n": 3
+      },
+      "digest": {
+        "EXPOSURE": {
+          "sha256": "0d73e3b361770279ead9828993f950308a6864550a94ad7377eea660c0f46d1e",
+          "sum": 78061892430.2695,
+          "shape": [
+            196608,
+            440
+          ]
+        },
+        "WEIGHTED_EXPOSURE": {
+          "sha256": "731a37b648995b1dfe946ee598bd173a1852e1aa9e2da376ce33d9866ebf290e",
+          "sum": 71003787970.52853,
+          "shape": [
+            196608,
+            440
+          ]
+        }
+      },
+      "repeats_identical": true,
+      "creator": "gtltcube Fermitools-2.4.0"
+    },
+    {
+      "config": {
+        "binsz": 0.5,
+        "phibins": 10,
+        "zmax": 105.0,
+        "zmin": 0.0,
+        "dcostheta": 0.025,
+        "name": "b0.5_p10_z105"
+      },
+      "nthreads": 1,
+      "tmin": 406685155.6320159,
+      "tmax": 407289955.6320159,
+      "command": [
+        "gtltcube",
+        "scfile=/home/tstephen/miniconda3/envs/fermidev/share/fermitools/data/Likelihood/outref/ft2_weekly_w009-w552_p310.fits",
+        "outfile=/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b0.5_p10_z105_t1.fits",
+        "tmin=406685155.6320159",
+        "tmax=407289955.6320159",
+        "binsz=0.5",
+        "dcostheta=0.025",
+        "phibins=10",
+        "zmin=0",
+        "zmax=105",
+        "chatter=1",
+        "clobber=yes",
+        "mode=h",
+        "nthreads=1"
+      ],
+      "outfile": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b0.5_p10_z105_t1.fits",
+      "repeats": [
+        {
+          "returncode": 0,
+          "wall_s": 363.4181530740025,
+          "user_s": 360.90225,
+          "sys_s": 2.443636,
+          "maxrss_mb": 1037.94921875,
+          "loadavg_1m_before": 7.6083984375,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b0.5_p10_z105_t1.r0.log"
+        },
+        {
+          "returncode": 0,
+          "wall_s": 372.49931371500134,
+          "user_s": 370.332395,
+          "sys_s": 2.116505,
+          "maxrss_mb": 1037.86328125,
+          "loadavg_1m_before": 1.06689453125,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b0.5_p10_z105_t1.r1.log"
+        },
+        {
+          "returncode": 0,
+          "wall_s": 364.648926223992,
+          "user_s": 362.541953,
+          "sys_s": 2.132976,
+          "maxrss_mb": 1037.90234375,
+          "loadavg_1m_before": 1.076171875,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b0.5_p10_z105_t1.r2.log"
+        }
+      ],
+      "wall_s": {
+        "median": 364.648926223992,
+        "min": 363.4181530740025,
+        "max": 372.49931371500134,
+        "spread": 9.08116064099886,
+        "n": 3
+      },
+      "maxrss_mb": {
+        "median": 1037.90234375,
+        "min": 1037.86328125,
+        "max": 1037.94921875,
+        "spread": 0.0859375,
+        "n": 3
+      },
+      "digest": {
+        "EXPOSURE": {
+          "sha256": "8138ed067ec8a892ed96b46d70991e847ca26ded3ffff1c7effc9621f47e75de",
+          "sum": 77292935246.53319,
+          "shape": [
+            196608,
+            440
+          ]
+        },
+        "WEIGHTED_EXPOSURE": {
+          "sha256": "857fa43876c2fdd9b9bd018ed3107c60e6ec70447c2b814481ccfffa73ded159",
+          "sum": 70307298346.63048,
+          "shape": [
+            196608,
+            440
+          ]
+        }
+      },
+      "repeats_identical": true,
+      "creator": "gtltcube Fermitools-2.4.0"
+    },
+    {
+      "config": {
+        "binsz": 0.5,
+        "phibins": 10,
+        "zmax": 105.0,
+        "zmin": 0.0,
+        "dcostheta": 0.025,
+        "name": "b0.5_p10_z105"
+      },
+      "nthreads": 2,
+      "tmin": 406685155.6320159,
+      "tmax": 407289955.6320159,
+      "command": [
+        "gtltcube",
+        "scfile=/home/tstephen/miniconda3/envs/fermidev/share/fermitools/data/Likelihood/outref/ft2_weekly_w009-w552_p310.fits",
+        "outfile=/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b0.5_p10_z105_t2.fits",
+        "tmin=406685155.6320159",
+        "tmax=407289955.6320159",
+        "binsz=0.5",
+        "dcostheta=0.025",
+        "phibins=10",
+        "zmin=0",
+        "zmax=105",
+        "chatter=1",
+        "clobber=yes",
+        "mode=h",
+        "nthreads=2"
+      ],
+      "outfile": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b0.5_p10_z105_t2.fits",
+      "repeats": [
+        {
+          "returncode": 0,
+          "wall_s": 246.51834262099874,
+          "user_s": 486.435639,
+          "sys_s": 2.548102,
+          "maxrss_mb": 1037.95703125,
+          "loadavg_1m_before": 1.0380859375,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b0.5_p10_z105_t2.r0.log"
+        },
+        {
+          "returncode": 0,
+          "wall_s": 243.04257992000203,
+          "user_s": 479.629027,
+          "sys_s": 2.291202,
+          "maxrss_mb": 1037.91796875,
+          "loadavg_1m_before": 2.3896484375,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b0.5_p10_z105_t2.r1.log"
+        },
+        {
+          "returncode": 0,
+          "wall_s": 244.06386883900268,
+          "user_s": 481.26902,
+          "sys_s": 2.6264719999999997,
+          "maxrss_mb": 1038.00390625,
+          "loadavg_1m_before": 2.04296875,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b0.5_p10_z105_t2.r2.log"
+        }
+      ],
+      "wall_s": {
+        "median": 244.06386883900268,
+        "min": 243.04257992000203,
+        "max": 246.51834262099874,
+        "spread": 3.475762700996711,
+        "n": 3
+      },
+      "maxrss_mb": {
+        "median": 1037.95703125,
+        "min": 1037.91796875,
+        "max": 1038.00390625,
+        "spread": 0.0859375,
+        "n": 3
+      },
+      "digest": {
+        "EXPOSURE": {
+          "sha256": "8138ed067ec8a892ed96b46d70991e847ca26ded3ffff1c7effc9621f47e75de",
+          "sum": 77292935246.53319,
+          "shape": [
+            196608,
+            440
+          ]
+        },
+        "WEIGHTED_EXPOSURE": {
+          "sha256": "857fa43876c2fdd9b9bd018ed3107c60e6ec70447c2b814481ccfffa73ded159",
+          "sum": 70307298346.63048,
+          "shape": [
+            196608,
+            440
+          ]
+        }
+      },
+      "repeats_identical": true,
+      "creator": "gtltcube Fermitools-2.4.0"
+    },
+    {
+      "config": {
+        "binsz": 0.5,
+        "phibins": 10,
+        "zmax": 105.0,
+        "zmin": 0.0,
+        "dcostheta": 0.025,
+        "name": "b0.5_p10_z105"
+      },
+      "nthreads": 4,
+      "tmin": 406685155.6320159,
+      "tmax": 407289955.6320159,
+      "command": [
+        "gtltcube",
+        "scfile=/home/tstephen/miniconda3/envs/fermidev/share/fermitools/data/Likelihood/outref/ft2_weekly_w009-w552_p310.fits",
+        "outfile=/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b0.5_p10_z105_t4.fits",
+        "tmin=406685155.6320159",
+        "tmax=407289955.6320159",
+        "binsz=0.5",
+        "dcostheta=0.025",
+        "phibins=10",
+        "zmin=0",
+        "zmax=105",
+        "chatter=1",
+        "clobber=yes",
+        "mode=h",
+        "nthreads=4"
+      ],
+      "outfile": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b0.5_p10_z105_t4.fits",
+      "repeats": [
+        {
+          "returncode": 0,
+          "wall_s": 157.17035379899608,
+          "user_s": 614.280827,
+          "sys_s": 2.512936,
+          "maxrss_mb": 1037.98046875,
+          "loadavg_1m_before": 2.1630859375,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b0.5_p10_z105_t4.r0.log"
+        },
+        {
+          "returncode": 0,
+          "wall_s": 154.36253542600025,
+          "user_s": 601.23435,
+          "sys_s": 2.623504,
+          "maxrss_mb": 1037.96484375,
+          "loadavg_1m_before": 3.71630859375,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b0.5_p10_z105_t4.r1.log"
+        },
+        {
+          "returncode": 0,
+          "wall_s": 154.8416234539909,
+          "user_s": 604.91953,
+          "sys_s": 2.412832,
+          "maxrss_mb": 1038.1015625,
+          "loadavg_1m_before": 3.84033203125,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b0.5_p10_z105_t4.r2.log"
+        }
+      ],
+      "wall_s": {
+        "median": 154.8416234539909,
+        "min": 154.36253542600025,
+        "max": 157.17035379899608,
+        "spread": 2.8078183729958255,
+        "n": 3
+      },
+      "maxrss_mb": {
+        "median": 1037.98046875,
+        "min": 1037.96484375,
+        "max": 1038.1015625,
+        "spread": 0.13671875,
+        "n": 3
+      },
+      "digest": {
+        "EXPOSURE": {
+          "sha256": "8138ed067ec8a892ed96b46d70991e847ca26ded3ffff1c7effc9621f47e75de",
+          "sum": 77292935246.53319,
+          "shape": [
+            196608,
+            440
+          ]
+        },
+        "WEIGHTED_EXPOSURE": {
+          "sha256": "857fa43876c2fdd9b9bd018ed3107c60e6ec70447c2b814481ccfffa73ded159",
+          "sum": 70307298346.63048,
+          "shape": [
+            196608,
+            440
+          ]
+        }
+      },
+      "repeats_identical": true,
+      "creator": "gtltcube Fermitools-2.4.0"
+    },
+    {
+      "config": {
+        "binsz": 0.5,
+        "phibins": 10,
+        "zmax": 105.0,
+        "zmin": 0.0,
+        "dcostheta": 0.025,
+        "name": "b0.5_p10_z105"
+      },
+      "nthreads": 8,
+      "tmin": 406685155.6320159,
+      "tmax": 407289955.6320159,
+      "command": [
+        "gtltcube",
+        "scfile=/home/tstephen/miniconda3/envs/fermidev/share/fermitools/data/Likelihood/outref/ft2_weekly_w009-w552_p310.fits",
+        "outfile=/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b0.5_p10_z105_t8.fits",
+        "tmin=406685155.6320159",
+        "tmax=407289955.6320159",
+        "binsz=0.5",
+        "dcostheta=0.025",
+        "phibins=10",
+        "zmin=0",
+        "zmax=105",
+        "chatter=1",
+        "clobber=yes",
+        "mode=h",
+        "nthreads=8"
+      ],
+      "outfile": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b0.5_p10_z105_t8.fits",
+      "repeats": [
+        {
+          "returncode": 0,
+          "wall_s": 121.85162396200758,
+          "user_s": 935.768414,
+          "sys_s": 3.425149,
+          "maxrss_mb": 1038.00390625,
+          "loadavg_1m_before": 4.0419921875,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b0.5_p10_z105_t8.r0.log"
+        },
+        {
+          "returncode": 0,
+          "wall_s": 123.80209542199736,
+          "user_s": 949.161596,
+          "sys_s": 3.532254,
+          "maxrss_mb": 1037.87890625,
+          "loadavg_1m_before": 7.39111328125,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b0.5_p10_z105_t8.r1.log"
+        },
+        {
+          "returncode": 0,
+          "wall_s": 125.60507875600888,
+          "user_s": 963.690134,
+          "sys_s": 3.647814,
+          "maxrss_mb": 1037.9453125,
+          "loadavg_1m_before": 7.4501953125,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/step5/tool/ltcube_b0.5_p10_z105_t8.r2.log"
+        }
+      ],
+      "wall_s": {
+        "median": 123.80209542199736,
+        "min": 121.85162396200758,
+        "max": 125.60507875600888,
+        "spread": 3.7534547940013,
+        "n": 3
+      },
+      "maxrss_mb": {
+        "median": 1037.9453125,
+        "min": 1037.87890625,
+        "max": 1038.00390625,
+        "spread": 0.125,
+        "n": 3
+      },
+      "digest": {
+        "EXPOSURE": {
+          "sha256": "8138ed067ec8a892ed96b46d70991e847ca26ded3ffff1c7effc9621f47e75de",
+          "sum": 77292935246.53319,
+          "shape": [
+            196608,
+            440
+          ]
+        },
+        "WEIGHTED_EXPOSURE": {
+          "sha256": "857fa43876c2fdd9b9bd018ed3107c60e6ec70447c2b814481ccfffa73ded159",
+          "sum": 70307298346.63048,
+          "shape": [
+            196608,
+            440
+          ]
+        }
+      },
+      "repeats_identical": true,
+      "creator": "gtltcube Fermitools-2.4.0"
+    }
+  ],
+  "failures": []
+}

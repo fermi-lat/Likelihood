@@ -1,0 +1,9 @@
+step 11 run, 2026-12-15T10:33:34-07:00
+e12c4f63 Point map_tools, Likelihood and fermitools-fhelp at ltcube threading step 11
+ fd808e99fec83f1da4a208fa07111bbcbb60560c src/Likelihood (Fermitools-2.5.2-74-gfd808e99)
+ 628d6b84f057eccbff615c2371d1d11d89b8989c src/fermitools-fhelp (Fermitools-2.5.2-5-g628d6b8)
+ 88f293155e242fc02b360487f8c1c2e4a2436a7a src/healpix (Fermitools-2.5.2-8-g88f2931)
+ 9933a0cd0b9b71325af3651fdfab1805195f7565 src/map_tools (Fermitools-2.5.2-8-g9933a0c)
+ldd (Ubuntu GLIBC 2.39-0ubuntu8.13) 2.39
+docker: 24 containers running
+paused for timing: 20 containers, plus 3 Minecraft servers stopped (mail server left running)

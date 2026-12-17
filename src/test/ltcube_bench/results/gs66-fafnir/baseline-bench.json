@@ -1,0 +1,1497 @@
+{
+  "tag": "baseline-bench",
+  "environment": {
+    "host": "gs66-fafnir",
+    "cpu": "11th Gen Intel(R) Core(TM) i7-11800H @ 2.30GHz",
+    "ncpu": 8,
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "conda_env": "fermidev",
+    "conda_prefix": "/home/tstephen/miniconda3/envs/fermidev",
+    "gtltcube": "/home/tstephen/miniconda3/envs/fermidev/bin/gtltcube",
+    "omp_num_threads": null,
+    "git_head": "a8f45353c8e1ceb3a7cbac4fde129e06ab2f3e53+dirty",
+    "date": "2026-11-19T09:44:09-0700",
+    "keep_awake": true,
+    "runner": "bench",
+    "tool": "/home/tstephen/ST/current/ScienceTools/RelWithDebInfo/Likelihood/bench_ltcube"
+  },
+  "input": {
+    "path": "/home/tstephen/miniconda3/envs/fermidev/share/fermitools/data/Likelihood/outref/ft2_weekly_w009-w552_p310.fits",
+    "size_bytes": 1509744960,
+    "nrows": 9205651,
+    "tstart": 239557417.49417615,
+    "tstop": 568167907.0851974,
+    "row_seconds_median": 30.0,
+    "row_seconds_min": 0.014654994010925293,
+    "row_seconds_max": 387.50168937444687,
+    "rows_with_zero_livetime": 712,
+    "span_days": 3803.362148044228,
+    "sha256": "a09c93016148d10342b08c47500409768d684e6ee42ce1726ca66a6c12e07fa9"
+  },
+  "tmin": null,
+  "tmax": null,
+  "slices": "speedup",
+  "slice_start": 406685155.6320159,
+  "repeats": 3,
+  "timed": true,
+  "complete": true,
+  "runs": [
+    {
+      "config": {
+        "binsz": 1.0,
+        "phibins": 0,
+        "zmax": 180.0,
+        "zmin": 0.0,
+        "dcostheta": 0.025,
+        "name": "b1_p0_z180"
+      },
+      "nthreads": null,
+      "tmin": 406685155.6320159,
+      "tmax": 425693155.6320159,
+      "command": [
+        "/home/tstephen/ST/current/ScienceTools/RelWithDebInfo/Likelihood/bench_ltcube",
+        "scfile=/home/tstephen/miniconda3/envs/fermidev/share/fermitools/data/Likelihood/outref/ft2_weekly_w009-w552_p310.fits",
+        "tmin=406685155.6320159",
+        "tmax=425693155.6320159",
+        "binsz=1",
+        "dcostheta=0.025",
+        "phibins=0",
+        "zmin=0",
+        "zmax=180",
+        "outfile=/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/baseline/bench/ltcube_b1_p0_z180.fits"
+      ],
+      "outfile": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/baseline/bench/ltcube_b1_p0_z180.fits",
+      "repeats": [
+        {
+          "returncode": 0,
+          "wall_s": 320.61238085800005,
+          "user_s": 320.207042,
+          "sys_s": 0.34005799999999997,
+          "maxrss_mb": 138.98046875,
+          "loadavg_1m_before": 0.82470703125,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/baseline/bench/ltcube_b1_p0_z180.r0.log",
+          "bench": {
+            "scfile": "/home/tstephen/miniconda3/envs/fermidev/share/fermitools/data/Likelihood/outref/ft2_weekly_w009-w552_p310.fits",
+            "filter": "(START >= 406685095.63201588392) && (STOP <= 425693215.63201588392)",
+            "tmin": 406685155.6320159,
+            "tmax": 425693155.6320159,
+            "binsz": 1,
+            "dcostheta": 0.025,
+            "phibins": 0,
+            "zmin": 0,
+            "zmax": 180,
+            "nside": 64,
+            "npix": 49152,
+            "bins_per_pixel": 40,
+            "nrows_read": 537854,
+            "nintervals": 537852,
+            "setup_s": 0.018401534,
+            "read_s": 0.533290697,
+            "load_s": 319.942714226,
+            "write_s": 0.094867522,
+            "total_s": 320.592323997,
+            "outfile": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/baseline/bench/ltcube_b1_p0_z180.fits"
+          }
+        },
+        {
+          "returncode": 0,
+          "wall_s": 332.90815431699957,
+          "user_s": 332.484611,
+          "sys_s": 0.41201499999999996,
+          "maxrss_mb": 139.01953125,
+          "loadavg_1m_before": 1.5439453125,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/baseline/bench/ltcube_b1_p0_z180.r1.log",
+          "bench": {
+            "scfile": "/home/tstephen/miniconda3/envs/fermidev/share/fermitools/data/Likelihood/outref/ft2_weekly_w009-w552_p310.fits",
+            "filter": "(START >= 406685095.63201588392) && (STOP <= 425693215.63201588392)",
+            "tmin": 406685155.6320159,
+            "tmax": 425693155.6320159,
+            "binsz": 1,
+            "dcostheta": 0.025,
+            "phibins": 0,
+            "zmin": 0,
+            "zmax": 180,
+            "nside": 64,
+            "npix": 49152,
+            "bins_per_pixel": 40,
+            "nrows_read": 537854,
+            "nintervals": 537852,
+            "setup_s": 0.024314986,
+            "read_s": 0.637573231,
+            "load_s": 332.136926292,
+            "write_s": 0.08343496,
+            "total_s": 332.886730896,
+            "outfile": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/baseline/bench/ltcube_b1_p0_z180.fits"
+          }
+        },
+        {
+          "returncode": 0,
+          "wall_s": 332.5125081900005,
+          "user_s": 332.07362,
+          "sys_s": 0.420174,
+          "maxrss_mb": 138.9296875,
+          "loadavg_1m_before": 1.0615234375,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/baseline/bench/ltcube_b1_p0_z180.r2.log",
+          "bench": {
+            "scfile": "/home/tstephen/miniconda3/envs/fermidev/share/fermitools/data/Likelihood/outref/ft2_weekly_w009-w552_p310.fits",
+            "filter": "(START >= 406685095.63201588392) && (STOP <= 425693215.63201588392)",
+            "tmin": 406685155.6320159,
+            "tmax": 425693155.6320159,
+            "binsz": 1,
+            "dcostheta": 0.025,
+            "phibins": 0,
+            "zmin": 0,
+            "zmax": 180,
+            "nside": 64,
+            "npix": 49152,
+            "bins_per_pixel": 40,
+            "nrows_read": 537854,
+            "nintervals": 537852,
+            "setup_s": 0.020003555,
+            "read_s": 0.618677086,
+            "load_s": 331.765396744,
+            "write_s": 0.086185625,
+            "total_s": 332.494334065,
+            "outfile": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/baseline/bench/ltcube_b1_p0_z180.fits"
+          }
+        }
+      ],
+      "wall_s": {
+        "median": 332.5125081900005,
+        "min": 320.61238085800005,
+        "max": 332.90815431699957,
+        "spread": 12.29577345899952,
+        "n": 3
+      },
+      "maxrss_mb": {
+        "median": 138.98046875,
+        "min": 138.9296875,
+        "max": 139.01953125,
+        "spread": 0.08984375,
+        "n": 3
+      },
+      "read_s": {
+        "median": 0.618677086,
+        "min": 0.533290697,
+        "max": 0.637573231,
+        "spread": 0.10428253399999998,
+        "n": 3
+      },
+      "load_s": {
+        "median": 331.765396744,
+        "min": 319.942714226,
+        "max": 332.136926292,
+        "spread": 12.194212065999977,
+        "n": 3
+      },
+      "write_s": {
+        "median": 0.086185625,
+        "min": 0.08343496,
+        "max": 0.094867522,
+        "spread": 0.011432561999999993,
+        "n": 3
+      },
+      "total_s": {
+        "median": 332.494334065,
+        "min": 320.592323997,
+        "max": 332.886730896,
+        "spread": 12.294406899000023,
+        "n": 3
+      },
+      "digest": {
+        "EXPOSURE": {
+          "sha256": "169c4af98f4005fe4dad9200e3d5c994035d2e68bd00623ec81034609b595d1f",
+          "sum": 357599004940.19,
+          "shape": [
+            49152,
+            40
+          ]
+        },
+        "WEIGHTED_EXPOSURE": {
+          "sha256": "0524e98121580ef8a77affcd969bce1fc428d543ce72a906d1e99095ddaad09c",
+          "sum": 325732747436.6861,
+          "shape": [
+            49152,
+            40
+          ]
+        }
+      },
+      "repeats_identical": true
+    },
+    {
+      "config": {
+        "binsz": 1.0,
+        "phibins": 0,
+        "zmax": 105.0,
+        "zmin": 0.0,
+        "dcostheta": 0.025,
+        "name": "b1_p0_z105"
+      },
+      "nthreads": null,
+      "tmin": 406685155.6320159,
+      "tmax": 425693155.6320159,
+      "command": [
+        "/home/tstephen/ST/current/ScienceTools/RelWithDebInfo/Likelihood/bench_ltcube",
+        "scfile=/home/tstephen/miniconda3/envs/fermidev/share/fermitools/data/Likelihood/outref/ft2_weekly_w009-w552_p310.fits",
+        "tmin=406685155.6320159",
+        "tmax=425693155.6320159",
+        "binsz=1",
+        "dcostheta=0.025",
+        "phibins=0",
+        "zmin=0",
+        "zmax=105",
+        "outfile=/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/baseline/bench/ltcube_b1_p0_z105.fits"
+      ],
+      "outfile": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/baseline/bench/ltcube_b1_p0_z105.fits",
+      "repeats": [
+        {
+          "returncode": 0,
+          "wall_s": 306.8803995799999,
+          "user_s": 306.569351,
+          "sys_s": 0.287978,
+          "maxrss_mb": 138.98046875,
+          "loadavg_1m_before": 1.31884765625,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/baseline/bench/ltcube_b1_p0_z105.r0.log",
+          "bench": {
+            "scfile": "/home/tstephen/miniconda3/envs/fermidev/share/fermitools/data/Likelihood/outref/ft2_weekly_w009-w552_p310.fits",
+            "filter": "(START >= 406685095.63201588392) && (STOP <= 425693215.63201588392)",
+            "tmin": 406685155.6320159,
+            "tmax": 425693155.6320159,
+            "binsz": 1,
+            "dcostheta": 0.025,
+            "phibins": 0,
+            "zmin": 0,
+            "zmax": 105,
+            "nside": 64,
+            "npix": 49152,
+            "bins_per_pixel": 40,
+            "nrows_read": 537854,
+            "nintervals": 537852,
+            "setup_s": 0.019430954,
+            "read_s": 0.483627553,
+            "load_s": 306.276738143,
+            "write_s": 0.0805741,
+            "total_s": 306.862916482,
+            "outfile": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/baseline/bench/ltcube_b1_p0_z105.fits"
+          }
+        },
+        {
+          "returncode": 0,
+          "wall_s": 294.9065072510002,
+          "user_s": 294.601557,
+          "sys_s": 0.25616099999999997,
+          "maxrss_mb": 139.02734375,
+          "loadavg_1m_before": 1.44189453125,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/baseline/bench/ltcube_b1_p0_z105.r1.log",
+          "bench": {
+            "scfile": "/home/tstephen/miniconda3/envs/fermidev/share/fermitools/data/Likelihood/outref/ft2_weekly_w009-w552_p310.fits",
+            "filter": "(START >= 406685095.63201588392) && (STOP <= 425693215.63201588392)",
+            "tmin": 406685155.6320159,
+            "tmax": 425693155.6320159,
+            "binsz": 1,
+            "dcostheta": 0.025,
+            "phibins": 0,
+            "zmin": 0,
+            "zmax": 105,
+            "nside": 64,
+            "npix": 49152,
+            "bins_per_pixel": 40,
+            "nrows_read": 537854,
+            "nintervals": 537852,
+            "setup_s": 0.022705393,
+            "read_s": 0.47609199,
+            "load_s": 294.298031956,
+            "write_s": 0.086713846,
+            "total_s": 294.887226365,
+            "outfile": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/baseline/bench/ltcube_b1_p0_z105.fits"
+          }
+        },
+        {
+          "returncode": 0,
+          "wall_s": 306.2154980309997,
+          "user_s": 305.888919,
+          "sys_s": 0.336009,
+          "maxrss_mb": 138.96484375,
+          "loadavg_1m_before": 1.12353515625,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/baseline/bench/ltcube_b1_p0_z105.r2.log",
+          "bench": {
+            "scfile": "/home/tstephen/miniconda3/envs/fermidev/share/fermitools/data/Likelihood/outref/ft2_weekly_w009-w552_p310.fits",
+            "filter": "(START >= 406685095.63201588392) && (STOP <= 425693215.63201588392)",
+            "tmin": 406685155.6320159,
+            "tmax": 425693155.6320159,
+            "binsz": 1,
+            "dcostheta": 0.025,
+            "phibins": 0,
+            "zmin": 0,
+            "zmax": 105,
+            "nside": 64,
+            "npix": 49152,
+            "bins_per_pixel": 40,
+            "nrows_read": 537854,
+            "nintervals": 537852,
+            "setup_s": 0.018775379,
+            "read_s": 0.550598026,
+            "load_s": 305.536116748,
+            "write_s": 0.08806783,
+            "total_s": 306.198175411,
+            "outfile": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/baseline/bench/ltcube_b1_p0_z105.fits"
+          }
+        }
+      ],
+      "wall_s": {
+        "median": 306.2154980309997,
+        "min": 294.9065072510002,
+        "max": 306.8803995799999,
+        "spread": 11.973892328999682,
+        "n": 3
+      },
+      "maxrss_mb": {
+        "median": 138.98046875,
+        "min": 138.96484375,
+        "max": 139.02734375,
+        "spread": 0.0625,
+        "n": 3
+      },
+      "read_s": {
+        "median": 0.483627553,
+        "min": 0.47609199,
+        "max": 0.550598026,
+        "spread": 0.07450603599999994,
+        "n": 3
+      },
+      "load_s": {
+        "median": 305.536116748,
+        "min": 294.298031956,
+        "max": 306.276738143,
+        "spread": 11.978706187,
+        "n": 3
+      },
+      "write_s": {
+        "median": 0.086713846,
+        "min": 0.0805741,
+        "max": 0.08806783,
+        "spread": 0.007493730000000004,
+        "n": 3
+      },
+      "total_s": {
+        "median": 306.198175411,
+        "min": 294.887226365,
+        "max": 306.862916482,
+        "spread": 11.975690117,
+        "n": 3
+      },
+      "digest": {
+        "EXPOSURE": {
+          "sha256": "5e209ad82034a943594a33ce9e36be1d00198ba3677eba096197b29f2933c48b",
+          "sum": 303056113821.2819,
+          "shape": [
+            49152,
+            40
+          ]
+        },
+        "WEIGHTED_EXPOSURE": {
+          "sha256": "70d65e934fa80560076e44c75d6814f7efc1b1bd3332ee2d46505a9598398510",
+          "sum": 276094201217.9638,
+          "shape": [
+            49152,
+            40
+          ]
+        }
+      },
+      "repeats_identical": true
+    },
+    {
+      "config": {
+        "binsz": 1.0,
+        "phibins": 10,
+        "zmax": 180.0,
+        "zmin": 0.0,
+        "dcostheta": 0.025,
+        "name": "b1_p10_z180"
+      },
+      "nthreads": null,
+      "tmin": 406685155.6320159,
+      "tmax": 409017955.6320159,
+      "command": [
+        "/home/tstephen/ST/current/ScienceTools/RelWithDebInfo/Likelihood/bench_ltcube",
+        "scfile=/home/tstephen/miniconda3/envs/fermidev/share/fermitools/data/Likelihood/outref/ft2_weekly_w009-w552_p310.fits",
+        "tmin=406685155.6320159",
+        "tmax=409017955.6320159",
+        "binsz=1",
+        "dcostheta=0.025",
+        "phibins=10",
+        "zmin=0",
+        "zmax=180",
+        "outfile=/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/baseline/bench/ltcube_b1_p10_z180.fits"
+      ],
+      "outfile": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/baseline/bench/ltcube_b1_p10_z180.fits",
+      "repeats": [
+        {
+          "returncode": 0,
+          "wall_s": 320.04190634299994,
+          "user_s": 319.306727,
+          "sys_s": 0.7162029999999999,
+          "maxrss_mb": 271.43359375,
+          "loadavg_1m_before": 1.03955078125,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/baseline/bench/ltcube_b1_p10_z180.r0.log",
+          "bench": {
+            "scfile": "/home/tstephen/miniconda3/envs/fermidev/share/fermitools/data/Likelihood/outref/ft2_weekly_w009-w552_p310.fits",
+            "filter": "(START >= 406685095.63201588392) && (STOP <= 409018015.63201588392)",
+            "tmin": 406685155.6320159,
+            "tmax": 409017955.6320159,
+            "binsz": 1,
+            "dcostheta": 0.025,
+            "phibins": 10,
+            "zmin": 0,
+            "zmax": 180,
+            "nside": 64,
+            "npix": 49152,
+            "bins_per_pixel": 440,
+            "nrows_read": 65756,
+            "nintervals": 65754,
+            "setup_s": 0.14971574,
+            "read_s": 0.498561853,
+            "load_s": 318.764053983,
+            "write_s": 0.602953422,
+            "total_s": 320.015490795,
+            "outfile": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/baseline/bench/ltcube_b1_p10_z180.fits"
+          }
+        },
+        {
+          "returncode": 0,
+          "wall_s": 335.00922069599983,
+          "user_s": 334.281558,
+          "sys_s": 0.7040449999999999,
+          "maxrss_mb": 271.45703125,
+          "loadavg_1m_before": 1.0,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/baseline/bench/ltcube_b1_p10_z180.r1.log",
+          "bench": {
+            "scfile": "/home/tstephen/miniconda3/envs/fermidev/share/fermitools/data/Likelihood/outref/ft2_weekly_w009-w552_p310.fits",
+            "filter": "(START >= 406685095.63201588392) && (STOP <= 409018015.63201588392)",
+            "tmin": 406685155.6320159,
+            "tmax": 409017955.6320159,
+            "binsz": 1,
+            "dcostheta": 0.025,
+            "phibins": 10,
+            "zmin": 0,
+            "zmax": 180,
+            "nside": 64,
+            "npix": 49152,
+            "bins_per_pixel": 440,
+            "nrows_read": 65756,
+            "nintervals": 65754,
+            "setup_s": 0.101136327,
+            "read_s": 0.452793346,
+            "load_s": 333.790569912,
+            "write_s": 0.617579551,
+            "total_s": 334.980170737,
+            "outfile": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/baseline/bench/ltcube_b1_p10_z180.fits"
+          }
+        },
+        {
+          "returncode": 0,
+          "wall_s": 326.41146260200003,
+          "user_s": 325.642566,
+          "sys_s": 0.724219,
+          "maxrss_mb": 271.43359375,
+          "loadavg_1m_before": 0.9287109375,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/baseline/bench/ltcube_b1_p10_z180.r2.log",
+          "bench": {
+            "scfile": "/home/tstephen/miniconda3/envs/fermidev/share/fermitools/data/Likelihood/outref/ft2_weekly_w009-w552_p310.fits",
+            "filter": "(START >= 406685095.63201588392) && (STOP <= 409018015.63201588392)",
+            "tmin": 406685155.6320159,
+            "tmax": 409017955.6320159,
+            "binsz": 1,
+            "dcostheta": 0.025,
+            "phibins": 10,
+            "zmin": 0,
+            "zmax": 180,
+            "nside": 64,
+            "npix": 49152,
+            "bins_per_pixel": 440,
+            "nrows_read": 65756,
+            "nintervals": 65754,
+            "setup_s": 0.167125839,
+            "read_s": 0.547160331,
+            "load_s": 325.105460441,
+            "write_s": 0.551735483,
+            "total_s": 326.383854772,
+            "outfile": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/baseline/bench/ltcube_b1_p10_z180.fits"
+          }
+        }
+      ],
+      "wall_s": {
+        "median": 326.41146260200003,
+        "min": 320.04190634299994,
+        "max": 335.00922069599983,
+        "spread": 14.967314352999892,
+        "n": 3
+      },
+      "maxrss_mb": {
+        "median": 271.43359375,
+        "min": 271.43359375,
+        "max": 271.45703125,
+        "spread": 0.0234375,
+        "n": 3
+      },
+      "read_s": {
+        "median": 0.498561853,
+        "min": 0.452793346,
+        "max": 0.547160331,
+        "spread": 0.09436698500000007,
+        "n": 3
+      },
+      "load_s": {
+        "median": 325.105460441,
+        "min": 318.764053983,
+        "max": 333.790569912,
+        "spread": 15.026515929000027,
+        "n": 3
+      },
+      "write_s": {
+        "median": 0.602953422,
+        "min": 0.551735483,
+        "max": 0.617579551,
+        "spread": 0.06584406799999998,
+        "n": 3
+      },
+      "total_s": {
+        "median": 326.383854772,
+        "min": 320.015490795,
+        "max": 334.980170737,
+        "spread": 14.964679941999975,
+        "n": 3
+      },
+      "digest": {
+        "EXPOSURE": {
+          "sha256": "abfaf798e384234d3061ea6ff4daa46a1146588cc9634b9637b12e087c9a2ef8",
+          "sum": 87766342352.00833,
+          "shape": [
+            49152,
+            440
+          ]
+        },
+        "WEIGHTED_EXPOSURE": {
+          "sha256": "5eeb42d4827df468274f2c1f38223f866d44723802b7bf9d696bdddbb16d19ff",
+          "sum": 79893759554.70958,
+          "shape": [
+            49152,
+            440
+          ]
+        }
+      },
+      "repeats_identical": true
+    },
+    {
+      "config": {
+        "binsz": 1.0,
+        "phibins": 10,
+        "zmax": 105.0,
+        "zmin": 0.0,
+        "dcostheta": 0.025,
+        "name": "b1_p10_z105"
+      },
+      "nthreads": null,
+      "tmin": 406685155.6320159,
+      "tmax": 409968355.6320159,
+      "command": [
+        "/home/tstephen/ST/current/ScienceTools/RelWithDebInfo/Likelihood/bench_ltcube",
+        "scfile=/home/tstephen/miniconda3/envs/fermidev/share/fermitools/data/Likelihood/outref/ft2_weekly_w009-w552_p310.fits",
+        "tmin=406685155.6320159",
+        "tmax=409968355.6320159",
+        "binsz=1",
+        "dcostheta=0.025",
+        "phibins=10",
+        "zmin=0",
+        "zmax=105",
+        "outfile=/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/baseline/bench/ltcube_b1_p10_z105.fits"
+      ],
+      "outfile": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/baseline/bench/ltcube_b1_p10_z105.fits",
+      "repeats": [
+        {
+          "returncode": 0,
+          "wall_s": 330.7668636030003,
+          "user_s": 330.14226,
+          "sys_s": 0.5721769999999999,
+          "maxrss_mb": 271.3359375,
+          "loadavg_1m_before": 1.0,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/baseline/bench/ltcube_b1_p10_z105.r0.log",
+          "bench": {
+            "scfile": "/home/tstephen/miniconda3/envs/fermidev/share/fermitools/data/Likelihood/outref/ft2_weekly_w009-w552_p310.fits",
+            "filter": "(START >= 406685095.63201588392) && (STOP <= 409968415.63201588392)",
+            "tmin": 406685155.6320159,
+            "tmax": 409968355.6320159,
+            "binsz": 1,
+            "dcostheta": 0.025,
+            "phibins": 10,
+            "zmin": 0,
+            "zmax": 105,
+            "nside": 64,
+            "npix": 49152,
+            "bins_per_pixel": 440,
+            "nrows_read": 92880,
+            "nintervals": 92878,
+            "setup_s": 0.123279518,
+            "read_s": 0.432180459,
+            "load_s": 329.616571679,
+            "write_s": 0.566228363,
+            "total_s": 330.738446466,
+            "outfile": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/baseline/bench/ltcube_b1_p10_z105.fits"
+          }
+        },
+        {
+          "returncode": 0,
+          "wall_s": 334.0616193749993,
+          "user_s": 333.480208,
+          "sys_s": 0.571986,
+          "maxrss_mb": 271.3046875,
+          "loadavg_1m_before": 1.0087890625,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/baseline/bench/ltcube_b1_p10_z105.r1.log",
+          "bench": {
+            "scfile": "/home/tstephen/miniconda3/envs/fermidev/share/fermitools/data/Likelihood/outref/ft2_weekly_w009-w552_p310.fits",
+            "filter": "(START >= 406685095.63201588392) && (STOP <= 409968415.63201588392)",
+            "tmin": 406685155.6320159,
+            "tmax": 409968355.6320159,
+            "binsz": 1,
+            "dcostheta": 0.025,
+            "phibins": 10,
+            "zmin": 0,
+            "zmax": 105,
+            "nside": 64,
+            "npix": 49152,
+            "bins_per_pixel": 440,
+            "nrows_read": 92880,
+            "nintervals": 92878,
+            "setup_s": 0.134495478,
+            "read_s": 0.482250583,
+            "load_s": 332.856543544,
+            "write_s": 0.55092981,
+            "total_s": 334.035807486,
+            "outfile": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/baseline/bench/ltcube_b1_p10_z105.fits"
+          }
+        },
+        {
+          "returncode": 0,
+          "wall_s": 337.4821832060006,
+          "user_s": 336.806354,
+          "sys_s": 0.6521979999999999,
+          "maxrss_mb": 271.2890625,
+          "loadavg_1m_before": 1.17041015625,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/baseline/bench/ltcube_b1_p10_z105.r2.log",
+          "bench": {
+            "scfile": "/home/tstephen/miniconda3/envs/fermidev/share/fermitools/data/Likelihood/outref/ft2_weekly_w009-w552_p310.fits",
+            "filter": "(START >= 406685095.63201588392) && (STOP <= 409968415.63201588392)",
+            "tmin": 406685155.6320159,
+            "tmax": 409968355.6320159,
+            "binsz": 1,
+            "dcostheta": 0.025,
+            "phibins": 10,
+            "zmin": 0,
+            "zmax": 105,
+            "nside": 64,
+            "npix": 49152,
+            "bins_per_pixel": 440,
+            "nrows_read": 92880,
+            "nintervals": 92878,
+            "setup_s": 0.156610671,
+            "read_s": 0.411051525,
+            "load_s": 336.324450493,
+            "write_s": 0.549517078,
+            "total_s": 337.457070424,
+            "outfile": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/baseline/bench/ltcube_b1_p10_z105.fits"
+          }
+        }
+      ],
+      "wall_s": {
+        "median": 334.0616193749993,
+        "min": 330.7668636030003,
+        "max": 337.4821832060006,
+        "spread": 6.715319603000353,
+        "n": 3
+      },
+      "maxrss_mb": {
+        "median": 271.3046875,
+        "min": 271.2890625,
+        "max": 271.3359375,
+        "spread": 0.046875,
+        "n": 3
+      },
+      "read_s": {
+        "median": 0.432180459,
+        "min": 0.411051525,
+        "max": 0.482250583,
+        "spread": 0.07119905800000004,
+        "n": 3
+      },
+      "load_s": {
+        "median": 332.856543544,
+        "min": 329.616571679,
+        "max": 336.324450493,
+        "spread": 6.707878813999969,
+        "n": 3
+      },
+      "write_s": {
+        "median": 0.55092981,
+        "min": 0.549517078,
+        "max": 0.566228363,
+        "spread": 0.016711284999999965,
+        "n": 3
+      },
+      "total_s": {
+        "median": 334.035807486,
+        "min": 330.738446466,
+        "max": 337.457070424,
+        "spread": 6.7186239579999665,
+        "n": 3
+      },
+      "digest": {
+        "EXPOSURE": {
+          "sha256": "a059e6e86a599f3b36f468936a5cd54c5ab3c1e4de30d74fc305e705b62b605d",
+          "sum": 104933350301.98135,
+          "shape": [
+            49152,
+            440
+          ]
+        },
+        "WEIGHTED_EXPOSURE": {
+          "sha256": "3f395a50c3a26204c971f8871fb5076a6656f6a90713cfe3edfe438f25956df1",
+          "sum": 95518134851.84695,
+          "shape": [
+            49152,
+            440
+          ]
+        }
+      },
+      "repeats_identical": true
+    },
+    {
+      "config": {
+        "binsz": 0.5,
+        "phibins": 0,
+        "zmax": 180.0,
+        "zmin": 0.0,
+        "dcostheta": 0.025,
+        "name": "b0.5_p0_z180"
+      },
+      "nthreads": null,
+      "tmin": 406685155.6320159,
+      "tmax": 409190755.6320159,
+      "command": [
+        "/home/tstephen/ST/current/ScienceTools/RelWithDebInfo/Likelihood/bench_ltcube",
+        "scfile=/home/tstephen/miniconda3/envs/fermidev/share/fermitools/data/Likelihood/outref/ft2_weekly_w009-w552_p310.fits",
+        "tmin=406685155.6320159",
+        "tmax=409190755.6320159",
+        "binsz=0.5",
+        "dcostheta=0.025",
+        "phibins=0",
+        "zmin=0",
+        "zmax=180",
+        "outfile=/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/baseline/bench/ltcube_b0.5_p0_z180.fits"
+      ],
+      "outfile": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/baseline/bench/ltcube_b0.5_p0_z180.fits",
+      "repeats": [
+        {
+          "returncode": 0,
+          "wall_s": 297.47694669199973,
+          "user_s": 296.969412,
+          "sys_s": 0.407881,
+          "maxrss_mb": 135.20703125,
+          "loadavg_1m_before": 1.00244140625,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/baseline/bench/ltcube_b0.5_p0_z180.r0.log",
+          "bench": {
+            "scfile": "/home/tstephen/miniconda3/envs/fermidev/share/fermitools/data/Likelihood/outref/ft2_weekly_w009-w552_p310.fits",
+            "filter": "(START >= 406685095.63201588392) && (STOP <= 409190815.63201588392)",
+            "tmin": 406685155.6320159,
+            "tmax": 409190755.6320159,
+            "binsz": 0.5,
+            "dcostheta": 0.025,
+            "phibins": 0,
+            "zmin": 0,
+            "zmax": 180,
+            "nside": 128,
+            "npix": 196608,
+            "bins_per_pixel": 40,
+            "nrows_read": 70657,
+            "nintervals": 70655,
+            "setup_s": 0.112139612,
+            "read_s": 0.476073164,
+            "load_s": 296.531320791,
+            "write_s": 0.330833292,
+            "total_s": 297.450582552,
+            "outfile": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/baseline/bench/ltcube_b0.5_p0_z180.fits"
+          }
+        },
+        {
+          "returncode": 0,
+          "wall_s": 295.72590830100035,
+          "user_s": 295.283401,
+          "sys_s": 0.448181,
+          "maxrss_mb": 135.12109375,
+          "loadavg_1m_before": 1.0654296875,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/baseline/bench/ltcube_b0.5_p0_z180.r1.log",
+          "bench": {
+            "scfile": "/home/tstephen/miniconda3/envs/fermidev/share/fermitools/data/Likelihood/outref/ft2_weekly_w009-w552_p310.fits",
+            "filter": "(START >= 406685095.63201588392) && (STOP <= 409190815.63201588392)",
+            "tmin": 406685155.6320159,
+            "tmax": 409190755.6320159,
+            "binsz": 0.5,
+            "dcostheta": 0.025,
+            "phibins": 0,
+            "zmin": 0,
+            "zmax": 180,
+            "nside": 128,
+            "npix": 196608,
+            "bins_per_pixel": 40,
+            "nrows_read": 70657,
+            "nintervals": 70655,
+            "setup_s": 0.094433541,
+            "read_s": 0.521838972,
+            "load_s": 294.747822444,
+            "write_s": 0.32880618,
+            "total_s": 295.697749526,
+            "outfile": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/baseline/bench/ltcube_b0.5_p0_z180.fits"
+          }
+        },
+        {
+          "returncode": 0,
+          "wall_s": 308.1050619130001,
+          "user_s": 307.663201,
+          "sys_s": 0.41268,
+          "maxrss_mb": 135.21484375,
+          "loadavg_1m_before": 1.0703125,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/baseline/bench/ltcube_b0.5_p0_z180.r2.log",
+          "bench": {
+            "scfile": "/home/tstephen/miniconda3/envs/fermidev/share/fermitools/data/Likelihood/outref/ft2_weekly_w009-w552_p310.fits",
+            "filter": "(START >= 406685095.63201588392) && (STOP <= 409190815.63201588392)",
+            "tmin": 406685155.6320159,
+            "tmax": 409190755.6320159,
+            "binsz": 0.5,
+            "dcostheta": 0.025,
+            "phibins": 0,
+            "zmin": 0,
+            "zmax": 180,
+            "nside": 128,
+            "npix": 196608,
+            "bins_per_pixel": 40,
+            "nrows_read": 70657,
+            "nintervals": 70655,
+            "setup_s": 0.087235604,
+            "read_s": 0.418255324,
+            "load_s": 307.179242217,
+            "write_s": 0.385622746,
+            "total_s": 308.075929318,
+            "outfile": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/baseline/bench/ltcube_b0.5_p0_z180.fits"
+          }
+        }
+      ],
+      "wall_s": {
+        "median": 297.47694669199973,
+        "min": 295.72590830100035,
+        "max": 308.1050619130001,
+        "spread": 12.379153611999755,
+        "n": 3
+      },
+      "maxrss_mb": {
+        "median": 135.20703125,
+        "min": 135.12109375,
+        "max": 135.21484375,
+        "spread": 0.09375,
+        "n": 3
+      },
+      "read_s": {
+        "median": 0.476073164,
+        "min": 0.418255324,
+        "max": 0.521838972,
+        "spread": 0.10358364799999997,
+        "n": 3
+      },
+      "load_s": {
+        "median": 296.531320791,
+        "min": 294.747822444,
+        "max": 307.179242217,
+        "spread": 12.431419773000016,
+        "n": 3
+      },
+      "write_s": {
+        "median": 0.330833292,
+        "min": 0.32880618,
+        "max": 0.385622746,
+        "spread": 0.05681656600000001,
+        "n": 3
+      },
+      "total_s": {
+        "median": 297.450582552,
+        "min": 295.697749526,
+        "max": 308.075929318,
+        "spread": 12.378179792000026,
+        "n": 3
+      },
+      "digest": {
+        "EXPOSURE": {
+          "sha256": "cf19ee5eae5032741abed044adc0a24cbef5ff9153abb453ca5ac5bca71ecf2c",
+          "sum": 188555438524.70853,
+          "shape": [
+            196608,
+            40
+          ]
+        },
+        "WEIGHTED_EXPOSURE": {
+          "sha256": "0b8965826cf04b8dd5021b3bd1e7f7e3d0e49f87f61abcf99c2819a7e6606f92",
+          "sum": 171645199017.67072,
+          "shape": [
+            196608,
+            40
+          ]
+        }
+      },
+      "repeats_identical": true
+    },
+    {
+      "config": {
+        "binsz": 0.5,
+        "phibins": 0,
+        "zmax": 105.0,
+        "zmin": 0.0,
+        "dcostheta": 0.025,
+        "name": "b0.5_p0_z105"
+      },
+      "nthreads": null,
+      "tmin": 406685155.6320159,
+      "tmax": 409363555.6320159,
+      "command": [
+        "/home/tstephen/ST/current/ScienceTools/RelWithDebInfo/Likelihood/bench_ltcube",
+        "scfile=/home/tstephen/miniconda3/envs/fermidev/share/fermitools/data/Likelihood/outref/ft2_weekly_w009-w552_p310.fits",
+        "tmin=406685155.6320159",
+        "tmax=409363555.6320159",
+        "binsz=0.5",
+        "dcostheta=0.025",
+        "phibins=0",
+        "zmin=0",
+        "zmax=105",
+        "outfile=/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/baseline/bench/ltcube_b0.5_p0_z105.fits"
+      ],
+      "outfile": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/baseline/bench/ltcube_b0.5_p0_z105.fits",
+      "repeats": [
+        {
+          "returncode": 0,
+          "wall_s": 308.39202170499993,
+          "user_s": 307.858726,
+          "sys_s": 0.49616499999999997,
+          "maxrss_mb": 135.20703125,
+          "loadavg_1m_before": 1.85595703125,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/baseline/bench/ltcube_b0.5_p0_z105.r0.log",
+          "bench": {
+            "scfile": "/home/tstephen/miniconda3/envs/fermidev/share/fermitools/data/Likelihood/outref/ft2_weekly_w009-w552_p310.fits",
+            "filter": "(START >= 406685095.63201588392) && (STOP <= 409363615.63201588392)",
+            "tmin": 406685155.6320159,
+            "tmax": 409363555.6320159,
+            "binsz": 0.5,
+            "dcostheta": 0.025,
+            "phibins": 0,
+            "zmin": 0,
+            "zmax": 105,
+            "nside": 128,
+            "npix": 196608,
+            "bins_per_pixel": 40,
+            "nrows_read": 75594,
+            "nintervals": 75592,
+            "setup_s": 0.114719318,
+            "read_s": 0.515151172,
+            "load_s": 307.413695688,
+            "write_s": 0.319309825,
+            "total_s": 308.363104529,
+            "outfile": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/baseline/bench/ltcube_b0.5_p0_z105.fits"
+          }
+        },
+        {
+          "returncode": 0,
+          "wall_s": 299.83065626700045,
+          "user_s": 299.425136,
+          "sys_s": 0.359962,
+          "maxrss_mb": 135.2109375,
+          "loadavg_1m_before": 1.021484375,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/baseline/bench/ltcube_b0.5_p0_z105.r1.log",
+          "bench": {
+            "scfile": "/home/tstephen/miniconda3/envs/fermidev/share/fermitools/data/Likelihood/outref/ft2_weekly_w009-w552_p310.fits",
+            "filter": "(START >= 406685095.63201588392) && (STOP <= 409363615.63201588392)",
+            "tmin": 406685155.6320159,
+            "tmax": 409363555.6320159,
+            "binsz": 0.5,
+            "dcostheta": 0.025,
+            "phibins": 0,
+            "zmin": 0,
+            "zmax": 105,
+            "nside": 128,
+            "npix": 196608,
+            "bins_per_pixel": 40,
+            "nrows_read": 75594,
+            "nintervals": 75592,
+            "setup_s": 0.098872617,
+            "read_s": 0.456869621,
+            "load_s": 298.918226092,
+            "write_s": 0.322977395,
+            "total_s": 299.802316653,
+            "outfile": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/baseline/bench/ltcube_b0.5_p0_z105.fits"
+          }
+        },
+        {
+          "returncode": 0,
+          "wall_s": 304.24637862300006,
+          "user_s": 303.930927,
+          "sys_s": 0.316111,
+          "maxrss_mb": 135.2265625,
+          "loadavg_1m_before": 1.03173828125,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/baseline/bench/ltcube_b0.5_p0_z105.r2.log",
+          "bench": {
+            "scfile": "/home/tstephen/miniconda3/envs/fermidev/share/fermitools/data/Likelihood/outref/ft2_weekly_w009-w552_p310.fits",
+            "filter": "(START >= 406685095.63201588392) && (STOP <= 409363615.63201588392)",
+            "tmin": 406685155.6320159,
+            "tmax": 409363555.6320159,
+            "binsz": 0.5,
+            "dcostheta": 0.025,
+            "phibins": 0,
+            "zmin": 0,
+            "zmax": 105,
+            "nside": 128,
+            "npix": 196608,
+            "bins_per_pixel": 40,
+            "nrows_read": 75594,
+            "nintervals": 75592,
+            "setup_s": 0.077025632,
+            "read_s": 0.400389463,
+            "load_s": 303.39962955,
+            "write_s": 0.336608426,
+            "total_s": 304.219405762,
+            "outfile": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/baseline/bench/ltcube_b0.5_p0_z105.fits"
+          }
+        }
+      ],
+      "wall_s": {
+        "median": 304.24637862300006,
+        "min": 299.83065626700045,
+        "max": 308.39202170499993,
+        "spread": 8.561365437999484,
+        "n": 3
+      },
+      "maxrss_mb": {
+        "median": 135.2109375,
+        "min": 135.20703125,
+        "max": 135.2265625,
+        "spread": 0.01953125,
+        "n": 3
+      },
+      "read_s": {
+        "median": 0.456869621,
+        "min": 0.400389463,
+        "max": 0.515151172,
+        "spread": 0.11476170900000005,
+        "n": 3
+      },
+      "load_s": {
+        "median": 303.39962955,
+        "min": 298.918226092,
+        "max": 307.413695688,
+        "spread": 8.49546959600002,
+        "n": 3
+      },
+      "write_s": {
+        "median": 0.322977395,
+        "min": 0.319309825,
+        "max": 0.336608426,
+        "spread": 0.017298601000000025,
+        "n": 3
+      },
+      "total_s": {
+        "median": 304.219405762,
+        "min": 299.802316653,
+        "max": 308.363104529,
+        "spread": 8.560787876000006,
+        "n": 3
+      },
+      "digest": {
+        "EXPOSURE": {
+          "sha256": "2b8d80610340cd48bb5ed94cae78080a184b30be48af7cb8677803e49500fb10",
+          "sum": 171185372348.1006,
+          "shape": [
+            196608,
+            40
+          ]
+        },
+        "WEIGHTED_EXPOSURE": {
+          "sha256": "d9a4edf9393d8678ad28296952295f368c4d447c643c6f03f3d99d77117876b1",
+          "sum": 155857708900.58588,
+          "shape": [
+            196608,
+            40
+          ]
+        }
+      },
+      "repeats_identical": true
+    },
+    {
+      "config": {
+        "binsz": 0.5,
+        "phibins": 10,
+        "zmax": 180.0,
+        "zmin": 0.0,
+        "dcostheta": 0.025,
+        "name": "b0.5_p10_z180"
+      },
+      "nthreads": null,
+      "tmin": 406685155.6320159,
+      "tmax": 407203555.6320159,
+      "command": [
+        "/home/tstephen/ST/current/ScienceTools/RelWithDebInfo/Likelihood/bench_ltcube",
+        "scfile=/home/tstephen/miniconda3/envs/fermidev/share/fermitools/data/Likelihood/outref/ft2_weekly_w009-w552_p310.fits",
+        "tmin=406685155.6320159",
+        "tmax=407203555.6320159",
+        "binsz=0.5",
+        "dcostheta=0.025",
+        "phibins=10",
+        "zmin=0",
+        "zmax=180",
+        "outfile=/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/baseline/bench/ltcube_b0.5_p10_z180.fits"
+      ],
+      "outfile": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/baseline/bench/ltcube_b0.5_p10_z180.fits",
+      "repeats": [
+        {
+          "returncode": 0,
+          "wall_s": 317.6759743499988,
+          "user_s": 315.322771,
+          "sys_s": 2.335872,
+          "maxrss_mb": 1035.30078125,
+          "loadavg_1m_before": 1.29443359375,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/baseline/bench/ltcube_b0.5_p10_z180.r0.log",
+          "bench": {
+            "scfile": "/home/tstephen/miniconda3/envs/fermidev/share/fermitools/data/Likelihood/outref/ft2_weekly_w009-w552_p310.fits",
+            "filter": "(START >= 406685095.63201588392) && (STOP <= 407203615.63201588392)",
+            "tmin": 406685155.6320159,
+            "tmax": 407203555.6320159,
+            "binsz": 0.5,
+            "dcostheta": 0.025,
+            "phibins": 10,
+            "zmin": 0,
+            "zmax": 180,
+            "nside": 128,
+            "npix": 196608,
+            "bins_per_pixel": 440,
+            "nrows_read": 14615,
+            "nintervals": 14613,
+            "setup_s": 0.825928407,
+            "read_s": 0.432401137,
+            "load_s": 313.98118,
+            "write_s": 2.372337287,
+            "total_s": 317.612050143,
+            "outfile": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/baseline/bench/ltcube_b0.5_p10_z180.fits"
+          }
+        },
+        {
+          "returncode": 0,
+          "wall_s": 319.6732810580015,
+          "user_s": 317.991286,
+          "sys_s": 1.6566,
+          "maxrss_mb": 1035.19140625,
+          "loadavg_1m_before": 1.302734375,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/baseline/bench/ltcube_b0.5_p10_z180.r1.log",
+          "bench": {
+            "scfile": "/home/tstephen/miniconda3/envs/fermidev/share/fermitools/data/Likelihood/outref/ft2_weekly_w009-w552_p310.fits",
+            "filter": "(START >= 406685095.63201588392) && (STOP <= 407203615.63201588392)",
+            "tmin": 406685155.6320159,
+            "tmax": 407203555.6320159,
+            "binsz": 0.5,
+            "dcostheta": 0.025,
+            "phibins": 10,
+            "zmin": 0,
+            "zmax": 180,
+            "nside": 128,
+            "npix": 196608,
+            "bins_per_pixel": 440,
+            "nrows_read": 14615,
+            "nintervals": 14613,
+            "setup_s": 0.390928295,
+            "read_s": 0.409347006,
+            "load_s": 316.610393082,
+            "write_s": 2.148765456,
+            "total_s": 319.606171409,
+            "outfile": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/baseline/bench/ltcube_b0.5_p10_z180.fits"
+          }
+        },
+        {
+          "returncode": 0,
+          "wall_s": 317.16001595800117,
+          "user_s": 315.403553,
+          "sys_s": 1.731887,
+          "maxrss_mb": 1035.13671875,
+          "loadavg_1m_before": 1.1416015625,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/baseline/bench/ltcube_b0.5_p10_z180.r2.log",
+          "bench": {
+            "scfile": "/home/tstephen/miniconda3/envs/fermidev/share/fermitools/data/Likelihood/outref/ft2_weekly_w009-w552_p310.fits",
+            "filter": "(START >= 406685095.63201588392) && (STOP <= 407203615.63201588392)",
+            "tmin": 406685155.6320159,
+            "tmax": 407203555.6320159,
+            "binsz": 0.5,
+            "dcostheta": 0.025,
+            "phibins": 10,
+            "zmin": 0,
+            "zmax": 180,
+            "nside": 128,
+            "npix": 196608,
+            "bins_per_pixel": 440,
+            "nrows_read": 14615,
+            "nintervals": 14613,
+            "setup_s": 0.406466897,
+            "read_s": 0.409498948,
+            "load_s": 313.990789486,
+            "write_s": 2.240763331,
+            "total_s": 317.095810934,
+            "outfile": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/baseline/bench/ltcube_b0.5_p10_z180.fits"
+          }
+        }
+      ],
+      "wall_s": {
+        "median": 317.6759743499988,
+        "min": 317.16001595800117,
+        "max": 319.6732810580015,
+        "spread": 2.5132651000003534,
+        "n": 3
+      },
+      "maxrss_mb": {
+        "median": 1035.19140625,
+        "min": 1035.13671875,
+        "max": 1035.30078125,
+        "spread": 0.1640625,
+        "n": 3
+      },
+      "read_s": {
+        "median": 0.409498948,
+        "min": 0.409347006,
+        "max": 0.432401137,
+        "spread": 0.023054130999999978,
+        "n": 3
+      },
+      "load_s": {
+        "median": 313.990789486,
+        "min": 313.98118,
+        "max": 316.610393082,
+        "spread": 2.6292130819999784,
+        "n": 3
+      },
+      "write_s": {
+        "median": 2.240763331,
+        "min": 2.148765456,
+        "max": 2.372337287,
+        "spread": 0.2235718310000001,
+        "n": 3
+      },
+      "total_s": {
+        "median": 317.612050143,
+        "min": 317.095810934,
+        "max": 319.606171409,
+        "spread": 2.5103604750000272,
+        "n": 3
+      },
+      "digest": {
+        "EXPOSURE": {
+          "sha256": "0d73e3b361770279ead9828993f950308a6864550a94ad7377eea660c0f46d1e",
+          "sum": 78061892430.2695,
+          "shape": [
+            196608,
+            440
+          ]
+        },
+        "WEIGHTED_EXPOSURE": {
+          "sha256": "731a37b648995b1dfe946ee598bd173a1852e1aa9e2da376ce33d9866ebf290e",
+          "sum": 71003787970.52853,
+          "shape": [
+            196608,
+            440
+          ]
+        }
+      },
+      "repeats_identical": true
+    },
+    {
+      "config": {
+        "binsz": 0.5,
+        "phibins": 10,
+        "zmax": 105.0,
+        "zmin": 0.0,
+        "dcostheta": 0.025,
+        "name": "b0.5_p10_z105"
+      },
+      "nthreads": null,
+      "tmin": 406685155.6320159,
+      "tmax": 407289955.6320159,
+      "command": [
+        "/home/tstephen/ST/current/ScienceTools/RelWithDebInfo/Likelihood/bench_ltcube",
+        "scfile=/home/tstephen/miniconda3/envs/fermidev/share/fermitools/data/Likelihood/outref/ft2_weekly_w009-w552_p310.fits",
+        "tmin=406685155.6320159",
+        "tmax=407289955.6320159",
+        "binsz=0.5",
+        "dcostheta=0.025",
+        "phibins=10",
+        "zmin=0",
+        "zmax=105",
+        "outfile=/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/baseline/bench/ltcube_b0.5_p10_z105.fits"
+      ],
+      "outfile": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/baseline/bench/ltcube_b0.5_p10_z105.fits",
+      "repeats": [
+        {
+          "returncode": 0,
+          "wall_s": 307.4775826109999,
+          "user_s": 305.315588,
+          "sys_s": 2.136696,
+          "maxrss_mb": 1035.26171875,
+          "loadavg_1m_before": 1.14794921875,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/baseline/bench/ltcube_b0.5_p10_z105.r0.log",
+          "bench": {
+            "scfile": "/home/tstephen/miniconda3/envs/fermidev/share/fermitools/data/Likelihood/outref/ft2_weekly_w009-w552_p310.fits",
+            "filter": "(START >= 406685095.63201588392) && (STOP <= 407290015.63201588392)",
+            "tmin": 406685155.6320159,
+            "tmax": 407289955.6320159,
+            "binsz": 0.5,
+            "dcostheta": 0.025,
+            "phibins": 10,
+            "zmin": 0,
+            "zmax": 105,
+            "nside": 128,
+            "npix": 196608,
+            "bins_per_pixel": 440,
+            "nrows_read": 17028,
+            "nintervals": 17026,
+            "setup_s": 0.616699128,
+            "read_s": 0.474169787,
+            "load_s": 303.925725617,
+            "write_s": 2.393255426,
+            "total_s": 307.410069071,
+            "outfile": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/baseline/bench/ltcube_b0.5_p10_z105.fits"
+          }
+        },
+        {
+          "returncode": 0,
+          "wall_s": 306.45294244700017,
+          "user_s": 304.693672,
+          "sys_s": 1.667636,
+          "maxrss_mb": 1035.3203125,
+          "loadavg_1m_before": 1.06689453125,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/baseline/bench/ltcube_b0.5_p10_z105.r1.log",
+          "bench": {
+            "scfile": "/home/tstephen/miniconda3/envs/fermidev/share/fermitools/data/Likelihood/outref/ft2_weekly_w009-w552_p310.fits",
+            "filter": "(START >= 406685095.63201588392) && (STOP <= 407290015.63201588392)",
+            "tmin": 406685155.6320159,
+            "tmax": 407289955.6320159,
+            "binsz": 0.5,
+            "dcostheta": 0.025,
+            "phibins": 10,
+            "zmin": 0,
+            "zmax": 105,
+            "nside": 128,
+            "npix": 196608,
+            "bins_per_pixel": 440,
+            "nrows_read": 17028,
+            "nintervals": 17026,
+            "setup_s": 0.41610402,
+            "read_s": 0.424832841,
+            "load_s": 303.371609309,
+            "write_s": 2.127397276,
+            "total_s": 306.387289644,
+            "outfile": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/baseline/bench/ltcube_b0.5_p10_z105.fits"
+          }
+        },
+        {
+          "returncode": 0,
+          "wall_s": 308.05354100300065,
+          "user_s": 306.370571,
+          "sys_s": 1.6809129999999999,
+          "maxrss_mb": 1035.1640625,
+          "loadavg_1m_before": 1.00048828125,
+          "log": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/baseline/bench/ltcube_b0.5_p10_z105.r2.log",
+          "bench": {
+            "scfile": "/home/tstephen/miniconda3/envs/fermidev/share/fermitools/data/Likelihood/outref/ft2_weekly_w009-w552_p310.fits",
+            "filter": "(START >= 406685095.63201588392) && (STOP <= 407290015.63201588392)",
+            "tmin": 406685155.6320159,
+            "tmax": 407289955.6320159,
+            "binsz": 0.5,
+            "dcostheta": 0.025,
+            "phibins": 10,
+            "zmin": 0,
+            "zmax": 105,
+            "nside": 128,
+            "npix": 196608,
+            "bins_per_pixel": 440,
+            "nrows_read": 17028,
+            "nintervals": 17026,
+            "setup_s": 0.394010243,
+            "read_s": 0.410915366,
+            "load_s": 304.933869523,
+            "write_s": 2.204941025,
+            "total_s": 307.989694134,
+            "outfile": "/tmp/claude-1000/-home-tstephen-ST-current-ScienceTools/2d82c773-6b39-431c-9a75-d105f0f36e90/scratchpad/baseline/bench/ltcube_b0.5_p10_z105.fits"
+          }
+        }
+      ],
+      "wall_s": {
+        "median": 307.4775826109999,
+        "min": 306.45294244700017,
+        "max": 308.05354100300065,
+        "spread": 1.6005985560004774,
+        "n": 3
+      },
+      "maxrss_mb": {
+        "median": 1035.26171875,
+        "min": 1035.1640625,
+        "max": 1035.3203125,
+        "spread": 0.15625,
+        "n": 3
+      },
+      "read_s": {
+        "median": 0.424832841,
+        "min": 0.410915366,
+        "max": 0.474169787,
+        "spread": 0.063254421,
+        "n": 3
+      },
+      "load_s": {
+        "median": 303.925725617,
+        "min": 303.371609309,
+        "max": 304.933869523,
+        "spread": 1.5622602139999913,
+        "n": 3
+      },
+      "write_s": {
+        "median": 2.204941025,
+        "min": 2.127397276,
+        "max": 2.393255426,
+        "spread": 0.2658581500000001,
+        "n": 3
+      },
+      "total_s": {
+        "median": 307.410069071,
+        "min": 306.387289644,
+        "max": 307.989694134,
+        "spread": 1.6024044899999694,
+        "n": 3
+      },
+      "digest": {
+        "EXPOSURE": {
+          "sha256": "8138ed067ec8a892ed96b46d70991e847ca26ded3ffff1c7effc9621f47e75de",
+          "sum": 77292935246.53319,
+          "shape": [
+            196608,
+            440
+          ]
+        },
+        "WEIGHTED_EXPOSURE": {
+          "sha256": "857fa43876c2fdd9b9bd018ed3107c60e6ec70447c2b814481ccfffa73ded159",
+          "sum": 70307298346.63048,
+          "shape": [
+            196608,
+            440
+          ]
+        }
+      },
+      "repeats_identical": true
+    }
+  ],
+  "failures": []
+}

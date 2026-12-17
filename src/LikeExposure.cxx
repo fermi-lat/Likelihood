@@ -55,7 +55,8 @@ LikeExposure(double skybin, double costhetabin,
      m_weightedExposure(new map_tools::Exposure(skybin, costhetabin, 
                                                 std::cos(zenmax*M_PI/180.),
                                                 false,
-                                                std::cos(zenmin*M_PI/180.))) {
+                                                std::cos(zenmin*M_PI/180.))),
+     m_blockSize(s_blockSize) {
    if (!gtis.empty()) {
       for (size_t i = 0; i < gtis.size(); i++) {
          if (i == 0 || gtis.at(i).first < m_tmin) {
@@ -75,7 +76,8 @@ LikeExposure::LikeExposure(const LikeExposure & other)
    : map_tools::Exposure(other), m_costhetabin(other.m_costhetabin),
      m_timeCuts(other.m_timeCuts), m_gtis(other.m_gtis), m_tmin(other.m_tmin),
      m_tmax(other.m_tmax), m_numIntervals(other.m_numIntervals), 
-     m_weightedExposure(new map_tools::Exposure(*other.m_weightedExposure)) {
+     m_weightedExposure(new map_tools::Exposure(*other.m_weightedExposure)),
+     m_blockSize(other.m_blockSize) {
 }
 
 void LikeExposure::load(const tip::Table * scData, bool verbose) {
@@ -122,6 +124,14 @@ void LikeExposure::load(const tip::Table * scData, bool verbose) {
       istep = 1;
    }
 
+// Accepted rows are collected into blocks and binned a block at a time
+// (both cubes in one pass over the pixels); see
+// map_tools::Exposure::fill_block. The output is the same as filling
+// row by row.
+   const bool use_phi(healpix::CosineBinner::nphibins() != 0);
+   std::vector<map_tools::Exposure::Interval> block;
+   block.reserve(m_blockSize);
+
    for (tip::Index_t irow = 0; it != scData->end() && start < m_tmax;
         ++it, ++irow) {
       if (verbose && (irow % istep) == 0 ) {
@@ -140,24 +150,21 @@ void LikeExposure::load(const tip::Table * scData, bool verbose) {
          row["ra_zenith"].get(ra_zenith);
          row["dec_zenith"].get(dec_zenith);
          double weight(livetime/(stop - start));
-         if (healpix::CosineBinner::nphibins() == 0) {
-            fill(astro::SkyDir(ra, dec), astro::SkyDir(ra_zenith, dec_zenith), 
-                 deltat*fraction);
-            m_weightedExposure->fill(astro::SkyDir(ra, dec),
-                                     astro::SkyDir(ra_zenith, dec_zenith), 
-                                     deltat*fraction*weight);
-         } else {
-            fill_zenith(astro::SkyDir(ra, dec), astro::SkyDir(rax, decx),
-                        astro::SkyDir(ra_zenith, dec_zenith), 
-                        deltat*fraction);
-            m_weightedExposure->fill_zenith(astro::SkyDir(ra, dec),
-                                            astro::SkyDir(rax, decx),
-                                            astro::SkyDir(ra_zenith,dec_zenith),
-                                            deltat*fraction*weight);
+         map_tools::Exposure::Interval interval;
+         interval.dirz = astro::SkyDir(ra, dec);
+         interval.dirx = astro::SkyDir(rax, decx);
+         interval.zenith = astro::SkyDir(ra_zenith, dec_zenith);
+         interval.deltat = deltat*fraction;
+         interval.weighted_deltat = deltat*fraction*weight;
+         block.push_back(interval);
+         if (block.size() >= m_blockSize) {
+            fill_block(block, use_phi, m_weightedExposure);
+            block.clear();
          }
          m_numIntervals++;
       }
    }
+   fill_block(block, use_phi, m_weightedExposure);
    if (verbose) {
       formatter.warn() << "!" << std::endl;
    }

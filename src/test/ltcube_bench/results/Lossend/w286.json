@@ -1,0 +1,1872 @@
+{
+  "tag": "w286",
+  "environment": {
+    "host": "Lossend",
+    "cpu": "Intel(R) Core(TM) i7-10750H CPU @ 2.60GHz",
+    "ncpu": 12,
+    "physical_cores": 6,
+    "core_types": null,
+    "machine": "x86_64",
+    "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.31",
+    "conda_env": "fermidev",
+    "conda_prefix": "/home/tstephen/miniconda3/envs/fermidev",
+    "gtltcube": "/home/tstephen/miniconda3/envs/fermidev/bin/gtltcube",
+    "omp_num_threads": null,
+    "git_head": "0cb3f13a27aa451323fb55b4ab8981e358bd66d3",
+    "date": "2026-12-04T10:35:56-0700",
+    "keep_awake": true,
+    "runner": "gtltcube",
+    "tool": "/home/tstephen/miniconda3/envs/fermidev/bin/gtltcube"
+  },
+  "input": {
+    "path": "/home/tstephen/ltcube_work/data/lat_spacecraft_weekly_w286_p310_v001.fits",
+    "size_bytes": 2810880,
+    "nrows": 17026,
+    "tstart": 406685155.6320159,
+    "tstop": 407288508.0853061,
+    "row_seconds_median": 30.0,
+    "row_seconds_min": 0.4853702783584595,
+    "row_seconds_max": 30.0,
+    "rows_with_zero_livetime": 0,
+    "span_days": 6.983245987155371,
+    "sha256": "6d70522a958e0863d8f2ee186aa95208fb764a047fc855c75d3631d198cdec30"
+  },
+  "tmin": 406685155.6320159,
+  "tmax": 407288508.0853061,
+  "repeats": 1,
+  "timed": false,
+  "complete": true,
+  "runs": [
+    {
+      "config": {
+        "binsz": 1.0,
+        "phibins": 0,
+        "zmax": 180.0,
+        "zmin": 0.0,
+        "dcostheta": 0.025,
+        "name": "b1_p0_z180"
+      },
+      "nthreads": 1,
+      "tmin": 406685155.6320159,
+      "tmax": 407288508.0853061,
+      "command": [
+        "gtltcube",
+        "scfile=/home/tstephen/ltcube_work/data/lat_spacecraft_weekly_w286_p310_v001.fits",
+        "outfile=/home/tstephen/ltcube_work/w286/ltcube_b1_p0_z180_t1.fits",
+        "tmin=406685155.6320159",
+        "tmax=407288508.0853061",
+        "binsz=1",
+        "dcostheta=0.025",
+        "phibins=0",
+        "zmin=0",
+        "zmax=180",
+        "chatter=1",
+        "clobber=yes",
+        "mode=h",
+        "nthreads=1"
+      ],
+      "outfile": "/home/tstephen/ltcube_work/w286/ltcube_b1_p0_z180_t1.fits",
+      "repeats": [
+        {
+          "returncode": 0,
+          "wall_s": 11.989640191000035,
+          "user_s": 11.702304999999999,
+          "sys_s": 0.242838,
+          "maxrss_mb": 48.81640625,
+          "loadavg_1m_before": 0.97,
+          "log": "/home/tstephen/ltcube_work/w286/ltcube_b1_p0_z180_t1.r0.log"
+        }
+      ],
+      "digest": {
+        "EXPOSURE": {
+          "sha256": "e4b9a2e57390c4559764ca369ba1c0c574032ad3b3b417cffce74079f7bda1b8",
+          "sum": 11369623304.613253,
+          "shape": [
+            49152,
+            40
+          ]
+        },
+        "WEIGHTED_EXPOSURE": {
+          "sha256": "2203e398472ae9f5a26236f6b4791e3d0d69322ee1c429d1718b0440caf4f284",
+          "sum": 10342908420.890535,
+          "shape": [
+            49152,
+            40
+          ]
+        }
+      },
+      "repeats_identical": true,
+      "creator": "gtltcube Fermitools-2.5.72"
+    },
+    {
+      "config": {
+        "binsz": 1.0,
+        "phibins": 0,
+        "zmax": 180.0,
+        "zmin": 0.0,
+        "dcostheta": 0.025,
+        "name": "b1_p0_z180"
+      },
+      "nthreads": 2,
+      "tmin": 406685155.6320159,
+      "tmax": 407288508.0853061,
+      "command": [
+        "gtltcube",
+        "scfile=/home/tstephen/ltcube_work/data/lat_spacecraft_weekly_w286_p310_v001.fits",
+        "outfile=/home/tstephen/ltcube_work/w286/ltcube_b1_p0_z180_t2.fits",
+        "tmin=406685155.6320159",
+        "tmax=407288508.0853061",
+        "binsz=1",
+        "dcostheta=0.025",
+        "phibins=0",
+        "zmin=0",
+        "zmax=180",
+        "chatter=1",
+        "clobber=yes",
+        "mode=h",
+        "nthreads=2"
+      ],
+      "outfile": "/home/tstephen/ltcube_work/w286/ltcube_b1_p0_z180_t2.fits",
+      "repeats": [
+        {
+          "returncode": 0,
+          "wall_s": 6.338243440000042,
+          "user_s": 12.227835,
+          "sys_s": 0.09999799999999999,
+          "maxrss_mb": 48.68359375,
+          "loadavg_1m_before": 0.98,
+          "log": "/home/tstephen/ltcube_work/w286/ltcube_b1_p0_z180_t2.r0.log"
+        }
+      ],
+      "digest": {
+        "EXPOSURE": {
+          "sha256": "e4b9a2e57390c4559764ca369ba1c0c574032ad3b3b417cffce74079f7bda1b8",
+          "sum": 11369623304.613253,
+          "shape": [
+            49152,
+            40
+          ]
+        },
+        "WEIGHTED_EXPOSURE": {
+          "sha256": "2203e398472ae9f5a26236f6b4791e3d0d69322ee1c429d1718b0440caf4f284",
+          "sum": 10342908420.890535,
+          "shape": [
+            49152,
+            40
+          ]
+        }
+      },
+      "repeats_identical": true,
+      "creator": "gtltcube Fermitools-2.5.72"
+    },
+    {
+      "config": {
+        "binsz": 1.0,
+        "phibins": 0,
+        "zmax": 180.0,
+        "zmin": 0.0,
+        "dcostheta": 0.025,
+        "name": "b1_p0_z180"
+      },
+      "nthreads": 6,
+      "tmin": 406685155.6320159,
+      "tmax": 407288508.0853061,
+      "command": [
+        "gtltcube",
+        "scfile=/home/tstephen/ltcube_work/data/lat_spacecraft_weekly_w286_p310_v001.fits",
+        "outfile=/home/tstephen/ltcube_work/w286/ltcube_b1_p0_z180_t6.fits",
+        "tmin=406685155.6320159",
+        "tmax=407288508.0853061",
+        "binsz=1",
+        "dcostheta=0.025",
+        "phibins=0",
+        "zmin=0",
+        "zmax=180",
+        "chatter=1",
+        "clobber=yes",
+        "mode=h",
+        "nthreads=6"
+      ],
+      "outfile": "/home/tstephen/ltcube_work/w286/ltcube_b1_p0_z180_t6.fits",
+      "repeats": [
+        {
+          "returncode": 0,
+          "wall_s": 3.7308527699997285,
+          "user_s": 20.201844,
+          "sys_s": 0.076097,
+          "maxrss_mb": 48.765625,
+          "loadavg_1m_before": 1.05,
+          "log": "/home/tstephen/ltcube_work/w286/ltcube_b1_p0_z180_t6.r0.log"
+        }
+      ],
+      "digest": {
+        "EXPOSURE": {
+          "sha256": "e4b9a2e57390c4559764ca369ba1c0c574032ad3b3b417cffce74079f7bda1b8",
+          "sum": 11369623304.613253,
+          "shape": [
+            49152,
+            40
+          ]
+        },
+        "WEIGHTED_EXPOSURE": {
+          "sha256": "2203e398472ae9f5a26236f6b4791e3d0d69322ee1c429d1718b0440caf4f284",
+          "sum": 10342908420.890535,
+          "shape": [
+            49152,
+            40
+          ]
+        }
+      },
+      "repeats_identical": true,
+      "creator": "gtltcube Fermitools-2.5.72"
+    },
+    {
+      "config": {
+        "binsz": 1.0,
+        "phibins": 0,
+        "zmax": 180.0,
+        "zmin": 0.0,
+        "dcostheta": 0.025,
+        "name": "b1_p0_z180"
+      },
+      "nthreads": 8,
+      "tmin": 406685155.6320159,
+      "tmax": 407288508.0853061,
+      "command": [
+        "gtltcube",
+        "scfile=/home/tstephen/ltcube_work/data/lat_spacecraft_weekly_w286_p310_v001.fits",
+        "outfile=/home/tstephen/ltcube_work/w286/ltcube_b1_p0_z180_t8.fits",
+        "tmin=406685155.6320159",
+        "tmax=407288508.0853061",
+        "binsz=1",
+        "dcostheta=0.025",
+        "phibins=0",
+        "zmin=0",
+        "zmax=180",
+        "chatter=1",
+        "clobber=yes",
+        "mode=h",
+        "nthreads=8"
+      ],
+      "outfile": "/home/tstephen/ltcube_work/w286/ltcube_b1_p0_z180_t8.fits",
+      "repeats": [
+        {
+          "returncode": 0,
+          "wall_s": 3.229553300000589,
+          "user_s": 22.972477,
+          "sys_s": 0.09730599999999999,
+          "maxrss_mb": 49.12109375,
+          "loadavg_1m_before": 1.05,
+          "log": "/home/tstephen/ltcube_work/w286/ltcube_b1_p0_z180_t8.r0.log"
+        }
+      ],
+      "digest": {
+        "EXPOSURE": {
+          "sha256": "e4b9a2e57390c4559764ca369ba1c0c574032ad3b3b417cffce74079f7bda1b8",
+          "sum": 11369623304.613253,
+          "shape": [
+            49152,
+            40
+          ]
+        },
+        "WEIGHTED_EXPOSURE": {
+          "sha256": "2203e398472ae9f5a26236f6b4791e3d0d69322ee1c429d1718b0440caf4f284",
+          "sum": 10342908420.890535,
+          "shape": [
+            49152,
+            40
+          ]
+        }
+      },
+      "repeats_identical": true,
+      "creator": "gtltcube Fermitools-2.5.72"
+    },
+    {
+      "config": {
+        "binsz": 1.0,
+        "phibins": 0,
+        "zmax": 180.0,
+        "zmin": 0.0,
+        "dcostheta": 0.025,
+        "name": "b1_p0_z180"
+      },
+      "nthreads": 12,
+      "tmin": 406685155.6320159,
+      "tmax": 407288508.0853061,
+      "command": [
+        "gtltcube",
+        "scfile=/home/tstephen/ltcube_work/data/lat_spacecraft_weekly_w286_p310_v001.fits",
+        "outfile=/home/tstephen/ltcube_work/w286/ltcube_b1_p0_z180_t12.fits",
+        "tmin=406685155.6320159",
+        "tmax=407288508.0853061",
+        "binsz=1",
+        "dcostheta=0.025",
+        "phibins=0",
+        "zmin=0",
+        "zmax=180",
+        "chatter=1",
+        "clobber=yes",
+        "mode=h",
+        "nthreads=12"
+      ],
+      "outfile": "/home/tstephen/ltcube_work/w286/ltcube_b1_p0_z180_t12.fits",
+      "repeats": [
+        {
+          "returncode": 0,
+          "wall_s": 2.8140115999995032,
+          "user_s": 28.723865,
+          "sys_s": 0.111943,
+          "maxrss_mb": 49.07421875,
+          "loadavg_1m_before": 1.61,
+          "log": "/home/tstephen/ltcube_work/w286/ltcube_b1_p0_z180_t12.r0.log"
+        }
+      ],
+      "digest": {
+        "EXPOSURE": {
+          "sha256": "e4b9a2e57390c4559764ca369ba1c0c574032ad3b3b417cffce74079f7bda1b8",
+          "sum": 11369623304.613253,
+          "shape": [
+            49152,
+            40
+          ]
+        },
+        "WEIGHTED_EXPOSURE": {
+          "sha256": "2203e398472ae9f5a26236f6b4791e3d0d69322ee1c429d1718b0440caf4f284",
+          "sum": 10342908420.890535,
+          "shape": [
+            49152,
+            40
+          ]
+        }
+      },
+      "repeats_identical": true,
+      "creator": "gtltcube Fermitools-2.5.72"
+    },
+    {
+      "config": {
+        "binsz": 1.0,
+        "phibins": 0,
+        "zmax": 105.0,
+        "zmin": 0.0,
+        "dcostheta": 0.025,
+        "name": "b1_p0_z105"
+      },
+      "nthreads": 1,
+      "tmin": 406685155.6320159,
+      "tmax": 407288508.0853061,
+      "command": [
+        "gtltcube",
+        "scfile=/home/tstephen/ltcube_work/data/lat_spacecraft_weekly_w286_p310_v001.fits",
+        "outfile=/home/tstephen/ltcube_work/w286/ltcube_b1_p0_z105_t1.fits",
+        "tmin=406685155.6320159",
+        "tmax=407288508.0853061",
+        "binsz=1",
+        "dcostheta=0.025",
+        "phibins=0",
+        "zmin=0",
+        "zmax=105",
+        "chatter=1",
+        "clobber=yes",
+        "mode=h",
+        "nthreads=1"
+      ],
+      "outfile": "/home/tstephen/ltcube_work/w286/ltcube_b1_p0_z105_t1.fits",
+      "repeats": [
+        {
+          "returncode": 0,
+          "wall_s": 10.13289292599984,
+          "user_s": 10.049502,
+          "sys_s": 0.07998,
+          "maxrss_mb": 48.9375,
+          "loadavg_1m_before": 1.64,
+          "log": "/home/tstephen/ltcube_work/w286/ltcube_b1_p0_z105_t1.r0.log"
+        }
+      ],
+      "digest": {
+        "EXPOSURE": {
+          "sha256": "3ebb2628f4cd1a576a11ec01abc712ee8752b457a8a8f98cabddb69c7ad5c4fe",
+          "sum": 9661671317.694569,
+          "shape": [
+            49152,
+            40
+          ]
+        },
+        "WEIGHTED_EXPOSURE": {
+          "sha256": "431a1d298035a75f7ba30f0de1f41731b410430bef45a05ec160e847343988eb",
+          "sum": 8788461669.644417,
+          "shape": [
+            49152,
+            40
+          ]
+        }
+      },
+      "repeats_identical": true,
+      "creator": "gtltcube Fermitools-2.5.72"
+    },
+    {
+      "config": {
+        "binsz": 1.0,
+        "phibins": 0,
+        "zmax": 105.0,
+        "zmin": 0.0,
+        "dcostheta": 0.025,
+        "name": "b1_p0_z105"
+      },
+      "nthreads": 2,
+      "tmin": 406685155.6320159,
+      "tmax": 407288508.0853061,
+      "command": [
+        "gtltcube",
+        "scfile=/home/tstephen/ltcube_work/data/lat_spacecraft_weekly_w286_p310_v001.fits",
+        "outfile=/home/tstephen/ltcube_work/w286/ltcube_b1_p0_z105_t2.fits",
+        "tmin=406685155.6320159",
+        "tmax=407288508.0853061",
+        "binsz=1",
+        "dcostheta=0.025",
+        "phibins=0",
+        "zmin=0",
+        "zmax=105",
+        "chatter=1",
+        "clobber=yes",
+        "mode=h",
+        "nthreads=2"
+      ],
+      "outfile": "/home/tstephen/ltcube_work/w286/ltcube_b1_p0_z105_t2.fits",
+      "repeats": [
+        {
+          "returncode": 0,
+          "wall_s": 5.741985884999849,
+          "user_s": 10.991427,
+          "sys_s": 0.09602899999999999,
+          "maxrss_mb": 48.82421875,
+          "loadavg_1m_before": 1.54,
+          "log": "/home/tstephen/ltcube_work/w286/ltcube_b1_p0_z105_t2.r0.log"
+        }
+      ],
+      "digest": {
+        "EXPOSURE": {
+          "sha256": "3ebb2628f4cd1a576a11ec01abc712ee8752b457a8a8f98cabddb69c7ad5c4fe",
+          "sum": 9661671317.694569,
+          "shape": [
+            49152,
+            40
+          ]
+        },
+        "WEIGHTED_EXPOSURE": {
+          "sha256": "431a1d298035a75f7ba30f0de1f41731b410430bef45a05ec160e847343988eb",
+          "sum": 8788461669.644417,
+          "shape": [
+            49152,
+            40
+          ]
+        }
+      },
+      "repeats_identical": true,
+      "creator": "gtltcube Fermitools-2.5.72"
+    },
+    {
+      "config": {
+        "binsz": 1.0,
+        "phibins": 0,
+        "zmax": 105.0,
+        "zmin": 0.0,
+        "dcostheta": 0.025,
+        "name": "b1_p0_z105"
+      },
+      "nthreads": 6,
+      "tmin": 406685155.6320159,
+      "tmax": 407288508.0853061,
+      "command": [
+        "gtltcube",
+        "scfile=/home/tstephen/ltcube_work/data/lat_spacecraft_weekly_w286_p310_v001.fits",
+        "outfile=/home/tstephen/ltcube_work/w286/ltcube_b1_p0_z105_t6.fits",
+        "tmin=406685155.6320159",
+        "tmax=407288508.0853061",
+        "binsz=1",
+        "dcostheta=0.025",
+        "phibins=0",
+        "zmin=0",
+        "zmax=105",
+        "chatter=1",
+        "clobber=yes",
+        "mode=h",
+        "nthreads=6"
+      ],
+      "outfile": "/home/tstephen/ltcube_work/w286/ltcube_b1_p0_z105_t6.fits",
+      "repeats": [
+        {
+          "returncode": 0,
+          "wall_s": 3.1237564760003806,
+          "user_s": 16.222801,
+          "sys_s": 0.072172,
+          "maxrss_mb": 48.953125,
+          "loadavg_1m_before": 1.58,
+          "log": "/home/tstephen/ltcube_work/w286/ltcube_b1_p0_z105_t6.r0.log"
+        }
+      ],
+      "digest": {
+        "EXPOSURE": {
+          "sha256": "3ebb2628f4cd1a576a11ec01abc712ee8752b457a8a8f98cabddb69c7ad5c4fe",
+          "sum": 9661671317.694569,
+          "shape": [
+            49152,
+            40
+          ]
+        },
+        "WEIGHTED_EXPOSURE": {
+          "sha256": "431a1d298035a75f7ba30f0de1f41731b410430bef45a05ec160e847343988eb",
+          "sum": 8788461669.644417,
+          "shape": [
+            49152,
+            40
+          ]
+        }
+      },
+      "repeats_identical": true,
+      "creator": "gtltcube Fermitools-2.5.72"
+    },
+    {
+      "config": {
+        "binsz": 1.0,
+        "phibins": 0,
+        "zmax": 105.0,
+        "zmin": 0.0,
+        "dcostheta": 0.025,
+        "name": "b1_p0_z105"
+      },
+      "nthreads": 8,
+      "tmin": 406685155.6320159,
+      "tmax": 407288508.0853061,
+      "command": [
+        "gtltcube",
+        "scfile=/home/tstephen/ltcube_work/data/lat_spacecraft_weekly_w286_p310_v001.fits",
+        "outfile=/home/tstephen/ltcube_work/w286/ltcube_b1_p0_z105_t8.fits",
+        "tmin=406685155.6320159",
+        "tmax=407288508.0853061",
+        "binsz=1",
+        "dcostheta=0.025",
+        "phibins=0",
+        "zmin=0",
+        "zmax=105",
+        "chatter=1",
+        "clobber=yes",
+        "mode=h",
+        "nthreads=8"
+      ],
+      "outfile": "/home/tstephen/ltcube_work/w286/ltcube_b1_p0_z105_t8.fits",
+      "repeats": [
+        {
+          "returncode": 0,
+          "wall_s": 2.7948738779996347,
+          "user_s": 19.41837,
+          "sys_s": 0.100405,
+          "maxrss_mb": 48.99609375,
+          "loadavg_1m_before": 1.58,
+          "log": "/home/tstephen/ltcube_work/w286/ltcube_b1_p0_z105_t8.r0.log"
+        }
+      ],
+      "digest": {
+        "EXPOSURE": {
+          "sha256": "3ebb2628f4cd1a576a11ec01abc712ee8752b457a8a8f98cabddb69c7ad5c4fe",
+          "sum": 9661671317.694569,
+          "shape": [
+            49152,
+            40
+          ]
+        },
+        "WEIGHTED_EXPOSURE": {
+          "sha256": "431a1d298035a75f7ba30f0de1f41731b410430bef45a05ec160e847343988eb",
+          "sum": 8788461669.644417,
+          "shape": [
+            49152,
+            40
+          ]
+        }
+      },
+      "repeats_identical": true,
+      "creator": "gtltcube Fermitools-2.5.72"
+    },
+    {
+      "config": {
+        "binsz": 1.0,
+        "phibins": 0,
+        "zmax": 105.0,
+        "zmin": 0.0,
+        "dcostheta": 0.025,
+        "name": "b1_p0_z105"
+      },
+      "nthreads": 12,
+      "tmin": 406685155.6320159,
+      "tmax": 407288508.0853061,
+      "command": [
+        "gtltcube",
+        "scfile=/home/tstephen/ltcube_work/data/lat_spacecraft_weekly_w286_p310_v001.fits",
+        "outfile=/home/tstephen/ltcube_work/w286/ltcube_b1_p0_z105_t12.fits",
+        "tmin=406685155.6320159",
+        "tmax=407288508.0853061",
+        "binsz=1",
+        "dcostheta=0.025",
+        "phibins=0",
+        "zmin=0",
+        "zmax=105",
+        "chatter=1",
+        "clobber=yes",
+        "mode=h",
+        "nthreads=12"
+      ],
+      "outfile": "/home/tstephen/ltcube_work/w286/ltcube_b1_p0_z105_t12.fits",
+      "repeats": [
+        {
+          "returncode": 0,
+          "wall_s": 2.8967028570004913,
+          "user_s": 27.354102,
+          "sys_s": 0.14540899999999998,
+          "maxrss_mb": 48.875,
+          "loadavg_1m_before": 2.09,
+          "log": "/home/tstephen/ltcube_work/w286/ltcube_b1_p0_z105_t12.r0.log"
+        }
+      ],
+      "digest": {
+        "EXPOSURE": {
+          "sha256": "3ebb2628f4cd1a576a11ec01abc712ee8752b457a8a8f98cabddb69c7ad5c4fe",
+          "sum": 9661671317.694569,
+          "shape": [
+            49152,
+            40
+          ]
+        },
+        "WEIGHTED_EXPOSURE": {
+          "sha256": "431a1d298035a75f7ba30f0de1f41731b410430bef45a05ec160e847343988eb",
+          "sum": 8788461669.644417,
+          "shape": [
+            49152,
+            40
+          ]
+        }
+      },
+      "repeats_identical": true,
+      "creator": "gtltcube Fermitools-2.5.72"
+    },
+    {
+      "config": {
+        "binsz": 1.0,
+        "phibins": 10,
+        "zmax": 180.0,
+        "zmin": 0.0,
+        "dcostheta": 0.025,
+        "name": "b1_p10_z180"
+      },
+      "nthreads": 1,
+      "tmin": 406685155.6320159,
+      "tmax": 407288508.0853061,
+      "command": [
+        "gtltcube",
+        "scfile=/home/tstephen/ltcube_work/data/lat_spacecraft_weekly_w286_p310_v001.fits",
+        "outfile=/home/tstephen/ltcube_work/w286/ltcube_b1_p10_z180_t1.fits",
+        "tmin=406685155.6320159",
+        "tmax=407288508.0853061",
+        "binsz=1",
+        "dcostheta=0.025",
+        "phibins=10",
+        "zmin=0",
+        "zmax=180",
+        "chatter=1",
+        "clobber=yes",
+        "mode=h",
+        "nthreads=1"
+      ],
+      "outfile": "/home/tstephen/ltcube_work/w286/ltcube_b1_p10_z180_t1.fits",
+      "repeats": [
+        {
+          "returncode": 0,
+          "wall_s": 48.489852746,
+          "user_s": 47.572948,
+          "sys_s": 0.915941,
+          "maxrss_mb": 273.91015625,
+          "loadavg_1m_before": 2.89,
+          "log": "/home/tstephen/ltcube_work/w286/ltcube_b1_p10_z180_t1.r0.log"
+        }
+      ],
+      "digest": {
+        "EXPOSURE": {
+          "sha256": "e2f4c98ee0f118447d2bab25be5778f37ce3eb90910abd4db37f7bdd30674b80",
+          "sum": 22739246796.916874,
+          "shape": [
+            49152,
+            440
+          ]
+        },
+        "WEIGHTED_EXPOSURE": {
+          "sha256": "8353ca7d28e76aad9584af44f7a5d53b2b2e78ba40ef165d7141326edeb5c7bc",
+          "sum": 20685816961.060272,
+          "shape": [
+            49152,
+            440
+          ]
+        }
+      },
+      "repeats_identical": true,
+      "creator": "gtltcube Fermitools-2.5.72"
+    },
+    {
+      "config": {
+        "binsz": 1.0,
+        "phibins": 10,
+        "zmax": 180.0,
+        "zmin": 0.0,
+        "dcostheta": 0.025,
+        "name": "b1_p10_z180"
+      },
+      "nthreads": 2,
+      "tmin": 406685155.6320159,
+      "tmax": 407288508.0853061,
+      "command": [
+        "gtltcube",
+        "scfile=/home/tstephen/ltcube_work/data/lat_spacecraft_weekly_w286_p310_v001.fits",
+        "outfile=/home/tstephen/ltcube_work/w286/ltcube_b1_p10_z180_t2.fits",
+        "tmin=406685155.6320159",
+        "tmax=407288508.0853061",
+        "binsz=1",
+        "dcostheta=0.025",
+        "phibins=10",
+        "zmin=0",
+        "zmax=180",
+        "chatter=1",
+        "clobber=yes",
+        "mode=h",
+        "nthreads=2"
+      ],
+      "outfile": "/home/tstephen/ltcube_work/w286/ltcube_b1_p10_z180_t2.fits",
+      "repeats": [
+        {
+          "returncode": 0,
+          "wall_s": 28.718502454999907,
+          "user_s": 54.755709,
+          "sys_s": 0.779938,
+          "maxrss_mb": 273.9140625,
+          "loadavg_1m_before": 1.89,
+          "log": "/home/tstephen/ltcube_work/w286/ltcube_b1_p10_z180_t2.r0.log"
+        }
+      ],
+      "digest": {
+        "EXPOSURE": {
+          "sha256": "e2f4c98ee0f118447d2bab25be5778f37ce3eb90910abd4db37f7bdd30674b80",
+          "sum": 22739246796.916874,
+          "shape": [
+            49152,
+            440
+          ]
+        },
+        "WEIGHTED_EXPOSURE": {
+          "sha256": "8353ca7d28e76aad9584af44f7a5d53b2b2e78ba40ef165d7141326edeb5c7bc",
+          "sum": 20685816961.060272,
+          "shape": [
+            49152,
+            440
+          ]
+        }
+      },
+      "repeats_identical": true,
+      "creator": "gtltcube Fermitools-2.5.72"
+    },
+    {
+      "config": {
+        "binsz": 1.0,
+        "phibins": 10,
+        "zmax": 180.0,
+        "zmin": 0.0,
+        "dcostheta": 0.025,
+        "name": "b1_p10_z180"
+      },
+      "nthreads": 6,
+      "tmin": 406685155.6320159,
+      "tmax": 407288508.0853061,
+      "command": [
+        "gtltcube",
+        "scfile=/home/tstephen/ltcube_work/data/lat_spacecraft_weekly_w286_p310_v001.fits",
+        "outfile=/home/tstephen/ltcube_work/w286/ltcube_b1_p10_z180_t6.fits",
+        "tmin=406685155.6320159",
+        "tmax=407288508.0853061",
+        "binsz=1",
+        "dcostheta=0.025",
+        "phibins=10",
+        "zmin=0",
+        "zmax=180",
+        "chatter=1",
+        "clobber=yes",
+        "mode=h",
+        "nthreads=6"
+      ],
+      "outfile": "/home/tstephen/ltcube_work/w286/ltcube_b1_p10_z180_t6.fits",
+      "repeats": [
+        {
+          "returncode": 0,
+          "wall_s": 12.864772597999945,
+          "user_s": 65.954296,
+          "sys_s": 0.8198789999999999,
+          "maxrss_mb": 273.80859375,
+          "loadavg_1m_before": 1.93,
+          "log": "/home/tstephen/ltcube_work/w286/ltcube_b1_p10_z180_t6.r0.log"
+        }
+      ],
+      "digest": {
+        "EXPOSURE": {
+          "sha256": "e2f4c98ee0f118447d2bab25be5778f37ce3eb90910abd4db37f7bdd30674b80",
+          "sum": 22739246796.916874,
+          "shape": [
+            49152,
+            440
+          ]
+        },
+        "WEIGHTED_EXPOSURE": {
+          "sha256": "8353ca7d28e76aad9584af44f7a5d53b2b2e78ba40ef165d7141326edeb5c7bc",
+          "sum": 20685816961.060272,
+          "shape": [
+            49152,
+            440
+          ]
+        }
+      },
+      "repeats_identical": true,
+      "creator": "gtltcube Fermitools-2.5.72"
+    },
+    {
+      "config": {
+        "binsz": 1.0,
+        "phibins": 10,
+        "zmax": 180.0,
+        "zmin": 0.0,
+        "dcostheta": 0.025,
+        "name": "b1_p10_z180"
+      },
+      "nthreads": 8,
+      "tmin": 406685155.6320159,
+      "tmax": 407288508.0853061,
+      "command": [
+        "gtltcube",
+        "scfile=/home/tstephen/ltcube_work/data/lat_spacecraft_weekly_w286_p310_v001.fits",
+        "outfile=/home/tstephen/ltcube_work/w286/ltcube_b1_p10_z180_t8.fits",
+        "tmin=406685155.6320159",
+        "tmax=407288508.0853061",
+        "binsz=1",
+        "dcostheta=0.025",
+        "phibins=10",
+        "zmin=0",
+        "zmax=180",
+        "chatter=1",
+        "clobber=yes",
+        "mode=h",
+        "nthreads=8"
+      ],
+      "outfile": "/home/tstephen/ltcube_work/w286/ltcube_b1_p10_z180_t8.fits",
+      "repeats": [
+        {
+          "returncode": 0,
+          "wall_s": 14.565772999999353,
+          "user_s": 101.032634,
+          "sys_s": 0.9890669999999999,
+          "maxrss_mb": 273.8671875,
+          "loadavg_1m_before": 2.91,
+          "log": "/home/tstephen/ltcube_work/w286/ltcube_b1_p10_z180_t8.r0.log"
+        }
+      ],
+      "digest": {
+        "EXPOSURE": {
+          "sha256": "e2f4c98ee0f118447d2bab25be5778f37ce3eb90910abd4db37f7bdd30674b80",
+          "sum": 22739246796.916874,
+          "shape": [
+            49152,
+            440
+          ]
+        },
+        "WEIGHTED_EXPOSURE": {
+          "sha256": "8353ca7d28e76aad9584af44f7a5d53b2b2e78ba40ef165d7141326edeb5c7bc",
+          "sum": 20685816961.060272,
+          "shape": [
+            49152,
+            440
+          ]
+        }
+      },
+      "repeats_identical": true,
+      "creator": "gtltcube Fermitools-2.5.72"
+    },
+    {
+      "config": {
+        "binsz": 1.0,
+        "phibins": 10,
+        "zmax": 180.0,
+        "zmin": 0.0,
+        "dcostheta": 0.025,
+        "name": "b1_p10_z180"
+      },
+      "nthreads": 12,
+      "tmin": 406685155.6320159,
+      "tmax": 407288508.0853061,
+      "command": [
+        "gtltcube",
+        "scfile=/home/tstephen/ltcube_work/data/lat_spacecraft_weekly_w286_p310_v001.fits",
+        "outfile=/home/tstephen/ltcube_work/w286/ltcube_b1_p10_z180_t12.fits",
+        "tmin=406685155.6320159",
+        "tmax=407288508.0853061",
+        "binsz=1",
+        "dcostheta=0.025",
+        "phibins=10",
+        "zmin=0",
+        "zmax=180",
+        "chatter=1",
+        "clobber=yes",
+        "mode=h",
+        "nthreads=12"
+      ],
+      "outfile": "/home/tstephen/ltcube_work/w286/ltcube_b1_p10_z180_t12.fits",
+      "repeats": [
+        {
+          "returncode": 0,
+          "wall_s": 11.631169066999973,
+          "user_s": 113.964491,
+          "sys_s": 1.083682,
+          "maxrss_mb": 273.85546875,
+          "loadavg_1m_before": 4.04,
+          "log": "/home/tstephen/ltcube_work/w286/ltcube_b1_p10_z180_t12.r0.log"
+        }
+      ],
+      "digest": {
+        "EXPOSURE": {
+          "sha256": "e2f4c98ee0f118447d2bab25be5778f37ce3eb90910abd4db37f7bdd30674b80",
+          "sum": 22739246796.916874,
+          "shape": [
+            49152,
+            440
+          ]
+        },
+        "WEIGHTED_EXPOSURE": {
+          "sha256": "8353ca7d28e76aad9584af44f7a5d53b2b2e78ba40ef165d7141326edeb5c7bc",
+          "sum": 20685816961.060272,
+          "shape": [
+            49152,
+            440
+          ]
+        }
+      },
+      "repeats_identical": true,
+      "creator": "gtltcube Fermitools-2.5.72"
+    },
+    {
+      "config": {
+        "binsz": 1.0,
+        "phibins": 10,
+        "zmax": 105.0,
+        "zmin": 0.0,
+        "dcostheta": 0.025,
+        "name": "b1_p10_z105"
+      },
+      "nthreads": 1,
+      "tmin": 406685155.6320159,
+      "tmax": 407288508.0853061,
+      "command": [
+        "gtltcube",
+        "scfile=/home/tstephen/ltcube_work/data/lat_spacecraft_weekly_w286_p310_v001.fits",
+        "outfile=/home/tstephen/ltcube_work/w286/ltcube_b1_p10_z105_t1.fits",
+        "tmin=406685155.6320159",
+        "tmax=407288508.0853061",
+        "binsz=1",
+        "dcostheta=0.025",
+        "phibins=10",
+        "zmin=0",
+        "zmax=105",
+        "chatter=1",
+        "clobber=yes",
+        "mode=h",
+        "nthreads=1"
+      ],
+      "outfile": "/home/tstephen/ltcube_work/w286/ltcube_b1_p10_z105_t1.fits",
+      "repeats": [
+        {
+          "returncode": 0,
+          "wall_s": 42.89114406000044,
+          "user_s": 36.919579,
+          "sys_s": 2.776291,
+          "maxrss_mb": 273.8671875,
+          "loadavg_1m_before": 5.26,
+          "log": "/home/tstephen/ltcube_work/w286/ltcube_b1_p10_z105_t1.r0.log"
+        }
+      ],
+      "digest": {
+        "EXPOSURE": {
+          "sha256": "380bf3621620c632055b7470189271cebd098405902120ac0897946b3741a862",
+          "sum": 19323342565.180984,
+          "shape": [
+            49152,
+            440
+          ]
+        },
+        "WEIGHTED_EXPOSURE": {
+          "sha256": "5b1fb79c17ce4a2b41c7c18a134fd28136fe0e5195e647b0730dc4e35337fc4a",
+          "sum": 17576923252.460415,
+          "shape": [
+            49152,
+            440
+          ]
+        }
+      },
+      "repeats_identical": true,
+      "creator": "gtltcube Fermitools-2.5.72"
+    },
+    {
+      "config": {
+        "binsz": 1.0,
+        "phibins": 10,
+        "zmax": 105.0,
+        "zmin": 0.0,
+        "dcostheta": 0.025,
+        "name": "b1_p10_z105"
+      },
+      "nthreads": 2,
+      "tmin": 406685155.6320159,
+      "tmax": 407288508.0853061,
+      "command": [
+        "gtltcube",
+        "scfile=/home/tstephen/ltcube_work/data/lat_spacecraft_weekly_w286_p310_v001.fits",
+        "outfile=/home/tstephen/ltcube_work/w286/ltcube_b1_p10_z105_t2.fits",
+        "tmin=406685155.6320159",
+        "tmax=407288508.0853061",
+        "binsz=1",
+        "dcostheta=0.025",
+        "phibins=10",
+        "zmin=0",
+        "zmax=105",
+        "chatter=1",
+        "clobber=yes",
+        "mode=h",
+        "nthreads=2"
+      ],
+      "outfile": "/home/tstephen/ltcube_work/w286/ltcube_b1_p10_z105_t2.fits",
+      "repeats": [
+        {
+          "returncode": 0,
+          "wall_s": 22.96111502199983,
+          "user_s": 40.359905,
+          "sys_s": 2.195746,
+          "maxrss_mb": 273.671875,
+          "loadavg_1m_before": 3.25,
+          "log": "/home/tstephen/ltcube_work/w286/ltcube_b1_p10_z105_t2.r0.log"
+        }
+      ],
+      "digest": {
+        "EXPOSURE": {
+          "sha256": "380bf3621620c632055b7470189271cebd098405902120ac0897946b3741a862",
+          "sum": 19323342565.180984,
+          "shape": [
+            49152,
+            440
+          ]
+        },
+        "WEIGHTED_EXPOSURE": {
+          "sha256": "5b1fb79c17ce4a2b41c7c18a134fd28136fe0e5195e647b0730dc4e35337fc4a",
+          "sum": 17576923252.460415,
+          "shape": [
+            49152,
+            440
+          ]
+        }
+      },
+      "repeats_identical": true,
+      "creator": "gtltcube Fermitools-2.5.72"
+    },
+    {
+      "config": {
+        "binsz": 1.0,
+        "phibins": 10,
+        "zmax": 105.0,
+        "zmin": 0.0,
+        "dcostheta": 0.025,
+        "name": "b1_p10_z105"
+      },
+      "nthreads": 6,
+      "tmin": 406685155.6320159,
+      "tmax": 407288508.0853061,
+      "command": [
+        "gtltcube",
+        "scfile=/home/tstephen/ltcube_work/data/lat_spacecraft_weekly_w286_p310_v001.fits",
+        "outfile=/home/tstephen/ltcube_work/w286/ltcube_b1_p10_z105_t6.fits",
+        "tmin=406685155.6320159",
+        "tmax=407288508.0853061",
+        "binsz=1",
+        "dcostheta=0.025",
+        "phibins=10",
+        "zmin=0",
+        "zmax=105",
+        "chatter=1",
+        "clobber=yes",
+        "mode=h",
+        "nthreads=6"
+      ],
+      "outfile": "/home/tstephen/ltcube_work/w286/ltcube_b1_p10_z105_t6.fits",
+      "repeats": [
+        {
+          "returncode": 0,
+          "wall_s": 11.68072047700025,
+          "user_s": 53.882617,
+          "sys_s": 1.5927859999999998,
+          "maxrss_mb": 273.68359375,
+          "loadavg_1m_before": 2.74,
+          "log": "/home/tstephen/ltcube_work/w286/ltcube_b1_p10_z105_t6.r0.log"
+        }
+      ],
+      "digest": {
+        "EXPOSURE": {
+          "sha256": "380bf3621620c632055b7470189271cebd098405902120ac0897946b3741a862",
+          "sum": 19323342565.180984,
+          "shape": [
+            49152,
+            440
+          ]
+        },
+        "WEIGHTED_EXPOSURE": {
+          "sha256": "5b1fb79c17ce4a2b41c7c18a134fd28136fe0e5195e647b0730dc4e35337fc4a",
+          "sum": 17576923252.460415,
+          "shape": [
+            49152,
+            440
+          ]
+        }
+      },
+      "repeats_identical": true,
+      "creator": "gtltcube Fermitools-2.5.72"
+    },
+    {
+      "config": {
+        "binsz": 1.0,
+        "phibins": 10,
+        "zmax": 105.0,
+        "zmin": 0.0,
+        "dcostheta": 0.025,
+        "name": "b1_p10_z105"
+      },
+      "nthreads": 8,
+      "tmin": 406685155.6320159,
+      "tmax": 407288508.0853061,
+      "command": [
+        "gtltcube",
+        "scfile=/home/tstephen/ltcube_work/data/lat_spacecraft_weekly_w286_p310_v001.fits",
+        "outfile=/home/tstephen/ltcube_work/w286/ltcube_b1_p10_z105_t8.fits",
+        "tmin=406685155.6320159",
+        "tmax=407288508.0853061",
+        "binsz=1",
+        "dcostheta=0.025",
+        "phibins=10",
+        "zmin=0",
+        "zmax=105",
+        "chatter=1",
+        "clobber=yes",
+        "mode=h",
+        "nthreads=8"
+      ],
+      "outfile": "/home/tstephen/ltcube_work/w286/ltcube_b1_p10_z105_t8.fits",
+      "repeats": [
+        {
+          "returncode": 0,
+          "wall_s": 11.933006905000184,
+          "user_s": 69.91416,
+          "sys_s": 1.746341,
+          "maxrss_mb": 273.9140625,
+          "loadavg_1m_before": 3.32,
+          "log": "/home/tstephen/ltcube_work/w286/ltcube_b1_p10_z105_t8.r0.log"
+        }
+      ],
+      "digest": {
+        "EXPOSURE": {
+          "sha256": "380bf3621620c632055b7470189271cebd098405902120ac0897946b3741a862",
+          "sum": 19323342565.180984,
+          "shape": [
+            49152,
+            440
+          ]
+        },
+        "WEIGHTED_EXPOSURE": {
+          "sha256": "5b1fb79c17ce4a2b41c7c18a134fd28136fe0e5195e647b0730dc4e35337fc4a",
+          "sum": 17576923252.460415,
+          "shape": [
+            49152,
+            440
+          ]
+        }
+      },
+      "repeats_identical": true,
+      "creator": "gtltcube Fermitools-2.5.72"
+    },
+    {
+      "config": {
+        "binsz": 1.0,
+        "phibins": 10,
+        "zmax": 105.0,
+        "zmin": 0.0,
+        "dcostheta": 0.025,
+        "name": "b1_p10_z105"
+      },
+      "nthreads": 12,
+      "tmin": 406685155.6320159,
+      "tmax": 407288508.0853061,
+      "command": [
+        "gtltcube",
+        "scfile=/home/tstephen/ltcube_work/data/lat_spacecraft_weekly_w286_p310_v001.fits",
+        "outfile=/home/tstephen/ltcube_work/w286/ltcube_b1_p10_z105_t12.fits",
+        "tmin=406685155.6320159",
+        "tmax=407288508.0853061",
+        "binsz=1",
+        "dcostheta=0.025",
+        "phibins=10",
+        "zmin=0",
+        "zmax=105",
+        "chatter=1",
+        "clobber=yes",
+        "mode=h",
+        "nthreads=12"
+      ],
+      "outfile": "/home/tstephen/ltcube_work/w286/ltcube_b1_p10_z105_t12.fits",
+      "repeats": [
+        {
+          "returncode": 0,
+          "wall_s": 15.06152636600018,
+          "user_s": 95.042094,
+          "sys_s": 4.797848,
+          "maxrss_mb": 273.8671875,
+          "loadavg_1m_before": 3.32,
+          "log": "/home/tstephen/ltcube_work/w286/ltcube_b1_p10_z105_t12.r0.log"
+        }
+      ],
+      "digest": {
+        "EXPOSURE": {
+          "sha256": "380bf3621620c632055b7470189271cebd098405902120ac0897946b3741a862",
+          "sum": 19323342565.180984,
+          "shape": [
+            49152,
+            440
+          ]
+        },
+        "WEIGHTED_EXPOSURE": {
+          "sha256": "5b1fb79c17ce4a2b41c7c18a134fd28136fe0e5195e647b0730dc4e35337fc4a",
+          "sum": 17576923252.460415,
+          "shape": [
+            49152,
+            440
+          ]
+        }
+      },
+      "repeats_identical": true,
+      "creator": "gtltcube Fermitools-2.5.72"
+    },
+    {
+      "config": {
+        "binsz": 0.5,
+        "phibins": 0,
+        "zmax": 180.0,
+        "zmin": 0.0,
+        "dcostheta": 0.025,
+        "name": "b0.5_p0_z180"
+      },
+      "nthreads": 1,
+      "tmin": 406685155.6320159,
+      "tmax": 407288508.0853061,
+      "command": [
+        "gtltcube",
+        "scfile=/home/tstephen/ltcube_work/data/lat_spacecraft_weekly_w286_p310_v001.fits",
+        "outfile=/home/tstephen/ltcube_work/w286/ltcube_b0.5_p0_z180_t1.fits",
+        "tmin=406685155.6320159",
+        "tmax=407288508.0853061",
+        "binsz=0.5",
+        "dcostheta=0.025",
+        "phibins=0",
+        "zmin=0",
+        "zmax=180",
+        "chatter=1",
+        "clobber=yes",
+        "mode=h",
+        "nthreads=1"
+      ],
+      "outfile": "/home/tstephen/ltcube_work/w286/ltcube_b0.5_p0_z180_t1.fits",
+      "repeats": [
+        {
+          "returncode": 0,
+          "wall_s": 47.59270506700068,
+          "user_s": 47.138785,
+          "sys_s": 0.448254,
+          "maxrss_mb": 137.8125,
+          "loadavg_1m_before": 3.63,
+          "log": "/home/tstephen/ltcube_work/w286/ltcube_b0.5_p0_z180_t1.r0.log"
+        }
+      ],
+      "digest": {
+        "EXPOSURE": {
+          "sha256": "a8a8271230f2207a8526a456b6013ea5e35491bbae29711dffd896e906ff0a3e",
+          "sum": 45478493213.914665,
+          "shape": [
+            196608,
+            40
+          ]
+        },
+        "WEIGHTED_EXPOSURE": {
+          "sha256": "9b1f633754e35d7bf0f54bb8feee3c6837ded388eda35a6b80979ceffbedd70f",
+          "sum": 41371633685.811226,
+          "shape": [
+            196608,
+            40
+          ]
+        }
+      },
+      "repeats_identical": true,
+      "creator": "gtltcube Fermitools-2.5.72"
+    },
+    {
+      "config": {
+        "binsz": 0.5,
+        "phibins": 0,
+        "zmax": 180.0,
+        "zmin": 0.0,
+        "dcostheta": 0.025,
+        "name": "b0.5_p0_z180"
+      },
+      "nthreads": 2,
+      "tmin": 406685155.6320159,
+      "tmax": 407288508.0853061,
+      "command": [
+        "gtltcube",
+        "scfile=/home/tstephen/ltcube_work/data/lat_spacecraft_weekly_w286_p310_v001.fits",
+        "outfile=/home/tstephen/ltcube_work/w286/ltcube_b0.5_p0_z180_t2.fits",
+        "tmin=406685155.6320159",
+        "tmax=407288508.0853061",
+        "binsz=0.5",
+        "dcostheta=0.025",
+        "phibins=0",
+        "zmin=0",
+        "zmax=180",
+        "chatter=1",
+        "clobber=yes",
+        "mode=h",
+        "nthreads=2"
+      ],
+      "outfile": "/home/tstephen/ltcube_work/w286/ltcube_b0.5_p0_z180_t2.fits",
+      "repeats": [
+        {
+          "returncode": 0,
+          "wall_s": 36.88030207599968,
+          "user_s": 68.571259,
+          "sys_s": 1.128658,
+          "maxrss_mb": 137.66796875,
+          "loadavg_1m_before": 2.33,
+          "log": "/home/tstephen/ltcube_work/w286/ltcube_b0.5_p0_z180_t2.r0.log"
+        }
+      ],
+      "digest": {
+        "EXPOSURE": {
+          "sha256": "a8a8271230f2207a8526a456b6013ea5e35491bbae29711dffd896e906ff0a3e",
+          "sum": 45478493213.914665,
+          "shape": [
+            196608,
+            40
+          ]
+        },
+        "WEIGHTED_EXPOSURE": {
+          "sha256": "9b1f633754e35d7bf0f54bb8feee3c6837ded388eda35a6b80979ceffbedd70f",
+          "sum": 41371633685.811226,
+          "shape": [
+            196608,
+            40
+          ]
+        }
+      },
+      "repeats_identical": true,
+      "creator": "gtltcube Fermitools-2.5.72"
+    },
+    {
+      "config": {
+        "binsz": 0.5,
+        "phibins": 0,
+        "zmax": 180.0,
+        "zmin": 0.0,
+        "dcostheta": 0.025,
+        "name": "b0.5_p0_z180"
+      },
+      "nthreads": 6,
+      "tmin": 406685155.6320159,
+      "tmax": 407288508.0853061,
+      "command": [
+        "gtltcube",
+        "scfile=/home/tstephen/ltcube_work/data/lat_spacecraft_weekly_w286_p310_v001.fits",
+        "outfile=/home/tstephen/ltcube_work/w286/ltcube_b0.5_p0_z180_t6.fits",
+        "tmin=406685155.6320159",
+        "tmax=407288508.0853061",
+        "binsz=0.5",
+        "dcostheta=0.025",
+        "phibins=0",
+        "zmin=0",
+        "zmax=180",
+        "chatter=1",
+        "clobber=yes",
+        "mode=h",
+        "nthreads=6"
+      ],
+      "outfile": "/home/tstephen/ltcube_work/w286/ltcube_b0.5_p0_z180_t6.fits",
+      "repeats": [
+        {
+          "returncode": 0,
+          "wall_s": 26.87314518200037,
+          "user_s": 110.986777,
+          "sys_s": 5.301258,
+          "maxrss_mb": 137.87109375,
+          "loadavg_1m_before": 2.15,
+          "log": "/home/tstephen/ltcube_work/w286/ltcube_b0.5_p0_z180_t6.r0.log"
+        }
+      ],
+      "digest": {
+        "EXPOSURE": {
+          "sha256": "a8a8271230f2207a8526a456b6013ea5e35491bbae29711dffd896e906ff0a3e",
+          "sum": 45478493213.914665,
+          "shape": [
+            196608,
+            40
+          ]
+        },
+        "WEIGHTED_EXPOSURE": {
+          "sha256": "9b1f633754e35d7bf0f54bb8feee3c6837ded388eda35a6b80979ceffbedd70f",
+          "sum": 41371633685.811226,
+          "shape": [
+            196608,
+            40
+          ]
+        }
+      },
+      "repeats_identical": true,
+      "creator": "gtltcube Fermitools-2.5.72"
+    },
+    {
+      "config": {
+        "binsz": 0.5,
+        "phibins": 0,
+        "zmax": 180.0,
+        "zmin": 0.0,
+        "dcostheta": 0.025,
+        "name": "b0.5_p0_z180"
+      },
+      "nthreads": 8,
+      "tmin": 406685155.6320159,
+      "tmax": 407288508.0853061,
+      "command": [
+        "gtltcube",
+        "scfile=/home/tstephen/ltcube_work/data/lat_spacecraft_weekly_w286_p310_v001.fits",
+        "outfile=/home/tstephen/ltcube_work/w286/ltcube_b0.5_p0_z180_t8.fits",
+        "tmin=406685155.6320159",
+        "tmax=407288508.0853061",
+        "binsz=0.5",
+        "dcostheta=0.025",
+        "phibins=0",
+        "zmin=0",
+        "zmax=180",
+        "chatter=1",
+        "clobber=yes",
+        "mode=h",
+        "nthreads=8"
+      ],
+      "outfile": "/home/tstephen/ltcube_work/w286/ltcube_b0.5_p0_z180_t8.fits",
+      "repeats": [
+        {
+          "returncode": 0,
+          "wall_s": 20.030548617000022,
+          "user_s": 111.997714,
+          "sys_s": 2.8749089999999997,
+          "maxrss_mb": 137.87109375,
+          "loadavg_1m_before": 2.83,
+          "log": "/home/tstephen/ltcube_work/w286/ltcube_b0.5_p0_z180_t8.r0.log"
+        }
+      ],
+      "digest": {
+        "EXPOSURE": {
+          "sha256": "a8a8271230f2207a8526a456b6013ea5e35491bbae29711dffd896e906ff0a3e",
+          "sum": 45478493213.914665,
+          "shape": [
+            196608,
+            40
+          ]
+        },
+        "WEIGHTED_EXPOSURE": {
+          "sha256": "9b1f633754e35d7bf0f54bb8feee3c6837ded388eda35a6b80979ceffbedd70f",
+          "sum": 41371633685.811226,
+          "shape": [
+            196608,
+            40
+          ]
+        }
+      },
+      "repeats_identical": true,
+      "creator": "gtltcube Fermitools-2.5.72"
+    },
+    {
+      "config": {
+        "binsz": 0.5,
+        "phibins": 0,
+        "zmax": 180.0,
+        "zmin": 0.0,
+        "dcostheta": 0.025,
+        "name": "b0.5_p0_z180"
+      },
+      "nthreads": 12,
+      "tmin": 406685155.6320159,
+      "tmax": 407288508.0853061,
+      "command": [
+        "gtltcube",
+        "scfile=/home/tstephen/ltcube_work/data/lat_spacecraft_weekly_w286_p310_v001.fits",
+        "outfile=/home/tstephen/ltcube_work/w286/ltcube_b0.5_p0_z180_t12.fits",
+        "tmin=406685155.6320159",
+        "tmax=407288508.0853061",
+        "binsz=0.5",
+        "dcostheta=0.025",
+        "phibins=0",
+        "zmin=0",
+        "zmax=180",
+        "chatter=1",
+        "clobber=yes",
+        "mode=h",
+        "nthreads=12"
+      ],
+      "outfile": "/home/tstephen/ltcube_work/w286/ltcube_b0.5_p0_z180_t12.fits",
+      "repeats": [
+        {
+          "returncode": 0,
+          "wall_s": 18.15721251800005,
+          "user_s": 132.013526,
+          "sys_s": 3.419098,
+          "maxrss_mb": 137.76953125,
+          "loadavg_1m_before": 3.74,
+          "log": "/home/tstephen/ltcube_work/w286/ltcube_b0.5_p0_z180_t12.r0.log"
+        }
+      ],
+      "digest": {
+        "EXPOSURE": {
+          "sha256": "a8a8271230f2207a8526a456b6013ea5e35491bbae29711dffd896e906ff0a3e",
+          "sum": 45478493213.914665,
+          "shape": [
+            196608,
+            40
+          ]
+        },
+        "WEIGHTED_EXPOSURE": {
+          "sha256": "9b1f633754e35d7bf0f54bb8feee3c6837ded388eda35a6b80979ceffbedd70f",
+          "sum": 41371633685.811226,
+          "shape": [
+            196608,
+            40
+          ]
+        }
+      },
+      "repeats_identical": true,
+      "creator": "gtltcube Fermitools-2.5.72"
+    },
+    {
+      "config": {
+        "binsz": 0.5,
+        "phibins": 0,
+        "zmax": 105.0,
+        "zmin": 0.0,
+        "dcostheta": 0.025,
+        "name": "b0.5_p0_z105"
+      },
+      "nthreads": 1,
+      "tmin": 406685155.6320159,
+      "tmax": 407288508.0853061,
+      "command": [
+        "gtltcube",
+        "scfile=/home/tstephen/ltcube_work/data/lat_spacecraft_weekly_w286_p310_v001.fits",
+        "outfile=/home/tstephen/ltcube_work/w286/ltcube_b0.5_p0_z105_t1.fits",
+        "tmin=406685155.6320159",
+        "tmax=407288508.0853061",
+        "binsz=0.5",
+        "dcostheta=0.025",
+        "phibins=0",
+        "zmin=0",
+        "zmax=105",
+        "chatter=1",
+        "clobber=yes",
+        "mode=h",
+        "nthreads=1"
+      ],
+      "outfile": "/home/tstephen/ltcube_work/w286/ltcube_b0.5_p0_z105_t1.fits",
+      "repeats": [
+        {
+          "returncode": 0,
+          "wall_s": 42.766938205999395,
+          "user_s": 40.835077,
+          "sys_s": 1.9284469999999998,
+          "maxrss_mb": 137.74609375,
+          "loadavg_1m_before": 4.1,
+          "log": "/home/tstephen/ltcube_work/w286/ltcube_b0.5_p0_z105_t1.r0.log"
+        }
+      ],
+      "digest": {
+        "EXPOSURE": {
+          "sha256": "0e6e635917d58ec313d15fab670e15ffd7fed6418dedb83db31791ff0f283dc6",
+          "sum": 38646467110.796974,
+          "shape": [
+            196608,
+            40
+          ]
+        },
+        "WEIGHTED_EXPOSURE": {
+          "sha256": "db00cb9a0c380e5118f7555ed8d166a228e256b7566eacbebfbf3983fbedc8b2",
+          "sum": 35153648750.832886,
+          "shape": [
+            196608,
+            40
+          ]
+        }
+      },
+      "repeats_identical": true,
+      "creator": "gtltcube Fermitools-2.5.72"
+    },
+    {
+      "config": {
+        "binsz": 0.5,
+        "phibins": 0,
+        "zmax": 105.0,
+        "zmin": 0.0,
+        "dcostheta": 0.025,
+        "name": "b0.5_p0_z105"
+      },
+      "nthreads": 2,
+      "tmin": 406685155.6320159,
+      "tmax": 407288508.0853061,
+      "command": [
+        "gtltcube",
+        "scfile=/home/tstephen/ltcube_work/data/lat_spacecraft_weekly_w286_p310_v001.fits",
+        "outfile=/home/tstephen/ltcube_work/w286/ltcube_b0.5_p0_z105_t2.fits",
+        "tmin=406685155.6320159",
+        "tmax=407288508.0853061",
+        "binsz=0.5",
+        "dcostheta=0.025",
+        "phibins=0",
+        "zmin=0",
+        "zmax=105",
+        "chatter=1",
+        "clobber=yes",
+        "mode=h",
+        "nthreads=2"
+      ],
+      "outfile": "/home/tstephen/ltcube_work/w286/ltcube_b0.5_p0_z105_t2.fits",
+      "repeats": [
+        {
+          "returncode": 0,
+          "wall_s": 32.19684624000001,
+          "user_s": 51.109203,
+          "sys_s": 3.002403,
+          "maxrss_mb": 137.6875,
+          "loadavg_1m_before": 2.46,
+          "log": "/home/tstephen/ltcube_work/w286/ltcube_b0.5_p0_z105_t2.r0.log"
+        }
+      ],
+      "digest": {
+        "EXPOSURE": {
+          "sha256": "0e6e635917d58ec313d15fab670e15ffd7fed6418dedb83db31791ff0f283dc6",
+          "sum": 38646467110.796974,
+          "shape": [
+            196608,
+            40
+          ]
+        },
+        "WEIGHTED_EXPOSURE": {
+          "sha256": "db00cb9a0c380e5118f7555ed8d166a228e256b7566eacbebfbf3983fbedc8b2",
+          "sum": 35153648750.832886,
+          "shape": [
+            196608,
+            40
+          ]
+        }
+      },
+      "repeats_identical": true,
+      "creator": "gtltcube Fermitools-2.5.72"
+    },
+    {
+      "config": {
+        "binsz": 0.5,
+        "phibins": 0,
+        "zmax": 105.0,
+        "zmin": 0.0,
+        "dcostheta": 0.025,
+        "name": "b0.5_p0_z105"
+      },
+      "nthreads": 6,
+      "tmin": 406685155.6320159,
+      "tmax": 407288508.0853061,
+      "command": [
+        "gtltcube",
+        "scfile=/home/tstephen/ltcube_work/data/lat_spacecraft_weekly_w286_p310_v001.fits",
+        "outfile=/home/tstephen/ltcube_work/w286/ltcube_b0.5_p0_z105_t6.fits",
+        "tmin=406685155.6320159",
+        "tmax=407288508.0853061",
+        "binsz=0.5",
+        "dcostheta=0.025",
+        "phibins=0",
+        "zmin=0",
+        "zmax=105",
+        "chatter=1",
+        "clobber=yes",
+        "mode=h",
+        "nthreads=6"
+      ],
+      "outfile": "/home/tstephen/ltcube_work/w286/ltcube_b0.5_p0_z105_t6.fits",
+      "repeats": [
+        {
+          "returncode": 0,
+          "wall_s": 51.76959823500056,
+          "user_s": 104.035071,
+          "sys_s": 7.999594,
+          "maxrss_mb": 137.62109375,
+          "loadavg_1m_before": 2.2,
+          "log": "/home/tstephen/ltcube_work/w286/ltcube_b0.5_p0_z105_t6.r0.log"
+        }
+      ],
+      "digest": {
+        "EXPOSURE": {
+          "sha256": "0e6e635917d58ec313d15fab670e15ffd7fed6418dedb83db31791ff0f283dc6",
+          "sum": 38646467110.796974,
+          "shape": [
+            196608,
+            40
+          ]
+        },
+        "WEIGHTED_EXPOSURE": {
+          "sha256": "db00cb9a0c380e5118f7555ed8d166a228e256b7566eacbebfbf3983fbedc8b2",
+          "sum": 35153648750.832886,
+          "shape": [
+            196608,
+            40
+          ]
+        }
+      },
+      "repeats_identical": true,
+      "creator": "gtltcube Fermitools-2.5.72"
+    },
+    {
+      "config": {
+        "binsz": 0.5,
+        "phibins": 0,
+        "zmax": 105.0,
+        "zmin": 0.0,
+        "dcostheta": 0.025,
+        "name": "b0.5_p0_z105"
+      },
+      "nthreads": 8,
+      "tmin": 406685155.6320159,
+      "tmax": 407288508.0853061,
+      "command": [
+        "gtltcube",
+        "scfile=/home/tstephen/ltcube_work/data/lat_spacecraft_weekly_w286_p310_v001.fits",
+        "outfile=/home/tstephen/ltcube_work/w286/ltcube_b0.5_p0_z105_t8.fits",
+        "tmin=406685155.6320159",
+        "tmax=407288508.0853061",
+        "binsz=0.5",
+        "dcostheta=0.025",
+        "phibins=0",
+        "zmin=0",
+        "zmax=105",
+        "chatter=1",
+        "clobber=yes",
+        "mode=h",
+        "nthreads=8"
+      ],
+      "outfile": "/home/tstephen/ltcube_work/w286/ltcube_b0.5_p0_z105_t8.fits",
+      "repeats": [
+        {
+          "returncode": 0,
+          "wall_s": 18.933518528000604,
+          "user_s": 94.442867,
+          "sys_s": 3.326644,
+          "maxrss_mb": 137.87109375,
+          "loadavg_1m_before": 2.12,
+          "log": "/home/tstephen/ltcube_work/w286/ltcube_b0.5_p0_z105_t8.r0.log"
+        }
+      ],
+      "digest": {
+        "EXPOSURE": {
+          "sha256": "0e6e635917d58ec313d15fab670e15ffd7fed6418dedb83db31791ff0f283dc6",
+          "sum": 38646467110.796974,
+          "shape": [
+            196608,
+            40
+          ]
+        },
+        "WEIGHTED_EXPOSURE": {
+          "sha256": "db00cb9a0c380e5118f7555ed8d166a228e256b7566eacbebfbf3983fbedc8b2",
+          "sum": 35153648750.832886,
+          "shape": [
+            196608,
+            40
+          ]
+        }
+      },
+      "repeats_identical": true,
+      "creator": "gtltcube Fermitools-2.5.72"
+    },
+    {
+      "config": {
+        "binsz": 0.5,
+        "phibins": 0,
+        "zmax": 105.0,
+        "zmin": 0.0,
+        "dcostheta": 0.025,
+        "name": "b0.5_p0_z105"
+      },
+      "nthreads": 12,
+      "tmin": 406685155.6320159,
+      "tmax": 407288508.0853061,
+      "command": [
+        "gtltcube",
+        "scfile=/home/tstephen/ltcube_work/data/lat_spacecraft_weekly_w286_p310_v001.fits",
+        "outfile=/home/tstephen/ltcube_work/w286/ltcube_b0.5_p0_z105_t12.fits",
+        "tmin=406685155.6320159",
+        "tmax=407288508.0853061",
+        "binsz=0.5",
+        "dcostheta=0.025",
+        "phibins=0",
+        "zmin=0",
+        "zmax=105",
+        "chatter=1",
+        "clobber=yes",
+        "mode=h",
+        "nthreads=12"
+      ],
+      "outfile": "/home/tstephen/ltcube_work/w286/ltcube_b0.5_p0_z105_t12.fits",
+      "repeats": [
+        {
+          "returncode": 0,
+          "wall_s": 16.61541610200038,
+          "user_s": 106.080483,
+          "sys_s": 2.941619,
+          "maxrss_mb": 137.7421875,
+          "loadavg_1m_before": 2.71,
+          "log": "/home/tstephen/ltcube_work/w286/ltcube_b0.5_p0_z105_t12.r0.log"
+        }
+      ],
+      "digest": {
+        "EXPOSURE": {
+          "sha256": "0e6e635917d58ec313d15fab670e15ffd7fed6418dedb83db31791ff0f283dc6",
+          "sum": 38646467110.796974,
+          "shape": [
+            196608,
+            40
+          ]
+        },
+        "WEIGHTED_EXPOSURE": {
+          "sha256": "db00cb9a0c380e5118f7555ed8d166a228e256b7566eacbebfbf3983fbedc8b2",
+          "sum": 35153648750.832886,
+          "shape": [
+            196608,
+            40
+          ]
+        }
+      },
+      "repeats_identical": true,
+      "creator": "gtltcube Fermitools-2.5.72"
+    }
+  ],
+  "failures": []
+}

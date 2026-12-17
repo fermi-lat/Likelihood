@@ -1,0 +1,61 @@
+6 configurations x threads [1, 2, 6, 8, 12]: 30 gtltcube runs
+keep-awake: holding a Windows power request (screen stays on)
+Reading /home/tstephen/ltcube_work/data/lat_spacecraft_weekly_w286_p310_v001.fits ...
+30 run(s) x 1 repeat(s), runner gtltcube, env fermidev, slice 406685155.6320159 - 407288508.0853061
+  b1_p0_z180     t=1    repeat 0:     11.99 s      48.8 MB
+  b1_p0_z180     t=2    repeat 0:      6.34 s      48.7 MB
+  b1_p0_z180     t=6    repeat 0:      3.73 s      48.8 MB
+  b1_p0_z180     t=8    repeat 0:      3.23 s      49.1 MB
+  b1_p0_z180     t=12   repeat 0:      2.81 s      49.1 MB
+  b1_p0_z105     t=1    repeat 0:     10.13 s      48.9 MB
+  b1_p0_z105     t=2    repeat 0:      5.74 s      48.8 MB
+  b1_p0_z105     t=6    repeat 0:      3.12 s      49.0 MB
+  b1_p0_z105     t=8    repeat 0:      2.79 s      49.0 MB
+  b1_p0_z105     t=12   repeat 0:      2.90 s      48.9 MB
+  b1_p10_z180    t=1    repeat 0:     48.49 s     273.9 MB
+  b1_p10_z180    t=2    repeat 0:     28.72 s     273.9 MB
+  b1_p10_z180    t=6    repeat 0:     12.86 s     273.8 MB
+  b1_p10_z180    t=8    repeat 0:     14.57 s     273.9 MB
+  b1_p10_z180    t=12   repeat 0:     11.63 s     273.9 MB
+  b1_p10_z105    t=1    repeat 0:     42.89 s     273.9 MB
+  b1_p10_z105    t=2    repeat 0:     22.96 s     273.7 MB
+  b1_p10_z105    t=6    repeat 0:     11.68 s     273.7 MB
+  b1_p10_z105    t=8    repeat 0:     11.93 s     273.9 MB
+  b1_p10_z105    t=12   repeat 0:     15.06 s     273.9 MB
+  b0.5_p0_z180   t=1    repeat 0:     47.59 s     137.8 MB
+  b0.5_p0_z180   t=2    repeat 0:     36.88 s     137.7 MB
+  b0.5_p0_z180   t=6    repeat 0:     26.87 s     137.9 MB
+  b0.5_p0_z180   t=8    repeat 0:     20.03 s     137.9 MB
+  b0.5_p0_z180   t=12   repeat 0:     18.16 s     137.8 MB
+  b0.5_p0_z105   t=1    repeat 0:     42.77 s     137.7 MB
+  b0.5_p0_z105   t=2    repeat 0:     32.20 s     137.7 MB
+  b0.5_p0_z105   t=6    repeat 0:     51.77 s     137.6 MB
+  b0.5_p0_z105   t=8    repeat 0:     18.93 s     137.9 MB
+  b0.5_p0_z105   t=12   repeat 0:     16.62 s     137.7 MB
+
+results: /home/tstephen/ScienceTools/src/Likelihood/src/test/ltcube_bench/results/Lossend/w286.json
+DIFFERENT: /home/tstephen/ltcube_work/data/ltcube_w286/ltcube_b1_p10_z180.fits  vs  /home/tstephen/ltcube_work/w286/ltcube_b1_p10_z180_t1.fits
+  EXPOSURE           DIFFERS
+    COSBINS: 8 of 21626880 bins differ (3.7e-07); max abs 27.2212, max rel 0.0131382; first pixel 41420
+  WEIGHTED_EXPOSURE  DIFFERS
+    COSBINS: 8 of 21626880 bins differ (3.7e-07); max abs 24.6997, max rel 0.0127713; first pixel 41420
+  CTHETABOUNDS       ok
+  GTI                ok
+DIFFERENT: /home/tstephen/ltcube_work/data/ltcube_w286/ltcube_b1_p10_z105.fits  vs  /home/tstephen/ltcube_work/w286/ltcube_b1_p10_z105_t1.fits
+  EXPOSURE           DIFFERS
+    COSBINS: 8 of 21626880 bins differ (3.7e-07); max abs 27.2212, max rel 0.0131382; first pixel 41420
+  WEIGHTED_EXPOSURE  DIFFERS
+    COSBINS: 8 of 21626880 bins differ (3.7e-07); max abs 24.6997, max rel 0.0127713; first pixel 41420
+  CTHETABOUNDS       ok
+  GTI                ok
+
+config             t2=t1   t6=t1   t8=t1  t12=t1   gold
+b1_p0_z180          same    same    same    same   identical
+b1_p0_z105          same    same    same    same   identical
+b1_p10_z180         same    same    same    same   differs (max rel 0.0131)
+b1_p10_z105         same    same    same    same   differs (max rel 0.0131)
+b0.5_p0_z180        same    same    same    same   identical
+b0.5_p0_z105        same    same    same    same   identical
+
+FAIL: a cube differs from the gold standard on x86-64 Linux. Stop and send this output.
+summary: /home/tstephen/ScienceTools/src/Likelihood/src/test/ltcube_bench/results/Lossend/w286-check.json

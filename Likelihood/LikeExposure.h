@@ -10,6 +10,7 @@
 #define Likelihood_LikeExposure_h
 
 #include <utility>
+#include <vector>
 
 #include "tip/tip_types.h"
 #include "map_tools/Exposure.h"
@@ -47,6 +48,35 @@ public:
 
    void load(const tip::Table * tuple, bool verbose=true);
 
+   /// @brief Threads load() uses, for both cubes (EXPOSURE and
+   /// WEIGHTED_EXPOSURE). See map_tools::Exposure::setNumThreads: the
+   /// default is 1, and 0 means the OpenMP default. This hides the base
+   /// class version, which would set only EXPOSURE.
+   void setNumThreads(int n) {
+      map_tools::Exposure::setNumThreads(n);
+      m_weightedExposure->setNumThreads(n);
+   }
+
+   /// @brief FT2 rows load() bins per pass over the pixels (see
+   /// map_tools::Exposure::fill_block). The output doesn't depend on it;
+   /// only speed does. The default is s_blockSize. 0 or less restores
+   /// the default. For benchmarking; not a tool parameter.
+   void setBlockSize(int n) {
+      m_blockSize = n > 0 ? static_cast<size_t>(n) : s_blockSize;
+   }
+   size_t blockSize() const {
+      return m_blockSize;
+   }
+
+   /// @brief The default block size, chosen by the block-size sweep in
+   /// doc/proposals/ltcube-pixel-threading.md.
+   static const size_t s_blockSize = 2048;
+
+   /// @brief The WEIGHTED_EXPOSURE cube (this object is EXPOSURE).
+   const map_tools::Exposure & weightedExposure() const {
+      return *m_weightedExposure;
+   }
+
    tip::Index_t numIntervals() const {
       return m_numIntervals;
    }
@@ -83,8 +113,11 @@ private:
 
    double m_costhetabin;
 
-   const std::vector< std::pair<double, double> > & m_timeCuts;
-   const std::vector< std::pair<double, double> > & m_gtis;
+   /// Copies, not references: the vectors passed to the constructor
+   /// may not outlive this object (gtltcube passes locals of
+   /// createDataCube, and writes the cube after it returns).
+   std::vector< std::pair<double, double> > m_timeCuts;
+   std::vector< std::pair<double, double> > m_gtis;
 
    /// Minimum time to be considered given GTIs (MET s)
    double m_tmin;
@@ -96,6 +129,8 @@ private:
    tip::Index_t m_numIntervals;
 
    map_tools::Exposure * m_weightedExposure;
+
+   size_t m_blockSize; ///< see setBlockSize
 
    static bool overlaps(const std::pair<double, double> & interval1,
                         std::pair<double, double> & interval2);

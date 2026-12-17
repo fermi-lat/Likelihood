@@ -1,0 +1,16 @@
+median load() and ratio to old/dynamic,64
+t8   b1_p0_z180     old/dynamic,64   8.26 (1.000)  old/static   8.53 (1.033)  new/built-in   8.13 (0.984)
+t8   b0.5_p0_z180   old/dynamic,64   4.04 (1.000)  old/static   4.20 (1.041)  new/built-in   4.01 (0.992)
+t8   b1_p10_z180    old/dynamic,64   3.48 (1.000)  old/static   3.68 (1.057)  new/built-in   3.50 (1.004)
+t8   b0.5_p10_z180  old/dynamic,64   3.10 (1.000)  old/static   3.18 (1.027)  new/built-in   3.13 (1.010)
+
+exactness (round 0 cubes, compare_ltcubes.py --data-only)
+  b1_p0_z180     t8   new = old/dynamic,64 identical
+  b1_p0_z180     t8   new = old/static     identical
+  b0.5_p0_z180   t8   new = old/dynamic,64 identical
+  b0.5_p0_z180   t8   new = old/static     identical
+  b1_p10_z180    t8   new = old/dynamic,64 identical
+  b1_p10_z180    t8   new = old/static     identical
+  b0.5_p10_z180  t8   new = old/dynamic,64 identical
+  b0.5_p10_z180  t8   new = old/static     identical
+
