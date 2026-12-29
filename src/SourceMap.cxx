@@ -708,10 +708,15 @@ int SourceMap::make_model() {
 
   int status(0);
 
-  if ( m_src->srcType() == Source::Point && 
-       !m_config.psf_integ_config().use_single_psf() &&
-       m_meanPsf == 0 ) {
-    m_meanPsf = PSFUtils::build_psf(*m_src, m_dataCache->countsMap(), m_energies, m_observation);
+  if ( m_meanPsf == 0 ){
+    if ( m_src->srcType() == Source::Point && !m_config.psf_integ_config().use_single_psf() ){
+      m_meanPsf = PSFUtils::build_psf(*m_src, m_dataCache->countsMap(), m_energies, m_observation);
+    } else {
+      const std::vector<double>& psf_energies = m_observation.meanpsf().energies();
+      if ( m_energies.front() < psf_energies.front() || m_energies.back() > psf_energies.back() ){
+        m_meanPsf = new MeanPsf(m_dataCache->countsMap().refDir(),m_energies,m_observation);
+      }
+    }
   }
 
   status = PSFUtils::makeModelMap(*m_src, *m_dataCache, 
